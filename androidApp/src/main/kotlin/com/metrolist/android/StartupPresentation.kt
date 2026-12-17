@@ -20,7 +20,11 @@ internal class StartupPresentation(
         restoringBackup: Boolean,
     ): Boolean {
         if (recovering || restoringBackup) return false
+        // Oud: never trap the user on the splash if a startup step stalls.
+        if (nowMs - startedAtMs > SPLASH_TIMEOUT_MS) return false
         if (!startupReady || !contentLaidOut || (homeRequired && !homeLaidOut)) return true
         return nowMs - startedAtMs < 1_200L && (!avatarReady || (homeRequired && !homeCacheReady))
     }
 }
+
+private const val SPLASH_TIMEOUT_MS = 12_000L
