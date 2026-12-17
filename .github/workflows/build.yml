@@ -44,18 +44,18 @@ jobs:
         if: always()
         run: |
           set -e
-          APK=$(find androidApp/build/outputs/apk -name '*.apk' | head -1)
-          echo "apk: $APK"
           rm -rf /tmp/oud-out && mkdir -p /tmp/oud-out
-          cp "$APK" /tmp/oud-out/oud-debug.apk
-          if [ -d androidApp/build/renders ]; then cp -r androidApp/build/renders/. /tmp/oud-out/ || true; fi
           for f in /tmp/build.log /tmp/render.log; do
             if [ -f "$f" ]; then tail -n 400 "$f" > "/tmp/oud-out/$(basename "$f" .log)-error.txt" || true; fi
           done
+          if [ -d androidApp/build/renders ]; then cp -r androidApp/build/renders/. /tmp/oud-out/ || true; fi
+          APK=$(find androidApp/build/outputs/apk -name '*.apk' 2>/dev/null | head -1 || true)
+          echo "apk: $APK"
+          if [ -n "$APK" ]; then cp "$APK" /tmp/oud-out/oud-debug.apk; fi
           cd /tmp/oud-out
           git init -q -b builds
           git -c user.email=ci@oud.invalid -c user.name=oud-ci add -A
-          git -c user.email=ci@oud.invalid -c user.name=oud-ci commit -q -m "apk ${GITHUB_SHA}"
+          git -c user.email=ci@oud.invalid -c user.name=oud-ci commit -q -m "apk ${GITHUB_SHA}" || true
           git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" builds
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
