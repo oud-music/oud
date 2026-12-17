@@ -71,26 +71,10 @@ import com.metrolist.shared.utils.isArabRegion
 import org.jetbrains.compose.resources.stringResource
 
 internal fun getRegionFilteredAppIcons(context: Context): List<AppIcon> {
-    val telephony = context.getSystemService(TelephonyManager::class.java)
-    val telephonyFeature =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            PackageManager.FEATURE_TELEPHONY_RADIO_ACCESS
-        } else {
-            PackageManager.FEATURE_TELEPHONY
-        }
-    val hasTelephonyFeature = context.packageManager.hasSystemFeature(telephonyFeature)
-    val networkCountryIso = if (hasTelephonyFeature) telephony?.networkCountryIso else null
-    val restricted =
-        isArabRegion(
-            networkCountryIso,
-            telephony?.simCountryIso,
-            AppLocale.systemLocale(context).country,
-        )
-
-    return AppIcon.entries.filterNot {
-        restricted && (it == AppIcon.PRIDE_SPECIAL || it == AppIcon.PRIDE_SPECTRUM)
-    }
+    // Oud ships one icon only: the green wave mark. No Metrolist icon can be selected.
+    return listOf(AppIcon.ORIGINAL)
 }
+
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable

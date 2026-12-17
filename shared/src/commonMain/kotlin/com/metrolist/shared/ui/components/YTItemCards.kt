@@ -336,7 +336,7 @@ fun SongListItem(
         modifier =
             modifier
                 .fillMaxWidth()
-                .heightIn(min = 56.dp)
+                .heightIn(min = 68.dp)
                 .alpha(if (enabled) 1f else 0.38f)
                 .clip(if (isCurrent) CircleShape else gridCellShape())
                 .background(colors.container)
