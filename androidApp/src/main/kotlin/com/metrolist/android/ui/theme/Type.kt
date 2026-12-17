@@ -50,32 +50,6 @@ private fun oudSansFamily(context: Context): FontFamily {
     return if (fonts.isEmpty()) FontFamily.Default else FontFamily(fonts)
 }
 
-private fun oudTypeface(
-    context: Context,
-    koSansRes: Int,
-): Typeface? =
-    try {
-        val arabic = ResourcesCompat.getFont(context, koSansRes)
-        if (arabic == null) {
-            null
-        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            val descriptor = context.resources.openRawResourceFd(R.font.figtree)
-            if (descriptor == null) {
-                arabic
-            } else {
-                val latin =
-                    android.graphics.fonts.FontFamily
-                        .Builder(android.graphics.fonts.Font.Builder(descriptor.fileDescriptor).build())
-                        .build()
-                descriptor.close()
-                Typeface.CustomFallbackBuilder(latin).addCustomFallback(arabic).build()
-            }
-        } else {
-            arabic
-        }
-    } catch (_: Throwable) {
-        ResourcesCompat.getFont(context, koSansRes)
-    }
 
 @Composable
 fun getAppTypography(): Typography {
