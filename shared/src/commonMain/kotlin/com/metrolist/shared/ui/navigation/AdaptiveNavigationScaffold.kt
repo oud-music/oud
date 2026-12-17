@@ -109,6 +109,10 @@ class AdaptiveNavigationItem<T>(
     val icon: ImageVector,
     val selectedIcon: ImageVector = icon,
     val visible: Boolean = true,
+    // Oud: a fixed icon colour per state, for the tabs that follow the Spotify palette.
+    // Null keeps the Material default (LocalContentColor).
+    val iconTint: Color? = null,
+    val selectedIconTint: Color? = null,
 )
 
 enum class AdaptiveFormFactor {
@@ -736,6 +740,9 @@ private fun <T> SlimNavigationBarContent(
                     Icon(
                         imageVector = if (selected) item.selectedIcon else item.icon,
                         contentDescription = item.label,
+                        tint =
+                            (if (selected) item.selectedIconTint ?: item.iconTint else item.iconTint)
+                                ?: LocalContentColor.current,
                     )
                 },
                 label = null,

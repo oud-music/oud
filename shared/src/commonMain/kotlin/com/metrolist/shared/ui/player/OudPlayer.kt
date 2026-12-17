@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.icons.OudIcons
 
 /**
  * Oud player screen, upper section: header, artwork, lyric preview, title row,
@@ -263,38 +264,38 @@ private fun TransportRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            imageVector = MetrolistIcons.Rounded.Shuffle,
+            imageVector = OudIcons.Shuffle,
             contentDescription = null,
             tint = if (shuffleOn) Color(0xFF1ED760) else Color.White,
             modifier = Modifier.size(24.dp),
         )
         Icon(
-            imageVector = MetrolistIcons.Rounded.SkipPrevious,
+            imageVector = OudIcons.SkipPrevious,
             contentDescription = null,
             tint = Color.White,
-            modifier = Modifier.size(34.dp),
+            modifier = Modifier.size(24.dp),
         )
         Box(
-            modifier = Modifier.size(66.dp).clip(CircleShape).background(Color.White),
+            modifier = Modifier.size(64.dp).clip(CircleShape).background(Color.White),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = if (isPlaying) MetrolistIcons.Rounded.Pause else MetrolistIcons.Rounded.PlayArrow,
+                imageVector = if (isPlaying) OudIcons.Pause else OudIcons.Play,
                 contentDescription = null,
                 tint = Color(0xFF121212),
-                modifier = Modifier.size(32.dp),
+                modifier = Modifier.size(24.dp),
             )
         }
         Icon(
-            imageVector = MetrolistIcons.Rounded.SkipNext,
+            imageVector = OudIcons.SkipNext,
             contentDescription = null,
             tint = Color.White,
-            modifier = Modifier.size(34.dp),
+            modifier = Modifier.size(24.dp),
         )
         Icon(
-            imageVector = if (repeatOn) MetrolistIcons.Rounded.RepeatOne else MetrolistIcons.Rounded.Repeat,
+            imageVector = OudIcons.Repeat,
             contentDescription = null,
-            tint = Color.White,
+            tint = if (repeatOn) Color(0xFF1ED760) else Color.White,
             modifier = Modifier.size(24.dp),
         )
     }

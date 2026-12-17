@@ -49,6 +49,7 @@ import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.haptics.HapticEvent
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.icons.OudIcons
 import com.metrolist.shared.ui.navigation.AdaptiveLayout
 import com.metrolist.shared.ui.navigation.AdaptiveNavigationItem
 import com.metrolist.shared.ui.navigation.AdaptiveNavigationScaffold
@@ -79,12 +80,19 @@ val Screen.labelRes: StringResource?
             else -> null
         }
 
+// Oud bottom bar: the three tabs are filled in both states, only the colour changes.
+private val OudTabActive = Color(0xFFFFFFFF)
+private val OudTabInactive = Color(0xFF8A8A8A)
+
+private val Screen.isOudTab: Boolean
+    get() = this == Screen.Home || this == Screen.Search || this == Screen.Library
+
 val Screen.icon: ImageVector?
     get() =
         when (this) {
-            Screen.Home -> MetrolistIcons.Outlined.Home
-            Screen.Library -> MetrolistIcons.Outlined.LibraryMusic
-            Screen.Search -> MetrolistIcons.Outlined.Search
+            Screen.Home -> OudIcons.Home
+            Screen.Library -> OudIcons.Library
+            Screen.Search -> OudIcons.Search
             Screen.Settings -> MetrolistIcons.Outlined.Settings
             Screen.History -> MetrolistIcons.Outlined.History
             Screen.Statistics -> MetrolistIcons.Outlined.SsidChart
@@ -95,9 +103,9 @@ val Screen.icon: ImageVector?
 val Screen.iconFilled: ImageVector?
     get() =
         when (this) {
-            Screen.Home -> MetrolistIcons.Filled.Home
-            Screen.Library -> MetrolistIcons.Filled.LibraryMusic
-            Screen.Search -> MetrolistIcons.Filled.Search
+            Screen.Home -> OudIcons.Home
+            Screen.Library -> OudIcons.Library
+            Screen.Search -> OudIcons.Search
             Screen.EasterEgg -> MetrolistIcons.Filled.QuestionMark
             Screen.Settings -> MetrolistIcons.Filled.Settings
             Screen.History -> MetrolistIcons.Filled.History
@@ -148,6 +156,9 @@ fun MetrolistNavigationScaffold(
                 label = label,
                 icon = icon,
                 selectedIcon = screen.iconFilled ?: icon,
+                // Oud bottom bar: the three tabs are filled in both states and only change colour.
+                iconTint = if (screen.isOudTab) OudTabInactive else null,
+                selectedIconTint = if (screen.isOudTab) OudTabActive else null,
             )
         }
     val hapticManager = rememberMetrolistHaptics()

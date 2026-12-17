@@ -1,5 +1,6 @@
 package com.metrolist.shared.ui.components
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -17,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -37,6 +39,7 @@ import com.metrolist.shared.model.isLive
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.state.SongMetadataState
 import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.icons.OudIcons
 import com.metrolist.shared.ui.icons.SongStatusIcons
 import org.jetbrains.compose.resources.stringResource
 
@@ -186,12 +189,18 @@ fun SongStatusBadges(
             )
         }
         if (isDownloaded) {
-            Icon(
-                imageVector = SongStatusIcons.Downloaded,
-                contentDescription = stringResource(Res.string.downloaded),
-                tint = Color.Unspecified,
-                modifier = Modifier.offset(y = 1.dp).size(11.dp),
-            )
+            // Oud: green circle with a dark check, 22dp, 2.5dp stroke.
+            Box(
+                modifier = Modifier.size(22.dp).clip(CircleShape).background(Color(0xFF1ED760)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = OudIcons.Check,
+                    contentDescription = stringResource(Res.string.downloaded),
+                    tint = Color(0xFF121212),
+                    modifier = Modifier.size(22.dp),
+                )
+            }
         }
         if (showExplicit && song.isExplicit) {
             ExplicitBadge()

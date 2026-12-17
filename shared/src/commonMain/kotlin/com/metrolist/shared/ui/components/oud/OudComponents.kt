@@ -33,7 +33,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.metrolist.shared.ui.components.images.AsyncImage
-import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.icons.OudIcons
 
 /** Oud palette, the single source for the shared building blocks. */
 object OudColors {
@@ -113,17 +113,17 @@ fun OudListRow(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    imageVector = MetrolistIcons.Filled.Check,
+                    imageVector = OudIcons.Check,
                     contentDescription = null,
                     tint = OudColors.Background,
-                    modifier = Modifier.size(14.dp),
+                    modifier = Modifier.size(22.dp),
                 )
             }
             Spacer(Modifier.width(8.dp))
         }
         if (onMoreClick != null) {
             Icon(
-                imageVector = MetrolistIcons.Rounded.MoreVert,
+                imageVector = OudIcons.MoreVert,
                 contentDescription = null,
                 tint = OudColors.TextSecondary,
                 modifier = Modifier.size(22.dp).clickable(onClick = onMoreClick),
