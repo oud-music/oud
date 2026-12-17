@@ -82,7 +82,7 @@ fun OudHome(
                 ChipShelf(
                     options = uiState.chips,
                     selectedOption = uiState.selectedChip,
-                    onSelectionChange = onChipSelect,
+                    onSelectionChange = { chip -> if (chip != null) onChipSelect(chip) },
                     label = { it.title },
                     modifier = Modifier.padding(bottom = 4.dp),
                 )
