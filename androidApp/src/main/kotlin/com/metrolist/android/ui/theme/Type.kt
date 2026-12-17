@@ -5,11 +5,7 @@
 
 package com.metrolist.android.ui.theme
 
-import com.metrolist.android.R
 import android.content.Context
-import androidx.core.content.res.ResourcesCompat
-import android.os.Build
-import android.graphics.Typeface
 import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -18,6 +14,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import com.metrolist.android.R
 import com.metrolist.android.utils.AppFontManager
 import com.metrolist.android.utils.QuickFontManager
 import com.metrolist.shared.settings.FontOption
@@ -25,30 +22,6 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.theme.MetrolistTypography
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-
-/**
- * Oud ships KO Sans for Arabic. Latin letters and digits come from Figtree: the two are chained
- * explicitly through a platform fallback typeface, because a Compose FontFamily never falls back
- * per glyph on its own.
- */
-private fun oudSansFamily(context: Context): FontFamily {
-    val weights =
-        listOf(
-            R.font.ko_sans_thin to FontWeight.Thin,
-            R.font.ko_sans_extralight to FontWeight.ExtraLight,
-            R.font.ko_sans_light to FontWeight.Light,
-            R.font.ko_sans_regular to FontWeight.Normal,
-            R.font.ko_sans_medium to FontWeight.Medium,
-            R.font.ko_sans_semibold to FontWeight.SemiBold,
-            R.font.ko_sans_bold to FontWeight.Bold,
-        )
-    val fonts =
-        weights.map { (resId, weight) ->
-            Font(resId, weight)
-        }
-    return if (fonts.isEmpty()) FontFamily.Default else FontFamily(fonts)
-}
-
 
 @Composable
 fun getAppTypography(): Typography {
@@ -87,10 +60,6 @@ private fun resolveFontFamily(
     customFontFile: String,
     activeFontId: String,
 ): FontFamily {
-    // Oud: KO Sans is the app font unless the user picked another one.
-    if (activeFontId.isEmpty() && customFontFile.isBlank() && appFont == FontOption.SYSTEM) {
-        return oudSansFamily(context)
-    }
     when (activeFontId) {
         QuickFontManager.SYSTEM_ID -> {
             return FontFamily.Default
@@ -118,5 +87,19 @@ private fun resolveFontFamily(
         if (customFont != FontFamily.Default) return customFont
     }
 
-    return FontFamily.Default
+    return oudSansFamily()
 }
+
+/**
+ * Oud's app font: the KO Sans files already carry Figtree for Latin, digits and
+ * punctuation, so one family covers both scripts at every weight.
+ */
+private fun oudSansFamily(): FontFamily =
+    FontFamily(
+        Font(R.font.ko_sans_extralight, FontWeight.ExtraLight),
+        Font(R.font.ko_sans_light, FontWeight.Light),
+        Font(R.font.ko_sans_regular, FontWeight.Normal),
+        Font(R.font.ko_sans_medium, FontWeight.Medium),
+        Font(R.font.ko_sans_semibold, FontWeight.SemiBold),
+        Font(R.font.ko_sans_bold, FontWeight.Bold),
+    )
