@@ -308,7 +308,7 @@ class App :
         migrateLegacyEqualizerProfiles()
         EqualizerProfiles.ensureDefaultProfile()
 
-        if (onboardingManager.isComplete) SentryManager.initialize(this)
+        // Oud: no crash reporting is initialised.
 
         if (BuildConfig.DEBUG) {
             Timber.plant(Timber.DebugTree())
@@ -416,7 +416,6 @@ class App :
         if (isCrashReportingAvailable()) Settings.shared.sentryEnabled = sendCrashReports
         onboardingManager.complete()
         setPlaybackServicesEnabled(true)
-        SentryManager.initialize(this)
         startDatabaseDependentServices()
     }
 
@@ -443,7 +442,6 @@ class App :
         get<CoroutineScope>().launch(Dispatchers.IO) {
             SongLikeState.recoverDatabaseLikes(get<MusicDatabase>())
         }
-        get<CoroutineScope>().launch(Dispatchers.IO) { SentryManager.reportPlaybackClientStats() }
         get<CoroutineScope>().launch {
             MusicRecognitionService.status.collect {
                 try {

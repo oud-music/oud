@@ -13,11 +13,16 @@ class OnboardingManager(
         if (hasLegacyInstallation) preferences.edit { putBoolean(KEY_COMPLETE, false) }
     }
 
+    // Oud opens straight on the home screen: there is no onboarding flow.
     val isComplete: Boolean
-        get() = preferences.getBoolean(KEY_COMPLETE, false)
+        get() = true
 
     fun complete() {
         preferences.edit { putBoolean(KEY_COMPLETE, true) }
+    }
+
+    fun reset() {
+        preferences.edit { putBoolean(KEY_COMPLETE, false) }
     }
 
     companion object {
