@@ -273,6 +273,8 @@ android {
         versionCode = 1
         versionName = appVersion
 
+        // Oud: the CI artifact can be narrowed to one ABI to keep the download small.
+        providers.gradleProperty("oudAbi").orNull?.let { abi -> ndk { abiFilters += abi } }
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
 
