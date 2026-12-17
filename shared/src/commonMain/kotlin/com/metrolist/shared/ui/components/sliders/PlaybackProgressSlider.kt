@@ -175,6 +175,16 @@ fun PlaybackProgressSlider(
                             ),
                     )
                 },
+                // Oud: no Material stop dot at the end of the track.
+                track = { state ->
+                    SliderDefaults.Track(
+                        sliderState = state,
+                        colors = colors,
+                        enabled = enabled,
+                        drawTick = { _, _ -> },
+                        drawStopIndicator = null,
+                    )
+                },
             )
         }
         return
