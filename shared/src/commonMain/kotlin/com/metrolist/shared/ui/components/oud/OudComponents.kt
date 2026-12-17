@@ -93,8 +93,8 @@ fun OudListRow(
             Text(
                 text = title,
                 color = if (isCurrent) OudColors.Accent else OudColors.TextPrimary,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Bold,
+                fontSize = 17.sp,
+                fontWeight = FontWeight.Normal,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -164,7 +164,7 @@ fun OudSectionHeader(
         Text(
             text = title,
             color = OudColors.TextPrimary,
-            fontSize = 30.sp,
+            fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
@@ -193,8 +193,8 @@ fun OudPill(
         Text(
             text = text,
             color = if (selected) OudColors.Background else OudColors.TextPrimary,
-            fontSize = 14.sp,
-            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+            fontSize = 15.sp,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
             maxLines = 1,
         )
     }
@@ -230,7 +230,7 @@ fun OudMediaCard(
             text = title,
             color = OudColors.TextPrimary,
             fontSize = 14.sp,
-            fontWeight = FontWeight.SemiBold,
+            fontWeight = FontWeight.Normal,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
