@@ -13,6 +13,7 @@ import androidx.annotation.RequiresApi
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialExpressiveTheme
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.MotionScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -52,6 +53,47 @@ import com.metrolist.shared.ui.theme.themeColorScheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import timber.log.Timber
+
+
+// Oud palette, read off the design sheet: one black, one green, nothing else.
+private val OudGreen = Color(0xFF1ED760)
+private val OudBlack = Color(0xFF121212)
+private val OudSurface = Color(0xFF333333)
+private val OudChip = Color(0xFF2A2A2A)
+private val OudSheet = Color(0xFF1F1F1F)
+private val OudDivider = Color(0xFF3E3E3E)
+private val OudTextSecondary = Color(0xFFB3B3B3)
+
+private val OudColorScheme =
+    darkColorScheme(
+        primary = OudGreen,
+        onPrimary = OudBlack,
+        primaryContainer = OudGreen,
+        onPrimaryContainer = OudBlack,
+        secondary = OudGreen,
+        onSecondary = OudBlack,
+        secondaryContainer = OudChip,
+        onSecondaryContainer = Color.White,
+        tertiary = OudGreen,
+        onTertiary = OudBlack,
+        background = OudBlack,
+        onBackground = Color.White,
+        surface = OudBlack,
+        onSurface = Color.White,
+        surfaceVariant = OudSurface,
+        onSurfaceVariant = OudTextSecondary,
+        surfaceTint = OudGreen,
+        surfaceContainerLowest = OudBlack,
+        surfaceContainerLow = Color(0xFF181818),
+        surfaceContainer = OudSheet,
+        surfaceContainerHigh = OudChip,
+        surfaceContainerHighest = OudSurface,
+        outline = OudDivider,
+        outlineVariant = OudDivider,
+        error = Color(0xFFCF6679),
+        onError = Color.Black,
+        scrim = Color.Black,
+    )
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -150,14 +192,9 @@ fun MetrolistTheme(
             }
         }
 
-    val colorScheme =
-        remember(baseColorScheme, pureBlack, darkTheme) {
-            if (darkTheme && pureBlack) {
-                baseColorScheme.pureBlack()
-            } else {
-                baseColorScheme
-            }
-        }
+    // Oud is dark-only: the sheet has one background and one green on every screen,
+    // so the generated scheme is kept as a dependency but never shown.
+    val colorScheme = remember(baseColorScheme) { OudColorScheme }
 
     val motionScheme = remember { MotionScheme.expressive() }
     val animatedColorScheme = animateColorScheme(colorScheme, motionScheme)
