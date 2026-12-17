@@ -254,9 +254,10 @@ data class OudTab(
 )
 
 /**
- * The floating bottom bar: content scrolls behind it, a scrim fades it out, and the
- * panel itself sits 11dp in from each side with 10dp top corners, running to the
- * bottom edge. Icons and labels are white; the selected tab is the filled icon.
+ * The bottom bar: full width, no panel and no divider. It is black with a vertical
+ * alpha gradient, almost transparent at its top edge and near solid at the bottom of
+ * the screen, so content scrolls behind it and shows through the upper part. Icons and
+ * labels are white; the selected tab is the filled icon, the rest are outlines.
  */
 @Composable
 fun OudBottomBar(
@@ -265,48 +266,37 @@ fun OudBottomBar(
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier.fillMaxWidth()) {
-        Box(
-            Modifier
+    Row(
+        modifier =
+            modifier
                 .fillMaxWidth()
-                .height(72.dp)
                 .background(
                     Brush.verticalGradient(
-                        listOf(Color.Transparent, Color.Black.copy(alpha = 0.85f)),
+                        listOf(Color.Black.copy(alpha = 0.16f), Color.Black.copy(alpha = 0.90f)),
                     ),
-                ),
-        )
-        Row(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 11.dp)
-                    .clip(RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp))
-                    .background(Color(0xD61E1E1E))
-                    .padding(vertical = 10.dp),
-            horizontalArrangement = Arrangement.SpaceEvenly,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            tabs.forEachIndexed { index, tab ->
-                val selected = index == selectedIndex
-                Column(
-                    modifier = Modifier.weight(1f).clickable { onSelect(index) },
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Icon(
-                        imageVector = if (selected) tab.icon else tab.iconOutlined,
-                        contentDescription = tab.label,
-                        tint = OudColors.TextPrimary,
-                        modifier = Modifier.size(24.dp),
-                    )
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        text = tab.label,
-                        color = OudColors.TextPrimary,
-                        fontSize = 11.sp,
-                        maxLines = 1,
-                    )
-                }
+                ).padding(vertical = 10.dp),
+        horizontalArrangement = Arrangement.SpaceEvenly,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        tabs.forEachIndexed { index, tab ->
+            val selected = index == selectedIndex
+            Column(
+                modifier = Modifier.weight(1f).clickable { onSelect(index) },
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Icon(
+                    imageVector = if (selected) tab.icon else tab.iconOutlined,
+                    contentDescription = tab.label,
+                    tint = OudColors.TextPrimary,
+                    modifier = Modifier.size(24.dp),
+                )
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = tab.label,
+                    color = OudColors.TextPrimary,
+                    fontSize = 11.sp,
+                    maxLines = 1,
+                )
             }
         }
     }
