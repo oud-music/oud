@@ -27,6 +27,19 @@ jobs:
           "$SDKMANAGER" "platform-tools" "platforms;android-37.2" "build-tools;36.0.0" "ndk;30.0.16248370"
       - name: Build debug APK
         run: ./gradlew :androidApp:assembleStandardDebug --no-daemon --max-workers=4 --stacktrace --console=plain "-Dorg.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8"
+      - name: Build release APK (minified, signed with a throwaway key)
+        run: |
+          set -e
+          ./gradlew :androidApp:assembleStandardRelease --no-daemon --max-workers=4 --stacktrace --console=plain "-Dorg.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8"
+          KS="$RUNNER_TEMP/oud-release.jks"
+          keytool -genkeypair -keystore "$KS" -storepass android -keypass android -alias oud -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Oud, O=Oud, C=EG" > /dev/null
+          UNSIGNED=$(find androidApp/build/outputs/apk/standard/release -name '*.apk' | head -1)
+          echo "unsigned: $UNSIGNED"
+          BT="$ANDROID_HOME/build-tools/36.0.0"
+          mkdir -p /tmp/oud-rel
+          "$BT/zipalign" -f -p 4 "$UNSIGNED" /tmp/oud-rel/aligned.apk
+          "$BT/apksigner" sign --ks "$KS" --ks-pass pass:android --key-pass pass:android --out /tmp/oud-rel/oud-release.apk /tmp/oud-rel/aligned.apk
+          ls -l /tmp/oud-rel/oud-release.apk
       - name: Render home screen (Robolectric)
         continue-on-error: true
         run: ./gradlew :androidApp:testStandardDebugUnitTest --tests '*OudHomeRenderTest*' --no-daemon --max-workers=4 --stacktrace --console=plain "-Dorg.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8"
@@ -37,7 +50,7 @@ jobs:
           path: androidApp/build/outputs/apk/**/*.apk
           if-no-files-found: error
       - name: Publish APK to builds branch
-        if: success()
+        if: always()
         run: |
           set -e
           APK=$(find androidApp/build/outputs/apk -name '*.apk' | head -1)
@@ -45,6 +58,7 @@ jobs:
           rm -rf /tmp/oud-out && mkdir -p /tmp/oud-out
           cp "$APK" /tmp/oud-out/oud-debug.apk
           if [ -d androidApp/build/renders ]; then cp -r androidApp/build/renders/. /tmp/oud-out/ || true; fi
+          if [ -f /tmp/oud-rel/oud-release.apk ]; then cp /tmp/oud-rel/oud-release.apk /tmp/oud-out/oud-release.apk; fi
           cd /tmp/oud-out
           git init -q -b builds
           git -c user.email=ci@oud.invalid -c user.name=oud-ci add -A
