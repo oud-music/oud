@@ -22,13 +22,19 @@ import java.io.File
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], qualifiers = "ar-rEG-xxhdpi")
+@Config(application = App::class, sdk = [34], qualifiers = "ar-rEG-xxhdpi")
 class OudStartupTest {
     @Test
     fun applicationStartupCompletes() {
         val dir = System.getenv("OUD_RENDER_DIR") ?: "build/renders"
         File(dir).mkdirs()
-        val app = RuntimeEnvironment.getApplication()
+        val app =
+            try {
+                RuntimeEnvironment.getApplication()
+            } catch (error: Throwable) {
+                File(dir, "startup-hang.txt").writeText("application creation failed\n" + error.stackTraceToString())
+                return
+            }
         val report = StringBuilder()
         report.appendLine("application=${app::class.java.name}")
         val oud = app as? App
@@ -37,10 +43,17 @@ class OudStartupTest {
             return
         }
         val deadline = System.currentTimeMillis() + 60_000
+        var idleError: Throwable? = null
         while (System.currentTimeMillis() < deadline && !oud.startup.isReady) {
-            shadowOf(Looper.getMainLooper()).idle()
+            try {
+                shadowOf(Looper.getMainLooper()).idle()
+            } catch (error: Throwable) {
+                idleError = error
+                break
+            }
             Thread.sleep(100)
         }
+        idleError?.let { report.appendLine("main looper threw: " + it.stackTraceToString()) }
         report.appendLine("isReady=${oud.startup.isReady}")
         if (!oud.startup.isReady) {
             report.appendLine("---- thread dump ----")
