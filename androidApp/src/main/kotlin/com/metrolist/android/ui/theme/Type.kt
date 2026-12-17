@@ -26,7 +26,6 @@ import com.metrolist.shared.ui.theme.MetrolistTypography
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-@Composable
 /**
  * Oud ships KO Sans for Arabic. Latin letters and digits come from Figtree: the two are chained
  * explicitly through a platform fallback typeface, because a Compose FontFamily never falls back
