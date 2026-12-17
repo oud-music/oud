@@ -54,6 +54,16 @@ class OudHomeRenderTest {
             surfaceContainer = Color(0xFF1F1F1F),
             surfaceContainerHigh = Color(0xFF2A2A2A),
             surfaceContainerHighest = Color(0xFF333333),
+            secondary = Color(0xFF1ED760),
+            onSecondary = Color(0xFF121212),
+            secondaryContainer = Color(0xFF2A2A2A),
+            onSecondaryContainer = Color.White,
+            tertiary = Color(0xFF1ED760),
+            onTertiary = Color(0xFF121212),
+            primaryContainer = Color(0xFF1ED760),
+            onPrimaryContainer = Color(0xFF121212),
+            outline = Color(0xFF3E3E3E),
+            outlineVariant = Color(0xFF3E3E3E),
         )
 
     @Test
@@ -80,6 +90,7 @@ class OudHomeRenderTest {
         val dir = System.getenv("OUD_RENDER_DIR") ?: "build/renders"
         File(dir).mkdirs()
         try {
+            activity.window.decorView.setBackgroundColor(0xFF121212.toInt())
             capture(activity.window.decorView, "$dir/oud-home.png")
         } catch (th: Throwable) {
             File(dir, "render-error.txt").writeText(th.stackTraceToString())
@@ -119,7 +130,7 @@ class OudHomeRenderTest {
                     thumbnail = null,
                     artists = listOf(ArtistTiny(id = "artist-$index", name = artist)),
                     album = null,
-                    duration = 214000L,
+                    duration = null,
                 )
             }
         val albums =
