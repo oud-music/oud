@@ -49,6 +49,7 @@ import com.metrolist.shared.model.Chip
 import com.metrolist.shared.model.HomeSection
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.ui.components.MiniPlayer
+import com.metrolist.shared.ui.player.OudPlayer
 import com.metrolist.shared.ui.components.sliders.PlaybackProgressSlider
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.components.SongListItem
@@ -219,61 +220,20 @@ class OudHomeRenderTest {
         val activity = controller.get()
         activity.setContent {
             MaterialTheme(colorScheme = oudScheme) {
-                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-                Column(
-                    Modifier.fillMaxSize().background(Color(0xFF121212)).padding(horizontal = 24.dp, vertical = 32.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Box(
-                        Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(12.dp)).background(Color(0xFF333333)),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(
-                            MetrolistIcons.Rounded.PlayArrow,
-                            contentDescription = null,
-                            tint = Color(0xFFB3B3B3),
-                            modifier = Modifier.size(96.dp),
-                        )
-                    }
-                    Spacer(Modifier.height(28.dp))
-                    Column(Modifier.fillMaxWidth()) {
-                        Text(
-                            "3la Bali",
-                            style = MaterialTheme.typography.headlineSmall,
-                            fontWeight = FontWeight.Bold,
-                            color = Color.White,
-                        )
-                        Spacer(Modifier.height(4.dp))
-                        Text("Amr Diab", style = MaterialTheme.typography.bodyMedium, color = Color(0xFFB3B3B3))
-                    }
-                    Spacer(Modifier.height(20.dp))
-                    PlaybackProgressSlider(
-                        value = 0.42f,
-                        onValueChange = {},
-                        onValueChangeFinished = {},
-                        isPlaying = true,
-                        modifier = Modifier.fillMaxWidth(),
-                        colors =
-                            SliderDefaults.colors(
-                                thumbColor = Color(0xFF1ED760),
-                                activeTrackColor = Color(0xFF1ED760),
-                                inactiveTrackColor = Color(0xFF3E3E3E),
-                            ),
-                    )
-                    Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                        Icon(MetrolistIcons.Rounded.Shuffle, contentDescription = null, tint = Color(0xFFB3B3B3), modifier = Modifier.size(24.dp))
-                        Icon(MetrolistIcons.Rounded.SkipPrevious, contentDescription = null, tint = Color.White, modifier = Modifier.size(40.dp))
-                        Box(
-                            Modifier.size(64.dp).clip(CircleShape).background(Color(0xFF1ED760)),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Icon(MetrolistIcons.Rounded.Pause, contentDescription = null, tint = Color(0xFF121212), modifier = Modifier.size(32.dp))
-                        }
-                        Icon(MetrolistIcons.Rounded.SkipNext, contentDescription = null, tint = Color.White, modifier = Modifier.size(40.dp))
-                        Icon(MetrolistIcons.Rounded.Repeat, contentDescription = null, tint = Color(0xFFB3B3B3), modifier = Modifier.size(24.dp))
-                    }
-                }
-                }
+                OudPlayer(
+                    title = "احلي حاجة فيكي",
+                    artist = "محمد حماقي",
+                    artworkUrl = null,
+                    accent = Color(0xFF6B4A33),
+                    sourceLabel = "3la Bali راديو",
+                    lyricsLine = "عارفة احلي حاجة فيكي ايه",
+                    positionMs = 8_000L,
+                    durationMs = 222_000L,
+                    isPlaying = true,
+                    shuffleOn = true,
+                    repeatOn = false,
+                    modifier = Modifier.fillMaxSize(),
+                )
             }
         }
         captureTo(activity, "oud-player.png")
