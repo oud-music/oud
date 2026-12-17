@@ -525,7 +525,7 @@ fun MetrolistApp(
                 else -> Unit
             }
         }
-        PopupVisibility(visible = YouTubeSessionState.showExpiredSessionNotice.collectAsState().value) {
+        PopupVisibility(visible = false) {
             AlertDialog(
                 onDismissRequest = YouTubeSessionState::dismissExpiredSessionNotice,
                 title = { Text(stringResource(Res.string.youtube_session_expired_title)) },
@@ -983,62 +983,7 @@ fun MetrolistApp(
             LocalMouseScrollFactors provides rememberMouseScrollFactors(),
             LocalPlaylistAdder provides addToPlaylist,
         ) {
-            val appAccountButton: @Composable (Modifier) -> Unit = { buttonModifier ->
-                val accountName = authManager.accountName
-                val accountThumbnail = authManager.accountThumbnail
-                var showAccountMenu by remember { mutableStateOf(false) }
-                val updatePending = stringResource(Res.string.update_pending)
-                Box {
-                    IconButton(
-                        onClick = { showAccountMenu = true },
-                        modifier =
-                            (
-                                if (hasPendingUpdate) {
-                                    buttonModifier.semantics { stateDescription = updatePending }
-                                } else {
-                                    buttonModifier
-                                }
-                            ).tvFocusHighlight(
-                                CircleShape,
-                                scale = 1.08f,
-                                bringIntoView = false,
-                            ).navigationPopupSource(),
-                        shapes = IconButtonDefaults.shapes(),
-                    ) {
-                        TopBarProfileAvatar(
-                            accountName = accountName,
-                            accountThumbnail = accountThumbnail,
-                            hasPendingUpdate = hasPendingUpdate,
-                        )
-                    }
-                    if (showAccountMenu) {
-                        AccountMenu(
-                            onClose = { showAccountMenu = false },
-                            onNavigateToLogin = { navigator.navigate(Screen.Login) },
-                            onNavigateToTokenLogin = { navigator.navigate(Screen.TokenLogin) },
-                            onNavigateToSwitchChannel = {
-                                navigator.navigate(Screen.SwitchChannel)
-                            },
-                            onNavigateToStatistics = { navigator.navigate(Screen.Statistics) },
-                            onNavigateToIntegrations = { navigator.navigate(Screen.Integrations) },
-                            onNavigateToSettings = { navigator.navigate(Screen.Settings) },
-                            onLogout = {
-                                coroutineScope.launch {
-                                    authManager.clearAllCredentials()
-                                    context.packageManager
-                                        .getLaunchIntentForPackage(context.packageName)
-                                        ?.apply {
-                                            addFlags(
-                                                Intent.FLAG_ACTIVITY_NEW_TASK or
-                                                    Intent.FLAG_ACTIVITY_CLEAR_TASK,
-                                            )
-                                        }?.let(context::startActivitySafely)
-                                }
-                            },
-                        )
-                    }
-                }
-            }
+            val appAccountButton: @Composable (Modifier) -> Unit = { _ -> }
             Column(
                 Modifier
                     .fillMaxSize()

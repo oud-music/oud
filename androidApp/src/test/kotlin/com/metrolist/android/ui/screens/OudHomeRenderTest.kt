@@ -10,10 +10,19 @@ import android.graphics.Canvas
 import android.view.View
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.model.AlbumItem
@@ -21,6 +30,9 @@ import com.metrolist.shared.model.ArtistTiny
 import com.metrolist.shared.model.Chip
 import com.metrolist.shared.model.HomeSection
 import com.metrolist.shared.model.SongItem
+import com.metrolist.shared.ui.components.MiniPlayer
+import com.metrolist.shared.ui.components.SongListItem
+import com.metrolist.shared.ui.components.YTGridItem
 import com.metrolist.shared.viewmodels.HomeViewModel.HomeUiState
 import com.metrolist.shared.youtube.playback.AndroidContextProvider
 import org.junit.Test
@@ -97,6 +109,128 @@ class OudHomeRenderTest {
             throw th
         }
     }
+
+
+    @Test
+    fun renderLists() {
+        AndroidContextProvider.applicationContext = org.robolectric.RuntimeEnvironment.getApplication()
+        val controller = Robolectric.buildActivity(ComponentActivity::class.java).setup()
+        val activity = controller.get()
+        val songs = sampleSongs()
+        activity.setContent {
+            MaterialTheme(colorScheme = oudScheme) {
+                Column(Modifier.fillMaxSize().background(Color(0xFF121212)).padding(horizontal = 16.dp, vertical = 8.dp)) {
+                    songs.forEachIndexed { index, song ->
+                        SongListItem(
+                            song = song,
+                            onClick = {},
+                            onShowMenu = {},
+                            index = null,
+                            isCurrent = index == 2,
+                            isPlaying = index == 2,
+                            showThumbnail = true,
+                        )
+                        if (index != songs.lastIndex) {
+                            HorizontalDivider(thickness = 1.dp, color = Color(0xFF3E3E3E))
+                        }
+                    }
+                }
+            }
+        }
+        captureTo(activity, "oud-list.png")
+    }
+
+    @Test
+    fun renderGrid() {
+        AndroidContextProvider.applicationContext = org.robolectric.RuntimeEnvironment.getApplication()
+        val controller = Robolectric.buildActivity(ComponentActivity::class.java).setup()
+        val activity = controller.get()
+        val albums = sampleAlbums()
+        activity.setContent {
+            MaterialTheme(colorScheme = oudScheme) {
+                LazyVerticalGrid(
+                    columns = GridCells.Fixed(2),
+                    modifier = Modifier.fillMaxSize().background(Color(0xFF121212)),
+                    contentPadding = PaddingValues(16.dp),
+                ) {
+                    items(albums.size) { index ->
+                        YTGridItem(item = albums[index], onClick = {})
+                    }
+                }
+            }
+        }
+        captureTo(activity, "oud-grid.png")
+    }
+
+    @Test
+    fun renderMiniPlayer() {
+        AndroidContextProvider.applicationContext = org.robolectric.RuntimeEnvironment.getApplication()
+        val controller = Robolectric.buildActivity(ComponentActivity::class.java).setup()
+        val activity = controller.get()
+        val song = sampleSongs().first()
+        activity.setContent {
+            MaterialTheme(colorScheme = oudScheme) {
+                Column(Modifier.fillMaxSize().background(Color(0xFF121212))) {
+                    MiniPlayer(
+                        song = song,
+                        isPlaying = true,
+                        isLoading = false,
+                        positionMs = { 96000L },
+                        durationMs = 214000L,
+                        onTogglePlay = {},
+                        onSkipNext = {},
+                        onSkipPrevious = {},
+                        onExpand = {},
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+            }
+        }
+        captureTo(activity, "oud-miniplayer.png")
+    }
+
+    private fun captureTo(activity: ComponentActivity, name: String) {
+        val dir = System.getenv("OUD_RENDER_DIR") ?: "build/renders"
+        File(dir).mkdirs()
+        try {
+            activity.window.decorView.setBackgroundColor(0xFF121212.toInt())
+            capture(activity.window.decorView, "$dir/$name")
+        } catch (th: Throwable) {
+            File(dir, "render-error.txt").appendText("\n" + name + ": " + th.stackTraceToString())
+            throw th
+        }
+    }
+
+    private fun sampleSongs(): List<SongItem> =
+        listOf(
+            "3la Bali" to "Amr Diab",
+            "Tenzi Feen" to "Cairokee",
+            "Layali" to "Sherine",
+            "Nour El Ein" to "Amr Diab",
+            "Bahebbik" to "Tamer Hosny",
+            "Tamally Maak" to "Amr Diab",
+            "Sahran" to "Amr Diab",
+        ).mapIndexed { index, (title, artist) ->
+            SongItem(
+                id = "song-${index + 1}",
+                title = title,
+                thumbnail = null,
+                artists = listOf(ArtistTiny(id = "artist-$index", name = artist)),
+                album = null,
+                duration = 214,
+            )
+        }
+
+    private fun sampleAlbums(): List<AlbumItem> =
+        listOf("Zala el Tareeq", "Khalas", "Wahshni", "El Donya", "Leily Leily", "W El Nas").mapIndexed { index, title ->
+            AlbumItem(
+                id = "album-$index",
+                title = title,
+                artists = listOf(ArtistTiny(id = "artist-$index", name = "Various")),
+                year = "2026",
+                thumbnail = null,
+            )
+        }
 
     private fun capture(root: View, path: String) {
         val width = 1080

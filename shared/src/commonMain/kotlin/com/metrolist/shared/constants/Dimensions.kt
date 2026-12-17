@@ -73,7 +73,11 @@ fun gridTileSize(
 fun gridTileColumns(
     availableWidth: Dp,
     size: GridItemSize,
-): Int = speedDialLayout(availableWidth, size).columns
+): Int {
+    // Oud: phones always show the two-column grid from the design spec.
+    if (availableWidth < 600.dp) return 2
+    return speedDialLayout(availableWidth, size).columns
+}
 
 @Composable
 fun currentGridThumbnailHeight(): Dp {

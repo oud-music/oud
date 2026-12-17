@@ -419,7 +419,7 @@ fun SongListItem(
             ListItemTitle(
                 text = effectiveSong.title,
                 style = MaterialTheme.typography.bodyLarge,
-                fontWeight = if (isCurrent) FontWeight.Bold else FontWeight.Medium,
+                fontWeight = if (isCurrent) FontWeight.Bold else FontWeight.SemiBold,
                 color = contentColor,
                 maxLines = if (!effectiveSong.isPodcast && Settings.shared.multilineSongTitles) 3 else 1,
             )
