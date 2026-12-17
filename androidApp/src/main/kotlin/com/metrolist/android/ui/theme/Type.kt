@@ -44,9 +44,8 @@ private fun oudSansFamily(context: Context): FontFamily {
             R.font.ko_sans_bold to FontWeight.Bold,
         )
     val fonts =
-        weights.mapNotNull { (resId, weight) ->
-            val typeface = oudTypeface(context, resId) ?: return@mapNotNull null
-            Font(typeface, weight)
+        weights.map { (resId, weight) ->
+            Font(resId, weight)
         }
     return if (fonts.isEmpty()) FontFamily.Default else FontFamily(fonts)
 }
