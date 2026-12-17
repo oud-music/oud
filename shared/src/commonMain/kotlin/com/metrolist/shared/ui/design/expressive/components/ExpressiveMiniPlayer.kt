@@ -138,8 +138,9 @@ fun ExpressiveMiniPlayer(
     val buttons = settings.expressiveMiniPlayerButtons
     val haptics = rememberMetrolistHaptics()
     val scheme = MaterialTheme.colorScheme
-    val containerColor = scheme.primaryContainer
-    val onContainer = scheme.onPrimaryContainer
+    // Oud: the mini player is a #333333 surface with white text and a green accent.
+    val containerColor = scheme.surfaceVariant
+    val onContainer = Color.White
     val artworkShape = if (settings.expressiveMiniPlayerCookieArtwork) currentSongArtworkShape() else CircleShape
     val marquee = rememberTrackMarquee(song.id, active, 3_000L)
     val layoutDirection = LocalLayoutDirection.current
@@ -220,8 +221,9 @@ fun ExpressiveMiniPlayer(
                 modifier = Modifier.fillMaxWidth().height(ExpressiveMiniPlayerHeight),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                val showProgress = settings.showExpressiveMiniPlayerProgress && progressAvailable
-                val artworkSize = if (showProgress) ExpressiveMiniPlayerRingedArtworkSize else 44.dp
+                // Oud: 48dp artwork, no progress ring; progress sits in a thin line under the bar.
+                val showProgress = false
+                val artworkSize = 48.dp
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier.size(44.dp),
@@ -282,8 +284,8 @@ fun ExpressiveMiniPlayer(
                         WavyCircularProgressIndicator(
                             progress = progress,
                             modifier = Modifier.requiredSize(ExpressiveMiniPlayerProgressRingSize),
-                            color = onContainer,
-                            trackColor = onContainer.copy(alpha = 0.25f),
+                            color = scheme.primary,
+                            trackColor = scheme.primary.copy(alpha = 0.25f),
                             animate = active && isPlaying && !isLoading,
                         )
                     }
@@ -294,7 +296,7 @@ fun ExpressiveMiniPlayer(
                         text = song.title,
                         style =
                             MaterialTheme.typography.titleSmall.copy(
-                                fontSize = 15.sp,
+                                fontSize = 14.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 letterSpacing = (-0.2).sp,
                             ),
@@ -306,8 +308,8 @@ fun ExpressiveMiniPlayer(
                     )
                     Text(
                         text = song.artists.displayNames(),
-                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, letterSpacing = 0.sp),
-                        color = onContainer.copy(alpha = 0.7f),
+                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, letterSpacing = 0.sp),
+                        color = OudMiniPlayerSubtitle,
                         maxLines = 1,
                         softWrap = false,
                         overflow = TextOverflow.Ellipsis,
@@ -327,8 +329,8 @@ fun ExpressiveMiniPlayer(
                                     ExpressiveMiniButton(
                                         icon = MetrolistIcons.Rounded.SkipPrevious,
                                         description = stringResource(Res.string.previous),
-                                        background = scheme.onPrimary,
-                                        tint = scheme.primary,
+                                        background = Color.Transparent,
+                                        tint = onContainer,
                                         enabled = canSkipPrevious,
                                         onClick = onSkipPrevious,
                                     )
@@ -351,8 +353,8 @@ fun ExpressiveMiniPlayer(
                                     ExpressiveMiniButton(
                                         icon = MetrolistIcons.Rounded.SkipNext,
                                         description = stringResource(Res.string.next),
-                                        background = scheme.onPrimary,
-                                        tint = scheme.primary,
+                                        background = Color.Transparent,
+                                        tint = onContainer,
                                         enabled = canSkipNext,
                                         onClick = onSkipNext,
                                     )
@@ -362,8 +364,8 @@ fun ExpressiveMiniPlayer(
                                     ExpressiveMiniButton(
                                         icon = MetrolistIcons.AutoMirrored.Outlined.PlaylistAdd,
                                         description = stringResource(Res.string.add_to_playlist),
-                                        background = scheme.onPrimary,
-                                        tint = scheme.primary,
+                                        background = Color.Transparent,
+                                        tint = onContainer,
                                         enabled = onAddToPlaylist != null,
                                         onClick = {
                                             haptics.perform(HapticEvent.PRESS)
@@ -388,8 +390,8 @@ fun ExpressiveMiniPlayer(
                                                     Res.string.mini_player_subscribe_artist
                                                 },
                                             ),
-                                        background = scheme.onPrimary,
-                                        tint = scheme.primary,
+                                        background = Color.Transparent,
+                                        tint = onContainer,
                                         enabled = onSubscribeToggle != null,
                                         onClick = {
                                             haptics.toggle(!isArtistSubscribed)
@@ -405,7 +407,7 @@ fun ExpressiveMiniPlayer(
                                             stringResource(
                                                 if (isLiked) Res.string.remove_from_favorites else Res.string.add_to_favorites,
                                             ),
-                                        background = scheme.onPrimary,
+                                        background = Color.Transparent,
                                         tint = if (isLiked) scheme.error else scheme.primary,
                                         enabled = onLike != null,
                                         onClick = {
@@ -419,9 +421,28 @@ fun ExpressiveMiniPlayer(
                     }
                 }
             }
+            if (progressAvailable) {
+                val fraction = progress().coerceIn(0f, 1f)
+                Box(
+                    Modifier
+                        .align(Alignment.BottomStart)
+                        .fillMaxWidth()
+                        .height(2.dp)
+                        .background(scheme.outline),
+                )
+                Box(
+                    Modifier
+                        .align(Alignment.BottomStart)
+                        .fillMaxWidth(fraction)
+                        .height(2.dp)
+                        .background(scheme.primary),
+                )
+            }
         }
     }
 }
+
+private val OudMiniPlayerSubtitle = Color(0xFFB3B3B3)
 
 @Composable
 private fun ExpressiveMiniButton(

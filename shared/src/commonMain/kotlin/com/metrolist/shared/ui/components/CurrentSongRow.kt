@@ -27,6 +27,9 @@ data class CurrentSongColors(
     val link: Color,
 )
 
+private val OudCurrentRowSurface = Color(0xFF1F1F1F)
+private val OudCurrentRowSubtitle = Color(0xFFB3B3B3)
+
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun animateCurrentSongColors(
@@ -56,11 +59,12 @@ fun animateCurrentSongColors(
         }
     }
     val value = progress.value
+    // Oud: the playing row is a subtle #1F1F1F surface with a green title, not a full green pill.
     return CurrentSongColors(
-        container = lerp(container, colorScheme.primaryContainer, value),
-        content = lerp(content, colorScheme.onPrimaryContainer, value),
-        subtitle = lerp(subtitle, colorScheme.onPrimaryContainer, value),
-        link = lerp(colorScheme.primary, colorScheme.onPrimaryContainer, value),
+        container = lerp(container, OudCurrentRowSurface, value),
+        content = lerp(content, colorScheme.primary, value),
+        subtitle = lerp(subtitle, OudCurrentRowSubtitle, value),
+        link = lerp(colorScheme.primary, colorScheme.primary, value),
     )
 }
 

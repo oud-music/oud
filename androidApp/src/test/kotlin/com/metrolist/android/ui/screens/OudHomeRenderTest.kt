@@ -33,11 +33,14 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.model.AlbumItem
@@ -187,6 +190,7 @@ class OudHomeRenderTest {
         val song = sampleSongs().first()
         activity.setContent {
             MaterialTheme(colorScheme = oudScheme) {
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                 Column(Modifier.fillMaxSize().background(Color(0xFF121212))) {
                     MiniPlayer(
                         song = song,
@@ -201,6 +205,7 @@ class OudHomeRenderTest {
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
+                }
             }
         }
         captureTo(activity, "oud-miniplayer.png")
@@ -214,6 +219,7 @@ class OudHomeRenderTest {
         val activity = controller.get()
         activity.setContent {
             MaterialTheme(colorScheme = oudScheme) {
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                 Column(
                     Modifier.fillMaxSize().background(Color(0xFF121212)).padding(horizontal = 24.dp, vertical = 32.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
@@ -266,6 +272,7 @@ class OudHomeRenderTest {
                         Icon(MetrolistIcons.Rounded.SkipNext, contentDescription = null, tint = Color.White, modifier = Modifier.size(40.dp))
                         Icon(MetrolistIcons.Rounded.Repeat, contentDescription = null, tint = Color(0xFFB3B3B3), modifier = Modifier.size(24.dp))
                     }
+                }
                 }
             }
         }
