@@ -42,7 +42,8 @@ class OudStartupTest {
             File(dir, "startup-hang.txt").writeText(report.appendLine("not the Oud App class").toString())
             return
         }
-        val deadline = System.currentTimeMillis() + 60_000
+        val startedAt = System.currentTimeMillis()
+        val deadline = startedAt + 60_000
         var idleError: Throwable? = null
         while (System.currentTimeMillis() < deadline && !oud.startup.isReady) {
             try {
@@ -55,6 +56,8 @@ class OudStartupTest {
         }
         idleError?.let { report.appendLine("main looper threw: " + it.stackTraceToString()) }
         report.appendLine("isReady=${oud.startup.isReady}")
+        report.appendLine("readyAfterMs=${System.currentTimeMillis() - startedAt}")
+        report.appendLine("appStartupReadyMs=${oud.startupReadyMs}")
         if (!oud.startup.isReady) {
             report.appendLine("---- thread dump ----")
             Thread.getAllStackTraces().forEach { (thread, stack) ->

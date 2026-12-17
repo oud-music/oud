@@ -115,6 +115,9 @@ class App :
     internal lateinit var recovery: StartupRecovery
         private set
     internal var infrastructureReady = false
+
+    /** Milliseconds from process start to a ready UI, set once startup completes. */
+    internal var startupReadyMs: Long = -1L
         private set
     internal var restoringBackup = false
         private set
@@ -206,11 +209,20 @@ class App :
                     start = {
                         initializeApp(appStart)
                         infrastructureReady = true
-                        withContext(Dispatchers.IO) {
-                            Snapshot.withMutableSnapshot { SongLikeState.initialize() }
-                            AuthManager().restorePersistedSession()
+                        // Oud: the UI opens as soon as the app graph exists. Session restore and the
+                        // database-dependent services run in the background, so a slow disk or a slow
+                        // network can never hold the splash screen.
+                        startupReadyMs = SystemClock.elapsedRealtime() - appStart
+                        Timber.tag(TAG).i("startup ready in %d ms", startupReadyMs)
+                        get<CoroutineScope>().launch {
+                            withContext(Dispatchers.IO) {
+                                Snapshot.withMutableSnapshot { SongLikeState.initialize() }
+                                AuthManager().restorePersistedSession()
+                            }
+                            if (onboardingManager.isComplete) {
+                                withContext(Dispatchers.Main) { startDatabaseDependentServices() }
+                            }
                         }
-                        if (onboardingManager.isComplete) startDatabaseDependentServices()
                     },
                 )
                 restoringBackup = false
