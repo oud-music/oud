@@ -11,6 +11,15 @@ import android.view.View
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -20,9 +29,15 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.Text
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.model.AlbumItem
@@ -31,6 +46,8 @@ import com.metrolist.shared.model.Chip
 import com.metrolist.shared.model.HomeSection
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.ui.components.MiniPlayer
+import com.metrolist.shared.ui.components.sliders.PlaybackProgressSlider
+import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.components.SongListItem
 import com.metrolist.shared.ui.components.YTGridItem
 import com.metrolist.shared.viewmodels.HomeViewModel.HomeUiState
@@ -187,6 +204,72 @@ class OudHomeRenderTest {
             }
         }
         captureTo(activity, "oud-miniplayer.png")
+    }
+
+
+    @Test
+    fun renderPlayerFrame() {
+        AndroidContextProvider.applicationContext = org.robolectric.RuntimeEnvironment.getApplication()
+        val controller = Robolectric.buildActivity(ComponentActivity::class.java).setup()
+        val activity = controller.get()
+        activity.setContent {
+            MaterialTheme(colorScheme = oudScheme) {
+                Column(
+                    Modifier.fillMaxSize().background(Color(0xFF121212)).padding(horizontal = 24.dp, vertical = 32.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Box(
+                        Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(12.dp)).background(Color(0xFF333333)),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            MetrolistIcons.Rounded.PlayArrow,
+                            contentDescription = null,
+                            tint = Color(0xFFB3B3B3),
+                            modifier = Modifier.size(96.dp),
+                        )
+                    }
+                    Spacer(Modifier.height(28.dp))
+                    Column(Modifier.fillMaxWidth()) {
+                        Text(
+                            "3la Bali",
+                            style = MaterialTheme.typography.headlineSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = Color.White,
+                        )
+                        Spacer(Modifier.height(4.dp))
+                        Text("Amr Diab", style = MaterialTheme.typography.bodyMedium, color = Color(0xFFB3B3B3))
+                    }
+                    Spacer(Modifier.height(20.dp))
+                    PlaybackProgressSlider(
+                        value = 0.42f,
+                        onValueChange = {},
+                        onValueChangeFinished = {},
+                        isPlaying = true,
+                        modifier = Modifier.fillMaxWidth(),
+                        colors =
+                            SliderDefaults.colors(
+                                thumbColor = Color(0xFF1ED760),
+                                activeTrackColor = Color(0xFF1ED760),
+                                inactiveTrackColor = Color(0xFF3E3E3E),
+                            ),
+                    )
+                    Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                        Icon(MetrolistIcons.Rounded.Shuffle, contentDescription = null, tint = Color(0xFFB3B3B3), modifier = Modifier.size(24.dp))
+                        Icon(MetrolistIcons.Rounded.SkipPrevious, contentDescription = null, tint = Color.White, modifier = Modifier.size(40.dp))
+                        Box(
+                            Modifier.size(64.dp).clip(CircleShape).background(Color(0xFF1ED760)),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(MetrolistIcons.Rounded.Pause, contentDescription = null, tint = Color(0xFF121212), modifier = Modifier.size(32.dp))
+                        }
+                        Icon(MetrolistIcons.Rounded.SkipNext, contentDescription = null, tint = Color.White, modifier = Modifier.size(40.dp))
+                        Icon(MetrolistIcons.Rounded.Repeat, contentDescription = null, tint = Color(0xFFB3B3B3), modifier = Modifier.size(24.dp))
+                    }
+                }
+            }
+        }
+        captureTo(activity, "oud-player.png")
     }
 
     private fun captureTo(activity: ComponentActivity, name: String) {
