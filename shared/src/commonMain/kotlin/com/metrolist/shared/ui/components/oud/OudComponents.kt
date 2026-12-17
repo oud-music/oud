@@ -101,7 +101,7 @@ fun OudListRow(
             Text(
                 text = subtitle,
                 color = OudColors.TextSecondary,
-                fontSize = 13.sp,
+                fontSize = 14.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -164,7 +164,7 @@ fun OudSectionHeader(
         Text(
             text = title,
             color = OudColors.TextPrimary,
-            fontSize = 24.sp,
+            fontSize = 30.sp,
             fontWeight = FontWeight.Bold,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,

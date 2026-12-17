@@ -288,7 +288,7 @@ class OudHomeRenderTest {
                         tabs = listOf(
                             com.metrolist.shared.ui.components.oud.OudTab("الرئيسية", MetrolistIcons.Filled.Home),
                             com.metrolist.shared.ui.components.oud.OudTab("بحث", MetrolistIcons.Filled.Search),
-                            com.metrolist.shared.ui.components.oud.OudTab("مكتبتك", MetrolistIcons.Filled.LibraryMusic),
+                            com.metrolist.shared.ui.components.oud.OudTab("مكتبتك الموسيقية", MetrolistIcons.Filled.LibraryMusic),
                         ),
                         selectedIndex = 0,
                         onSelect = {},
