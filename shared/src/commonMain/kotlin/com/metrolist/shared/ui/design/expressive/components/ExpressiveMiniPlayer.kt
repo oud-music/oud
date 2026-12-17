@@ -36,6 +36,7 @@ import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -423,6 +424,7 @@ fun ExpressiveMiniPlayer(
             }
             if (progressAvailable) {
                 val fraction = progress().coerceIn(0f, 1f)
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                 Box(
                     Modifier
                         .align(Alignment.BottomStart)
@@ -437,6 +439,7 @@ fun ExpressiveMiniPlayer(
                         .height(2.dp)
                         .background(scheme.primary),
                 )
+                }
             }
         }
     }

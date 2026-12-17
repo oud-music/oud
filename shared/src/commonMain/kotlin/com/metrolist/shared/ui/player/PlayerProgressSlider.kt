@@ -13,6 +13,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
@@ -24,12 +25,14 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.cd_playback_position
@@ -168,6 +171,8 @@ internal fun PlayerProgressSlider(
     val metroTransitionState = remember { MetroProgressTransitionState() }
     val occurrenceId by viewModel.currentTrackOccurrenceId.collectWhilePlayerActive(positionActive)
     key(songId, isLive) {
+        // Oud: the progress bar always runs left to right, in Arabic too.
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         PlaybackProgressSlider(
             songId = occurrenceId,
             metroTransitionState = metroTransitionState,
@@ -239,6 +244,7 @@ internal fun PlayerProgressSlider(
                     )
                 },
         )
+        }
     }
 
     if (showTimers) {
