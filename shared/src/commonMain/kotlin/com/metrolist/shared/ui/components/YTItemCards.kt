@@ -338,9 +338,9 @@ fun SongListItem(
                 .fillMaxWidth()
                 .heightIn(min = 68.dp)
                 .alpha(if (enabled) 1f else 0.38f)
-                .clip(if (isCurrent) CircleShape else gridCellShape())
+                .clip(if (isCurrent) RoundedCornerShape(8.dp) else gridCellShape())
                 .background(colors.container)
-                .focusOutline(if (isCurrent) CircleShape else gridCellShape())
+                .focusOutline(if (isCurrent) RoundedCornerShape(8.dp) else gridCellShape())
                 .currentSongSemantics(isCurrent, isPlaying)
                 .combinedClickable(
                     onClick = {
