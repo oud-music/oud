@@ -27,6 +27,11 @@ object OudIcons {
         filled("Oud.Home", "M915.4,-727.6L513.2,-972.2Q479,-993 444.9,-972.1L44.6,-727.6Q19,-712 19,-682L19,-42Q19,-4 57,-4L387.6,-4L387.6,-4L387.6,-324L387.6,-324L570.4,-324L570.4,-324L570.4,-4L570.4,-4L903,-4Q941,-4 941,-42L941,-682Q941,-712 915.4,-727.6Z")
     }
 
+    /** The same house as an outline, for the inactive tab. */
+    val HomeOutlined: ImageVector by lazy {
+        stroked("Oud.HomeOutlined", 88.0f, listOf("M871.8,-702.8L509.9,-923Q479.1,-941.7 448.4,-922.9L88.1,-702.9Q65.1,-688.8 65.1,-661.8L65.1,-85.8Q65.1,-51.6 99.3,-51.6L396.8,-51.6L396.8,-51.6L396.8,-339.6L396.8,-339.6L561.4,-339.6L561.4,-339.6L561.4,-51.6L561.4,-51.6L860.7,-51.6Q894.9,-51.6 894.9,-85.8L894.9,-661.8Q894.9,-688.8 871.8,-702.8Z" to StrokeCap.Round))
+    }
+
     /** Heavy ring with a short rounded handle. */
     val Search: ImageVector by lazy {
         stroked("Oud.Search", 90.0f, listOf("M809,-536C809,-325.6 638.4,-155 428,-155C217.6,-155 47,-325.6 47,-536C47,-746.4 217.6,-917 428,-917C638.4,-917 809,-746.4 809,-536Z" to StrokeCap.Butt, "M729.2,-234.8L926.2,-37.8" to StrokeCap.Round))

@@ -188,14 +188,14 @@ private fun TitleRow(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    imageVector = MetrolistIcons.Rounded.Add,
+                    imageVector = MetrolistIcons.Filled.Add,
                     contentDescription = null,
                     tint = Color.White,
                     modifier = Modifier.size(20.dp),
                 )
             }
             Icon(
-                imageVector = MetrolistIcons.Rounded.Close,
+                imageVector = MetrolistIcons.Filled.Close,
                 contentDescription = null,
                 tint = Color.White,
                 modifier = Modifier.size(22.dp),

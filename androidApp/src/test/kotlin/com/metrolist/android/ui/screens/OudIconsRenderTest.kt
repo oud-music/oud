@@ -13,7 +13,9 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -126,24 +128,37 @@ class OudIconsRenderTest {
         val activity = controller.get()
         activity.setContent {
             MaterialTheme(colorScheme = darkColorScheme(background = background, surface = background)) {
-                Column(
-                    Modifier.fillMaxSize().background(background),
-                    verticalArrangement = Arrangement.Bottom,
-                ) {
+                Box(Modifier.fillMaxSize().background(background)) {
+                    // rows behind the bar, to show it is translucent
+                    Column(Modifier.fillMaxSize()) {
+                        repeat(9) { i ->
+                            Row(
+                                Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Box(
+                                    Modifier.size(48.dp).clip(RoundedCornerShape(4.dp)).background(Color(0xFF3A3A3A)),
+                                )
+                                Spacer(Modifier.width(12.dp))
+                                Text("Song ${i + 1}", color = Color.White, fontSize = 17.sp)
+                            }
+                        }
+                    }
                     OudBottomBar(
                         tabs =
                             listOf(
-                                OudTab(label = "الرئيسية", icon = OudIcons.Home),
-                                OudTab(label = "بحث", icon = OudIcons.Search),
-                                OudTab(label = "مكتبتك", icon = OudIcons.Library),
+                                OudTab("الرئيسية", OudIcons.Home, OudIcons.HomeOutlined),
+                                OudTab("بحث", OudIcons.Search),
+                                OudTab("مكتبتك الموسيقية", OudIcons.Library),
                             ),
                         selectedIndex = 0,
                         onSelect = {},
+                        modifier = Modifier.align(Alignment.BottomCenter),
                     )
                 }
             }
         }
-        captureTo(activity, "oud-bottombar.png", 1080, 420)
+        captureTo(activity, "oud-bottombar.png", 1080, 900)
     }
 
     @Test

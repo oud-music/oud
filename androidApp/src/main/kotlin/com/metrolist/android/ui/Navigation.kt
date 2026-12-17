@@ -80,9 +80,9 @@ val Screen.labelRes: StringResource?
             else -> null
         }
 
-// Oud bottom bar: the three tabs are filled in both states, only the colour changes.
+// Oud bottom bar: white in both states; the selected tab uses the filled icon.
 private val OudTabActive = Color(0xFFFFFFFF)
-private val OudTabInactive = Color(0xFF8A8A8A)
+private val OudTabInactive = Color(0xFFFFFFFF)
 
 private val Screen.isOudTab: Boolean
     get() = this == Screen.Home || this == Screen.Search || this == Screen.Library
@@ -90,7 +90,7 @@ private val Screen.isOudTab: Boolean
 val Screen.icon: ImageVector?
     get() =
         when (this) {
-            Screen.Home -> OudIcons.Home
+            Screen.Home -> OudIcons.HomeOutlined
             Screen.Library -> OudIcons.Library
             Screen.Search -> OudIcons.Search
             Screen.Settings -> MetrolistIcons.Outlined.Settings

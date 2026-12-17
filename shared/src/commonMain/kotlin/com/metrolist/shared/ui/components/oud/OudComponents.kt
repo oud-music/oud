@@ -25,6 +25,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
@@ -249,9 +250,14 @@ fun OudMediaCard(
 data class OudTab(
     val label: String,
     val icon: ImageVector,
+    val iconOutlined: ImageVector = icon,
 )
 
-/** Bottom bar with three tabs: home, search, your library. */
+/**
+ * The floating bottom bar: content scrolls behind it, a scrim fades it out, and the
+ * panel itself sits 11dp in from each side with 10dp top corners, running to the
+ * bottom edge. Icons and labels are white; the selected tab is the filled icon.
+ */
 @Composable
 fun OudBottomBar(
     tabs: List<OudTab>,
@@ -259,34 +265,48 @@ fun OudBottomBar(
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Row(
-        modifier =
-            modifier
+    Column(modifier.fillMaxWidth()) {
+        Box(
+            Modifier
                 .fillMaxWidth()
-                .background(OudColors.Background)
-                .padding(vertical = 8.dp),
-        horizontalArrangement = Arrangement.SpaceEvenly,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        tabs.forEachIndexed { index, tab ->
-            val selected = index == selectedIndex
-            Column(
-                modifier = Modifier.weight(1f).clickable { onSelect(index) },
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Icon(
-                    imageVector = tab.icon,
-                    contentDescription = tab.label,
-                    tint = if (selected) OudColors.TextPrimary else OudColors.TextSecondary,
-                    modifier = Modifier.size(24.dp),
-                )
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    text = tab.label,
-                    color = if (selected) OudColors.TextPrimary else OudColors.TextSecondary,
-                    fontSize = 11.sp,
-                    maxLines = 1,
-                )
+                .height(72.dp)
+                .background(
+                    Brush.verticalGradient(
+                        listOf(Color.Transparent, Color.Black.copy(alpha = 0.85f)),
+                    ),
+                ),
+        )
+        Row(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 11.dp)
+                    .clip(RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp))
+                    .background(Color(0xD61E1E1E))
+                    .padding(vertical = 10.dp),
+            horizontalArrangement = Arrangement.SpaceEvenly,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            tabs.forEachIndexed { index, tab ->
+                val selected = index == selectedIndex
+                Column(
+                    modifier = Modifier.weight(1f).clickable { onSelect(index) },
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Icon(
+                        imageVector = if (selected) tab.icon else tab.iconOutlined,
+                        contentDescription = tab.label,
+                        tint = OudColors.TextPrimary,
+                        modifier = Modifier.size(24.dp),
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        text = tab.label,
+                        color = OudColors.TextPrimary,
+                        fontSize = 11.sp,
+                        maxLines = 1,
+                    )
+                }
             }
         }
     }
