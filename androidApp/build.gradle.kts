@@ -338,8 +338,7 @@ android {
             matchingFallbacks += "release"
         }
         debug {
-            applicationIdSuffix = ".debug"
-            manifestPlaceholders["appLabel"] = "@string/app_name_debug"
+            manifestPlaceholders["appLabel"] = "@string/app_name"
         }
     }
 

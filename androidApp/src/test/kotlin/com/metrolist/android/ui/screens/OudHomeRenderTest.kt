@@ -28,7 +28,6 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import org.robolectric.shadows.ShadowLooper
 import java.io.File
 import java.io.FileOutputStream
 
@@ -75,10 +74,14 @@ class OudHomeRenderTest {
                 )
             }
         }
-        ShadowLooper.idleMainLooper()
-        ShadowLooper.runUiThreadTasksIncludingDelayedTasks()
         val dir = System.getenv("OUD_RENDER_DIR") ?: "build/renders"
-        capture(activity.window.decorView, "$dir/oud-home.png")
+        File(dir).mkdirs()
+        try {
+            capture(activity.window.decorView, "$dir/oud-home.png")
+        } catch (th: Throwable) {
+            File(dir, "render-error.txt").writeText(th.stackTraceToString())
+            throw th
+        }
     }
 
     private fun capture(root: View, path: String) {

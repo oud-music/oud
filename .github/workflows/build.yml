@@ -44,7 +44,7 @@ jobs:
           echo "apk: $APK"
           rm -rf /tmp/oud-out && mkdir -p /tmp/oud-out
           cp "$APK" /tmp/oud-out/oud-debug.apk
-          if [ -f androidApp/build/renders/oud-home.png ]; then cp androidApp/build/renders/oud-home.png /tmp/oud-out/oud-home.png; fi
+          if [ -d androidApp/build/renders ]; then cp -r androidApp/build/renders/. /tmp/oud-out/ || true; fi
           cd /tmp/oud-out
           git init -q -b builds
           git -c user.email=ci@oud.invalid -c user.name=oud-ci add -A
