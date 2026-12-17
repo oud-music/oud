@@ -22,6 +22,7 @@ import com.metrolist.shared.model.Chip
 import com.metrolist.shared.model.HomeSection
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.viewmodels.HomeViewModel.HomeUiState
+import com.metrolist.shared.youtube.playback.AndroidContextProvider
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -57,6 +58,8 @@ class OudHomeRenderTest {
 
     @Test
     fun renderHome() {
+        // Settings.shared needs an application context, exactly as Application.onCreate sets it.
+        AndroidContextProvider.applicationContext = org.robolectric.RuntimeEnvironment.getApplication()
         val controller = Robolectric.buildActivity(ComponentActivity::class.java).setup()
         val activity = controller.get()
         activity.setContent {
