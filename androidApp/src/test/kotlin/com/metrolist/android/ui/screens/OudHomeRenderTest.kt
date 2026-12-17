@@ -242,6 +242,63 @@ class OudHomeRenderTest {
         captureTo(activity, "oud-player.png")
     }
 
+    @Test
+    fun renderComponents() {
+        AndroidContextProvider.applicationContext = org.robolectric.RuntimeEnvironment.getApplication()
+        val controller = Robolectric.buildActivity(ComponentActivity::class.java).setup()
+        val activity = controller.get()
+        activity.setContent {
+            MaterialTheme(colorScheme = oudScheme, typography = com.metrolist.android.ui.theme.getAppTypography()) {
+                androidx.compose.foundation.layout.Column(
+                    Modifier.fillMaxSize().background(Color(0xFF121212)).padding(vertical = 12.dp),
+                ) {
+                    androidx.compose.foundation.layout.Row(
+                        Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                        horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
+                    ) {
+                        com.metrolist.shared.ui.components.oud.OudPill(text = "الكل", selected = true, onClick = {})
+                        com.metrolist.shared.ui.components.oud.OudPill(text = "الموسيقى", selected = false, onClick = {})
+                    }
+                    com.metrolist.shared.ui.components.oud.OudSectionHeader(title = "أغاني فضلت تسمعها اليومين اللي فاتو")
+                    com.metrolist.shared.ui.components.oud.OudListRow(
+                        title = "3la Bali",
+                        subtitle = "شيرين",
+                        isPlayed = true,
+                        onMoreClick = {},
+                    )
+                    com.metrolist.shared.ui.components.oud.OudListRow(
+                        title = "Tenzi Feen",
+                        subtitle = "Cairokee",
+                        isCurrent = true,
+                        onMoreClick = {},
+                    )
+                    com.metrolist.shared.ui.components.oud.OudSectionHeader(
+                        title = "ابدأ السماع",
+                        subtitle = "استمتع بجلسة حسب أذواقك المختلفة في الموسيقى",
+                    )
+                    androidx.compose.foundation.layout.Row(
+                        Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                        horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp),
+                    ) {
+                        com.metrolist.shared.ui.components.oud.OudMediaCard(title = "Mix 1", subtitle = "Amr Diab")
+                        com.metrolist.shared.ui.components.oud.OudMediaCard(title = "Mix 2", subtitle = "Cairokee")
+                    }
+                    Spacer(Modifier.height(16.dp))
+                    com.metrolist.shared.ui.components.oud.OudBottomBar(
+                        tabs = listOf(
+                            com.metrolist.shared.ui.components.oud.OudTab("الرئيسية", MetrolistIcons.Filled.Home),
+                            com.metrolist.shared.ui.components.oud.OudTab("بحث", MetrolistIcons.Filled.Search),
+                            com.metrolist.shared.ui.components.oud.OudTab("مكتبتك", MetrolistIcons.Filled.LibraryMusic),
+                        ),
+                        selectedIndex = 0,
+                        onSelect = {},
+                    )
+                }
+            }
+        }
+        captureTo(activity, "oud-components.png")
+    }
+
     private fun captureTo(activity: ComponentActivity, name: String) {
         val dir = System.getenv("OUD_RENDER_DIR") ?: "build/renders"
         File(dir).mkdirs()
