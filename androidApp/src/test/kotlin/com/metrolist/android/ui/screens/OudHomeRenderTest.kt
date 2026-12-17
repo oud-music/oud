@@ -77,7 +77,8 @@ class OudHomeRenderTest {
         }
         ShadowLooper.idleMainLooper()
         ShadowLooper.runUiThreadTasksIncludingDelayedTasks()
-        capture(activity.window.decorView, "/downloads/oud/oud-home.png")
+        val dir = System.getenv("OUD_RENDER_DIR") ?: "build/renders"
+        capture(activity.window.decorView, "$dir/oud-home.png")
     }
 
     private fun capture(root: View, path: String) {

@@ -25,7 +25,10 @@ jobs:
           yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
           "$SDKMANAGER" "platform-tools" "platforms;android-37.2" "build-tools;36.0.0" "ndk;30.0.16248370"
       - name: Build debug APK
-        run: ./gradlew :androidApp:assembleStandardDebug --no-daemon --stacktrace --console=plain
+        run: ./gradlew :androidApp:assembleStandardDebug --no-daemon --max-workers=4 --stacktrace --console=plain "-Dorg.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8"
+      - name: Render home screen (Robolectric)
+        continue-on-error: true
+        run: ./gradlew :androidApp:testStandardDebugUnitTest --tests '*OudHomeRenderTest*' --no-daemon --max-workers=4 --stacktrace --console=plain "-Dorg.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8"
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
@@ -40,9 +43,10 @@ jobs:
           echo "apk: $APK"
           rm -rf /tmp/oud-out && mkdir -p /tmp/oud-out
           cp "$APK" /tmp/oud-out/oud-debug.apk
+          if [ -f androidApp/build/renders/oud-home.png ]; then cp androidApp/build/renders/oud-home.png /tmp/oud-out/oud-home.png; fi
           cd /tmp/oud-out
           git init -q -b builds
-          git -c user.email=ci@oud.invalid -c user.name=oud-ci add oud-debug.apk
+          git -c user.email=ci@oud.invalid -c user.name=oud-ci add -A
           git -c user.email=ci@oud.invalid -c user.name=oud-ci commit -q -m "apk ${GITHUB_SHA}"
           git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" builds
         env:
