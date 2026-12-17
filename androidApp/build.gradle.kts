@@ -429,10 +429,9 @@ val composeStringsResource =
 
 androidComponents {
     beforeVariants { variantBuilder ->
-        // The foss flavor is distributed as one release APK. Its debug and benchmark variants stay
-        // disabled so a build tree only ever holds that one FOSS APK; with them enabled, assembleDebug
-        // and assemble would drop extra FOSS APKs next to it.
-        if (variantBuilder.flavorName == "foss" && variantBuilder.buildType != "release") {
+        // Oud: the foss debug variant stays enabled so CI can build and ship an installable APK.
+        // Only the benchmark variant remains disabled.
+        if (variantBuilder.flavorName == "foss" && variantBuilder.buildType == "benchmark") {
             variantBuilder.enable = false
         }
     }
