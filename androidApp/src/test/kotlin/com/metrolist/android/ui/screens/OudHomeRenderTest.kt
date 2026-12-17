@@ -43,6 +43,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.metrolist.android.R
 import com.metrolist.shared.model.AlbumItem
 import com.metrolist.shared.model.ArtistTiny
 import com.metrolist.shared.model.Chip
@@ -97,6 +98,21 @@ class OudHomeRenderTest {
             onPrimaryContainer = Color(0xFF121212),
             outline = Color(0xFF3E3E3E),
             outlineVariant = Color(0xFF3E3E3E),
+        )
+
+
+    private val plexFamily =
+        androidx.compose.ui.text.font.FontFamily(
+            androidx.compose.ui.text.font.Font(R.font.oud_plex_regular, androidx.compose.ui.text.font.FontWeight.Normal),
+            androidx.compose.ui.text.font.Font(R.font.oud_plex_bold, androidx.compose.ui.text.font.FontWeight.Bold),
+        )
+    private val rubikFamily =
+        androidx.compose.ui.text.font.FontFamily(
+            androidx.compose.ui.text.font.Font(R.font.oud_rubik),
+        )
+    private val cairoFamily =
+        androidx.compose.ui.text.font.FontFamily(
+            androidx.compose.ui.text.font.Font(R.font.oud_cairo),
         )
 
     @Test
@@ -214,12 +230,27 @@ class OudHomeRenderTest {
 
 
     @Test
-    fun renderPlayerFrame() {
+    fun renderPlayerIbmPlex() = renderPlayerWithFont(plexFamily, "oud-player-ibm-plex-sans-arabic.png")
+
+    @Test
+    fun renderPlayerRubik() = renderPlayerWithFont(rubikFamily, "oud-player-rubik.png")
+
+    @Test
+    fun renderPlayerCairo() = renderPlayerWithFont(cairoFamily, "oud-player-cairo.png")
+
+    private fun renderPlayerWithFont(
+        family: androidx.compose.ui.text.font.FontFamily,
+        fileName: String,
+    ) {
         AndroidContextProvider.applicationContext = org.robolectric.RuntimeEnvironment.getApplication()
         val controller = Robolectric.buildActivity(ComponentActivity::class.java).setup()
         val activity = controller.get()
         activity.setContent {
             MaterialTheme(colorScheme = oudScheme) {
+                androidx.compose.runtime.CompositionLocalProvider(
+                    androidx.compose.material3.LocalTextStyle provides
+                        androidx.compose.material3.LocalTextStyle.current.copy(fontFamily = family),
+                ) {
                 OudPlayer(
                     title = "احلي حاجة فيكي",
                     artist = "محمد حماقي",
@@ -234,9 +265,10 @@ class OudHomeRenderTest {
                     repeatOn = false,
                     modifier = Modifier.fillMaxSize(),
                 )
+                }
             }
         }
-        captureTo(activity, "oud-player.png")
+        captureTo(activity, fileName)
     }
 
     private fun captureTo(activity: ComponentActivity, name: String) {
