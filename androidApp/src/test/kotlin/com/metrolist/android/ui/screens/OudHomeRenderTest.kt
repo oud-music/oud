@@ -101,19 +101,6 @@ class OudHomeRenderTest {
         )
 
 
-    private val plexFamily =
-        androidx.compose.ui.text.font.FontFamily(
-            androidx.compose.ui.text.font.Font(R.font.oud_plex_regular, androidx.compose.ui.text.font.FontWeight.Normal),
-            androidx.compose.ui.text.font.Font(R.font.oud_plex_bold, androidx.compose.ui.text.font.FontWeight.Bold),
-        )
-    private val rubikFamily =
-        androidx.compose.ui.text.font.FontFamily(
-            androidx.compose.ui.text.font.Font(R.font.oud_rubik),
-        )
-    private val cairoFamily =
-        androidx.compose.ui.text.font.FontFamily(
-            androidx.compose.ui.text.font.Font(R.font.oud_cairo),
-        )
 
     @Test
     fun renderHome() {
@@ -230,27 +217,12 @@ class OudHomeRenderTest {
 
 
     @Test
-    fun renderPlayerIbmPlex() = renderPlayerWithFont(plexFamily, "oud-player-ibm-plex-sans-arabic.png")
-
-    @Test
-    fun renderPlayerRubik() = renderPlayerWithFont(rubikFamily, "oud-player-rubik.png")
-
-    @Test
-    fun renderPlayerCairo() = renderPlayerWithFont(cairoFamily, "oud-player-cairo.png")
-
-    private fun renderPlayerWithFont(
-        family: androidx.compose.ui.text.font.FontFamily,
-        fileName: String,
-    ) {
+    fun renderPlayerFrame() {
         AndroidContextProvider.applicationContext = org.robolectric.RuntimeEnvironment.getApplication()
         val controller = Robolectric.buildActivity(ComponentActivity::class.java).setup()
         val activity = controller.get()
         activity.setContent {
-            MaterialTheme(colorScheme = oudScheme) {
-                androidx.compose.runtime.CompositionLocalProvider(
-                    androidx.compose.material3.LocalTextStyle provides
-                        androidx.compose.material3.LocalTextStyle.current.copy(fontFamily = family),
-                ) {
+            MaterialTheme(colorScheme = oudScheme, typography = com.metrolist.android.ui.theme.getAppTypography()) {
                 OudPlayer(
                     title = "احلي حاجة فيكي",
                     artist = "محمد حماقي",
@@ -265,10 +237,9 @@ class OudHomeRenderTest {
                     repeatOn = false,
                     modifier = Modifier.fillMaxSize(),
                 )
-                }
             }
         }
-        captureTo(activity, fileName)
+        captureTo(activity, "oud-player.png")
     }
 
     private fun captureTo(activity: ComponentActivity, name: String) {
