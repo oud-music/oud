@@ -89,6 +89,7 @@ fun OudPlayer(
                 Modifier
                     // Oud: 58dp margins on a 411dp screen leave the cover 295dp wide, measured
                     // from the Spotify screenshot.
+                    .align(Alignment.CenterHorizontally)
                     .requiredWidth(295.dp)
                     .padding(top = 10.dp)
                     .aspectRatio(1f)
