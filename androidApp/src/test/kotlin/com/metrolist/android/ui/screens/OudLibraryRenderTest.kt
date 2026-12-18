@@ -161,35 +161,34 @@ class OudLibraryRenderTest {
                 }
             }
         }
-        // The library prepares its sorted items in a LaunchedEffect, which Compose dispatches on a
-        // Choreographer frame. Unpause the frame clock and advance the main looper so those frames
-        // actually run, otherwise the screen keeps drawing its loading indicator.
+        val dir = System.getenv("OUD_RENDER_DIR") ?: "build/renders"
+        File(dir).mkdirs()
+        val root = activity.window.decorView
+        root.setBackgroundColor(0xFF121212.toInt())
+        // Composition only starts when the decor view is first measured, so the effects that load the
+        // library are not even queued before this. Measure once, let the effects run, measure again.
         runCatching {
             val choreographer = Class.forName("org.robolectric.shadows.ShadowChoreographer")
             choreographer.getMethod("setPaused", Boolean::class.javaPrimitiveType).invoke(null, false)
         }
         val main = org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper())
-        repeat(20) {
-            main.idleFor(50, java.util.concurrent.TimeUnit.MILLISECONDS)
+        repeat(3) {
+            measureAndLayout(root)
+            repeat(10) {
+                main.idleFor(50, java.util.concurrent.TimeUnit.MILLISECONDS)
+            }
         }
-        val diag = System.getenv("OUD_RENDER_DIR") ?: "build/renders"
-        File(diag, "oud-library-probe.txt").writeText(probe)
-        captureTo(activity, "oud-library.png")
+        File(dir, "oud-library-probe.txt").writeText(probe)
+        measureAndLayout(root)
+        capture(root, "$dir/oud-library.png")
     }
 
-    private fun captureTo(
-        activity: ComponentActivity,
-        name: String,
-    ) {
-        val dir = System.getenv("OUD_RENDER_DIR") ?: "build/renders"
-        File(dir).mkdirs()
-        try {
-            activity.window.decorView.setBackgroundColor(0xFF121212.toInt())
-            capture(activity.window.decorView, "$dir/$name")
-        } catch (th: Throwable) {
-            File(dir, "render-error.txt").appendText("\n" + name + ": " + th.stackTraceToString())
-            throw th
-        }
+    private fun measureAndLayout(root: View) {
+        root.measure(
+            View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(2211, View.MeasureSpec.EXACTLY),
+        )
+        root.layout(0, 0, 1080, 2211)
     }
 
     private fun capture(
@@ -198,11 +197,6 @@ class OudLibraryRenderTest {
     ) {
         val width = 1080
         val height = 2211
-        root.measure(
-            View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
-            View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY),
-        )
-        root.layout(0, 0, width, height)
         val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
         root.draw(Canvas(bitmap))
         val out = File(path)
