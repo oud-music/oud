@@ -297,6 +297,17 @@ android {
         }
     }
 
+    // Oud signs every debug build with the fixed key in keystores/ so an update installs
+    // over the previous APK. The key is the app's signing identity, not a secret.
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("../keystores/oud-debug.jks")
+            storePassword = "ouddebug2026"
+            keyAlias = "oud"
+            keyPassword = "ouddebug2026"
+        }
+    }
+
     val keystorePath = System.getenv("KEYSTORE_PATH") ?: ""
     val storePassword = System.getenv("KEYSTORE_PASSWORD") ?: ""
     val keyAliasName = System.getenv("KEY_ALIAS") ?: ""
@@ -341,6 +352,7 @@ android {
         }
         debug {
             manifestPlaceholders["appLabel"] = "@string/app_name"
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
 

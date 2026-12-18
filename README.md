@@ -1,3 +1,17 @@
+# Oud
+
+Oud is an Android music app built from Metrolist (GPL-3.0).
+
+## Signing
+
+Every build is signed with the fixed key in `keystores/oud-debug.jks`
+(alias `oud`, password `ouddebug2026`, RSA 2048, valid for 10000 days). That key
+is the app's signing identity: keep a copy of it outside GitHub. If it is lost or
+replaced, APKs built with a different key cannot be installed over an existing
+installation, so every user would have to uninstall first.
+
+---
+
 <div style="display: flex; gap: 1rem;">
   <img src="fastlane/metadata/android/en-US/images/icon.png" alt="Metrolist app icon" width="200" height="200" />
   <div>

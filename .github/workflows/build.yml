@@ -25,11 +25,6 @@ jobs:
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
           "$SDKMANAGER" "platform-tools" "platforms;android-37.2" "build-tools;36.0.0" "ndk;30.0.16248370"
-      - name: Restore debug keystore
-        uses: actions/cache@v4
-        with:
-          path: ~/.android/debug.keystore
-          key: oud-debug-keystore-v1
       - name: Build debug APK
         run: |
           set -o pipefail
@@ -52,14 +47,6 @@ jobs:
           if [ -n "$APK" ]; then
             "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs "$APK" | tee /tmp/apk-cert.txt || true
           fi
-      - name: Back up the debug keystore
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: debug-keystore
-          path: ~/.android/debug.keystore
-          retention-days: 90
-          if-no-files-found: warn
       - name: Publish APK to builds branch
         if: always()
         run: |
