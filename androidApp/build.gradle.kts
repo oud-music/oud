@@ -502,6 +502,7 @@ dependencies {
     implementation(libs.androidx.exifinterface)
     implementation(libs.lifecycle.process)
     implementation(libs.androidx.work.runtime)
+    implementation(libs.play.services.auth)
     implementation(libs.shizuku.api)
     implementation(libs.shizuku.provider)
     implementation(libs.material3)

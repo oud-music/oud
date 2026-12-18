@@ -43,9 +43,22 @@ class AutomaticBackupWorker(
                     // Android 10+: the archive goes to Documents/Oud so it survives an uninstall.
                     manager.backup(publicUri).getOrThrow()
                     AutoBackupDestination.finishArchive(applicationContext, publicUri, BACKUP_FILENAME_PREFIX)
+                    // Drive is a copy on top of the local archive; a failure here never loses it.
+                    runCatching {
+                        DriveBackupUploader
+                            .upload(applicationContext, name, -1L) {
+                                applicationContext.contentResolver.openInputStream(publicUri)
+                            }.getOrThrow()
+                    }
                 } else {
                     check(directory.isDirectory || directory.mkdirs()) { "Could not create automatic backup directory" }
-                    manager.backup(File(directory, name)).getOrThrow()
+                    val local = File(directory, name)
+                    manager.backup(local).getOrThrow()
+                    runCatching {
+                        DriveBackupUploader
+                            .upload(applicationContext, name, local.length()) { local.inputStream() }
+                            .getOrThrow()
+                    }
                 }
             }
         if (backupResult.isFailure) return Result.retry()

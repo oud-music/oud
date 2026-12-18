@@ -697,6 +697,8 @@ class Settings(
     var audioCacheLocation by preference("INTERNAL")
     var downloadLocation by preference("SHARED_MEDIA")
     var downloadsMovedToShared by preference(false)
+    var driveBackupLastSuccessEpochMillis by preference(0L)
+    var driveBackupLastError by preference("")
     var customDownloadPath by preference("")
     var autoDownloadOnLike by preference(false)
     var autoDownloadSavedCollections by preference(false)
