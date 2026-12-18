@@ -32,7 +32,6 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import org.robolectric.shadows.ShadowLooper
 import java.io.File
 import java.io.FileOutputStream
 
@@ -158,10 +157,11 @@ class OudLibraryRenderTest {
                 }
             }
         }
-        // The library prepares its sorted items off the main thread; let it settle before capturing.
-        repeat(12) {
-            ShadowLooper.idleMainLooper()
-            Thread.sleep(40)
+        // The library prepares its sorted items in a LaunchedEffect, which Compose dispatches on a
+        // Choreographer frame. Advance the main looper clock so those frames actually run.
+        val main = org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper())
+        repeat(20) {
+            main.idleFor(50, java.util.concurrent.TimeUnit.MILLISECONDS)
         }
         captureTo(activity, "oud-library.png")
     }
