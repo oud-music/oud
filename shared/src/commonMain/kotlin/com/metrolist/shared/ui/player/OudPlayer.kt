@@ -142,6 +142,9 @@ private fun PlayerHeader(
     sourceLabel: String,
     onCollapse: () -> Unit,
 ) {
+    // Oud: the collapse chevron sits on the right and the overflow dots on the left, exactly
+    // as the Spotify player places them, in Arabic too.
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
     Box(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp)) {
         Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
@@ -167,6 +170,7 @@ private fun PlayerHeader(
             tint = Color.White,
             modifier = Modifier.align(Alignment.CenterEnd).size(26.dp),
         )
+    }
     }
 }
 
