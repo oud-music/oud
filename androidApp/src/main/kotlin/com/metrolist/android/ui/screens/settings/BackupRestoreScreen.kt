@@ -1892,6 +1892,7 @@ fun BackupRestoreScreen(onNavigateBack: () -> Unit) {
                     ) { selectedFrequency -> appSettings.autoBackupFrequency = selectedFrequency.name },
                 ),
         )
+        AndroidBackupStatus()
         TelegramBackupSettings()
         if (isBusy) LinearWavyProgressIndicator(Modifier.fillMaxWidth())
         SettingsSubScreenGroup(

@@ -142,3 +142,61 @@ private fun openTelegram(
         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 }
+
+/**
+ * Whether the phone's own backup is on. Android only restores app data when the device
+ * setting is enabled, so the screen says so plainly and offers a way to turn it on.
+ */
+@Composable
+internal fun AndroidBackupStatus() {
+    val context = LocalContext.current
+    val enabled =
+        remember {
+            runCatching {
+                android.provider.Settings.Secure.getInt(
+                    context.contentResolver,
+                    android.provider.Settings.Secure.BACKUP_ENABLED,
+                )
+            }.getOrNull()
+        }
+    SettingsSubScreenGroup(
+        title = "النسخ التلقائي",
+        items =
+            listOfNotNull(
+                SettingsSubScreenItem(
+                    title =
+                        when (enabled) {
+                            1 -> "شغال ✓"
+                            0 -> "النسخ مقفول على الموبايل"
+                            else -> "مش معروف"
+                        },
+                    description =
+                        when (enabled) {
+                            1 -> "المكتبة والقوايم بترجع لوحدها بعد إعادة التسطيب"
+                            0 -> "شغّله من إعدادات الموبايل، وإلا المكتبة مش هترجع"
+                            else -> "التطبيق مش قادر يقرا حالة النسخ"
+                        },
+                ),
+                if (enabled == 0) {
+                    SettingsSubScreenItem(
+                        title = "افتح إعدادات النسخ",
+                        onClick = { openBackupSettings(context) },
+                    )
+                } else {
+                    null
+                },
+            ),
+    )
+}
+
+private fun openBackupSettings(context: Context) {
+    runCatching {
+        context.startActivity(
+            Intent(android.provider.Settings.ACTION_PRIVACY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+        )
+    }.recoverCatching {
+        context.startActivity(
+            Intent(android.provider.Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+        )
+    }
+}
