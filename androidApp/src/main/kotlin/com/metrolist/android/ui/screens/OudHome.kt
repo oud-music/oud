@@ -10,6 +10,10 @@
 
 package com.metrolist.android.ui.screens
 
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.runtime.remember
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -146,13 +150,36 @@ private fun LazyListScope.oudGridRows(section: HomeSection) {
 
 @Composable
 private fun OudSectionHeader(title: String) {
-    Text(
-        text = title,
-        color = Color.White,
-        fontSize = 24.sp,
-        fontWeight = FontWeight.Bold,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
-        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 8.dp),
-    )
+    // Oud: a section title never gets cut with an ellipsis. It starts at 24sp and steps down
+    // to 16sp until the whole line fits, the way Spotify shrinks its section headings.
+    BoxWithConstraints(
+        modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 8.dp),
+    ) {
+        val measurer = rememberTextMeasurer()
+        val available = constraints.maxWidth
+        val size =
+            remember(title, available) {
+                var chosen = 24f
+                for (candidate in 24 downTo 16) {
+                    val measured =
+                        measurer.measure(
+                            text = title,
+                            style = TextStyle(fontSize = candidate.sp, fontWeight = FontWeight.Bold),
+                            maxLines = 1,
+                        )
+                    if (measured.size.width <= available) {
+                        chosen = candidate.toFloat()
+                        break
+                    }
+                }
+                chosen.sp
+            }
+        Text(
+            text = title,
+            color = Color.White,
+            fontSize = size,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+        )
+    }
 }
