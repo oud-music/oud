@@ -92,6 +92,24 @@ class OudLibraryRenderTest {
             searchNoResults = "مفيش نتايج",
         )
 
+    private fun sampleItems(): List<com.metrolist.shared.model.SongItem> =
+        listOf(
+            "3la Bali" to "Amr Diab",
+            "Tenzi Feen" to "Cairokee",
+            "Layali" to "Sherine",
+            "Nour El Ein" to "Amr Diab",
+            "Bahebbik" to "Tamer Hosny",
+        ).mapIndexed { index, (title, artist) ->
+            com.metrolist.shared.model.SongItem(
+                id = "song-${index + 1}",
+                title = title,
+                thumbnail = null,
+                artists = listOf(com.metrolist.shared.model.ArtistTiny(id = "artist-$index", name = artist)),
+                album = null,
+                duration = 214,
+            )
+        }
+
     @Test
     fun renderLibrary() {
         AndroidContextProvider.applicationContext = org.robolectric.RuntimeEnvironment.getApplication()
@@ -101,7 +119,7 @@ class OudLibraryRenderTest {
                 Box(Modifier.fillMaxSize().background(Color(0xFF121212))) {
                     LibraryContent(
                         text = text(),
-                        items = emptyList(),
+                        items = sampleItems(),
                         autoPlaylists = emptyList(),
                         hiddenItemKeys = emptySet(),
                         isLoading = false,
@@ -117,7 +135,17 @@ class OudLibraryRenderTest {
                         currentSongId = null,
                         isPlaying = false,
                         onAutoPlaylistClick = {},
-                        itemContainer = { _, _, _, _, _ -> },
+                        itemContainer = { _, item, isActive, onClick, _ ->
+                            val song = item as? com.metrolist.shared.model.SongItem
+                            if (song != null) {
+                                com.metrolist.shared.ui.components.SongListItem(
+                                    song = song,
+                                    onClick = onClick,
+                                    isCurrent = isActive,
+                                    showThumbnail = true,
+                                )
+                            }
+                        },
                         scrollState = rememberLazyGridState(),
                         presentation = LibraryPresentation(),
                     )
