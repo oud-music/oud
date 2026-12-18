@@ -190,7 +190,7 @@ fun PlaybackProgressSlider(
         return
     }
 
-    val trackThickness = trackThicknessDp.coerceIn(2f, 10f).dp
+    val trackThickness = trackThicknessDp.coerceIn(1f, 10f).dp
     val dragging by interactionSource.collectIsDraggedAsState()
     val activeColor = if (enabled) colors.activeTrackColor else colors.disabledActiveTrackColor
     val inactiveColor = activeColor.copy(alpha = activeColor.alpha * (77f / 255f))
