@@ -243,9 +243,12 @@ private fun ProgressRow(
             )
         }
         Spacer(Modifier.height(6.dp))
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(formatTime(positionMs), color = Color.White.copy(alpha = 0.7f), fontSize = 11.sp)
-            Text(formatTime(durationMs), color = Color.White.copy(alpha = 0.7f), fontSize = 11.sp)
+        // Oud: elapsed on the left and the total on the right, as Spotify shows them, in Arabic too.
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Text(formatTime(positionMs), color = Color.White.copy(alpha = 0.7f), fontSize = 11.sp)
+                Text(formatTime(durationMs), color = Color.White.copy(alpha = 0.7f), fontSize = 11.sp)
+            }
         }
     }
 }
