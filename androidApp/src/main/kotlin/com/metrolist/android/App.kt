@@ -222,6 +222,15 @@ class App :
                             if (onboardingManager.isComplete) {
                                 withContext(Dispatchers.Main) { startDatabaseDependentServices() }
                             }
+                            // Oud: downloads used to be app-private, where an uninstall deletes them.
+                            // The default is the shared Music folder now, so move the old ones out once.
+                            if (!Settings.shared.downloadsMovedToShared) {
+                                runCatching {
+                                    get<AudioCacheManager>().migrateDownloadsToConfiguredLocation()
+                                    Settings.shared.downloadsMovedToShared = true
+                                    Settings.shared.flush()
+                                }
+                            }
                         }
                     },
                 )
