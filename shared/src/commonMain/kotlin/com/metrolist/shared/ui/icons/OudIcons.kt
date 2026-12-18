@@ -8,33 +8,47 @@ package com.metrolist.shared.ui.icons
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.unit.dp
 
 /**
- * Oud's own icons, drawn from the Spotify screenshots instead of taken from Material
- * Symbols. Same 960-unit viewport as the Material Symbols in this package (24dp); the
- * coordinates are measured in that space, y running from the top edge of the 24dp box.
+ * Oud's icons.
+ *
+ * The shapes here are Spotify's own 24x24 vector paths, extracted from the Spotify APK, so
+ * they match the screenshots exactly instead of being redrawn by eye. They are parsed at the
+ * 24-unit viewport and scaled into this package's 960-unit space (40x, y flipped) so the rest
+ * of the code keeps working with one coordinate system.
  */
 object OudIcons {
-    // ---- bottom bar: filled in both states, only the colour changes ----
 
-    /** Filled house: soft peak, wide body, square opening in the middle of the base. */
+
+    /** Bottom bar home, filled: the house with the square opening. */
     val Home: ImageVector by lazy {
-        filled("Oud.Home", "M915.4,-727.6L513.2,-972.2Q479,-993 444.9,-972.1L44.6,-727.6Q19,-712 19,-682L19,-42Q19,-4 57,-4L387.6,-4L387.6,-4L387.6,-324L387.6,-324L570.4,-324L570.4,-324L570.4,-4L570.4,-4L903,-4Q941,-4 941,-42L941,-682Q941,-712 915.4,-727.6Z")
+        spotify(
+            "Oud.Home",
+            "M13.5,1.515a3,3 0,0 0,-3 0L3,5.845a2,2 0,0 0,-1 1.732V21a1,1 0,0 0,1 1h6a1,1 0,0 0,1 -1v-6h4v6a1,1 0,0 0,1 1h6a1,1 0,0 0,1 -1V7.577a2,2 0,0 0,-1 -1.732z",
+        )
     }
 
-    /** The same house as an outline, for the inactive tab. */
+
+    /** Home outline, the inactive tab. */
     val HomeOutlined: ImageVector by lazy {
-        stroked("Oud.HomeOutlined", 88.0f, listOf("M871.8,-702.8L509.9,-923Q479.1,-941.7 448.4,-922.9L88.1,-702.9Q65.1,-688.8 65.1,-661.8L65.1,-85.8Q65.1,-51.6 99.3,-51.6L396.8,-51.6L396.8,-51.6L396.8,-339.6L396.8,-339.6L561.4,-339.6L561.4,-339.6L561.4,-51.6L561.4,-51.6L860.7,-51.6Q894.9,-51.6 894.9,-85.8L894.9,-661.8Q894.9,-688.8 871.8,-702.8Z" to StrokeCap.Round))
+        spotify(
+            "Oud.HomeOutlined",
+            "M12.5,3.247a1,1 0,0 0,-1 0L4,7.577L4,20h4.5v-6a1,1 0,0 1,1 -1h5a1,1 0,0 1,1 1v6L20,20L20,7.577z",
+            "M10.5,1.515a3,3 0,0 1,3 0l7.5,4.33a2,2 0,0 1,1 1.732L22,21a1,1 0,0 1,-1 1h-6.5a1,1 0,0 1,-1 -1v-6h-3v6a1,1 0,0 1,-1 1L3,22a1,1 0,0 1,-1 -1L2,7.577a2,2 0,0 1,1 -1.732z",
+        )
     }
 
-    /** Heavy ring with a short rounded handle. */
+
+    /** Search: a ring and a handle, exactly as Spotify draws it. */
     val Search: ImageVector by lazy {
-        stroked("Oud.Search", 90.0f, listOf("M809,-536C809,-325.6 638.4,-155 428,-155C217.6,-155 47,-325.6 47,-536C47,-746.4 217.6,-917 428,-917C638.4,-917 809,-746.4 809,-536Z" to StrokeCap.Butt, "M729.2,-234.8L926.2,-37.8" to StrokeCap.Round))
+        spotify(
+            "Oud.Search",
+            "M10.533,1.279C5.352,1.279 1.126,5.419 1.126,10.558C1.126,15.697 5.352,19.837 10.533,19.837C12.767,19.837 14.823,19.067 16.44,17.779L20.793,22.132C21.183,22.523 21.817,22.523 22.207,22.132C22.598,21.742 22.598,21.108 22.207,20.718L17.863,16.374C19.162,14.785 19.94,12.763 19.94,10.558C19.94,5.419 15.714,1.279 10.533,1.279Z",
+            "M3.126,10.558C3.126,6.552 6.428,3.279 10.533,3.279C14.638,3.279 17.94,6.552 17.94,10.558C17.94,14.564 14.638,17.837 10.533,17.837C6.428,17.837 3.126,14.564 3.126,10.558Z",
+        )
     }
 
     /** Your library: two bars and an open book, all with the same stroke. */
@@ -47,55 +61,71 @@ object OudIcons {
         filled("Oud.MoreVert", "M540,-720C540,-686.9 513.1,-660 480,-660C446.9,-660 420,-686.9 420,-720C420,-753.1 446.9,-780 480,-780C513.1,-780 540,-753.1 540,-720ZM540,-480C540,-446.9 513.1,-420 480,-420C446.9,-420 420,-446.9 420,-480C420,-513.1 446.9,-540 480,-540C513.1,-540 540,-513.1 540,-480ZM540,-240C540,-206.9 513.1,-180 480,-180C446.9,-180 420,-206.9 420,-240C420,-273.1 446.9,-300 480,-300C513.1,-300 540,-273.1 540,-240Z", color = Color(0xFFB3B3B3))
     }
 
-    // ---- player control row ----
 
-    /** Shuffle: two crossing arrows with a dot underneath. */
+    /** Two crossing arrows. */
     val Shuffle: ImageVector by lazy {
-        stroked(
+        spotify(
             "Oud.Shuffle",
-            100.0f,
-            listOf(
-                "M30,-850Q140,-850 200,-800Q300,-710 420,-580L640,-380Q760,-315 880,-308" to StrokeCap.Round,
-                "M673,-233L880,-308L770,-498" to StrokeCap.Round,
-                "M30,-320Q140,-320 200,-370Q300,-460 420,-590L640,-790Q760,-850 880,-855" to StrokeCap.Round,
-                "M673,-930L880,-855L770,-665" to StrokeCap.Round,
-            ),
-            "M538,-70C538,-38 512,-12 480,-12C448,-12 422,-38 422,-70C422,-102 448,-128 480,-128C512,-128 538,-102 538,-70Z",
-            fillLast = true,
+            "M18.788,14.289a1,1 0,0 0,0 1.414L20.086,17h-1.518a5,5 0,0 1,-3.826 -1.78l-1.403,-1.668 -1.306,1.554 1.178,1.4A7,7 0,0 0,18.568 19h1.518l-1.298,1.298a1,1 0,1 0,1.414 1.414L23.914,18l-3.712,-3.713a1,1 0,0 0,-1.414 0z",
+            "M18.788,3.702a1,1 0,0 1,1.414 -1.414L23.914,6l-3.712,3.712a1,1 0,1 1,-1.414 -1.414L20.086,7h-1.518a5,5 0,0 0,-3.826 1.78l-7.346,8.73a7,7 0,0 1,-5.356 2.494H1v-2h1.04a5,5 0,0 0,3.826 -1.781l7.345,-8.73A7,7 0,0 1,18.569 5h1.518l-1.298,-1.298z",
         )
     }
 
-    /** Skip previous: filled triangle pointing left, thin bar on its left. */
+
+    /** Skip back. */
     val SkipPrevious: ImageVector by lazy {
-        filled("Oud.SkipPrevious", "M57,-44L57,-936Q57,-952 73,-952L198,-952Q214,-952 214,-936L214,-44Q214,-28 198,-28L73,-28Q57,-28 57,-44Z", "M863.4,-915.5L225,-486.7Q215,-480 225,-473.3L863.4,-44.5Q885,-30 885,-56L885,-904Q885,-930 863.4,-915.5Z")
+        spotify(
+            "Oud.SkipPrevious",
+            "M6.3,3a0.7,0.7 0,0 1,0.7 0.7v6.805l11.95,-6.899a0.7,0.7 0,0 1,1.05 0.606v15.576a0.7,0.7 0,0 1,-1.05 0.606L7,13.495V20.3a0.7,0.7 0,0 1,-0.7 0.7H4.7a0.7,0.7 0,0 1,-0.7 -0.7V3.7a0.7,0.7 0,0 1,0.7 -0.7z",
+        )
     }
 
-    /** Skip next: filled triangle pointing right, thin bar on its right. */
+
+    /** Skip forward. */
     val SkipNext: ImageVector by lazy {
-        filled("Oud.SkipNext", "M735,-486.7L96.6,-915.5Q75,-930 75,-904L75,-56Q75,-30 96.6,-44.5L735,-473.3Q745,-480 735,-486.7Z", "M746,-44L746,-936Q746,-952 762,-952L887,-952Q903,-952 903,-936L903,-44Q903,-28 887,-28L762,-28Q746,-28 746,-44Z")
+        spotify(
+            "Oud.SkipNext",
+            "M17.7,3a0.7,0.7 0,0 0,-0.7 0.7v6.805L5.05,3.606A0.7,0.7 0,0 0,4 4.212v15.576a0.7,0.7 0,0 0,1.05 0.606L17,13.495V20.3a0.7,0.7 0,0 0,0.7 0.7h1.6a0.7,0.7 0,0 0,0.7 -0.7V3.7a0.7,0.7 0,0 0,-0.7 -0.7z",
+        )
     }
 
-    /** Play: filled triangle for the white button. */
+
+    /** Play triangle. */
     val Play: ImageVector by lazy {
-        filled("Oud.Play", "M866.5,-501.8L298.5,-872.2Q265,-894 265,-854L265,-106Q265,-66 298.5,-87.8L866.5,-458.2Q900,-480 866.5,-501.8Z")
+        spotify(
+            "Oud.Play",
+            "M3,1.713a0.7,0.7 0,0 1,1.05 -0.607l10.89,6.288a0.7,0.7 0,0 1,0 1.212L4.05,14.894A0.7,0.7 0,0 1,3 14.288z",
+        )
     }
 
-    /** Pause: two rounded bars for the white button. */
+
+    /** Two rounded bars. */
     val Pause: ImageVector by lazy {
-        filled("Oud.Pause", "M155,-86L155,-874Q155,-894 175,-894L312,-894Q332,-894 332,-874L332,-86Q332,-66 312,-66L175,-66Q155,-66 155,-86ZM628,-86L628,-874Q628,-894 648,-894L785,-894Q805,-894 805,-874L805,-86Q805,-66 785,-66L648,-66Q628,-66 628,-86Z")
+        spotify(
+            "Oud.Pause",
+            "M5.7,3a0.7,0.7 0,0 0,-0.7 0.7v16.6a0.7,0.7 0,0 0,0.7 0.7h2.6a0.7,0.7 0,0 0,0.7 -0.7L9,3.7a0.7,0.7 0,0 0,-0.7 -0.7z",
+            "M15.7,3a0.7,0.7 0,0 0,-0.7 0.7v16.6a0.7,0.7 0,0 0,0.7 0.7h2.6a0.7,0.7 0,0 0,0.7 -0.7L19,3.7a0.7,0.7 0,0 0,-0.7 -0.7z",
+        )
     }
 
-    /** Repeat: ring with a small handle on top and a short bar inside. */
+
+    /** Rounded rectangle with an arrow. */
     val Repeat: ImageVector by lazy {
-        stroked("Oud.Repeat", 100.0f, listOf("M824,-401C824,-211 670,-57 480,-57C290,-57 136,-211 136,-401C136,-591 290,-745 480,-745C670,-745 824,-591 824,-401Z" to StrokeCap.Butt), "M323,-893L323,-893Q323,-952 382,-952L598,-952Q657,-952 657,-893L657,-893Q657,-834 598,-834L382,-834Q323,-834 323,-893Z", "M441,-839L441,-851Q441,-900 490,-900L490,-900Q539,-900 539,-851L539,-839Q539,-790 490,-790L490,-790Q441,-790 441,-839Z", "M441,-391L441,-588Q441,-637 490,-637L490,-637Q539,-637 539,-588L539,-391Q539,-342 490,-342L490,-342Q441,-342 441,-391Z")
+        spotify(
+            "Oud.Repeat",
+            "M6,2a5,5 0,0 0,-5 5v8a5,5 0,0 0,5 5h1v-2H6a3,3 0,0 1,-3 -3V7a3,3 0,0 1,3 -3h12a3,3 0,0 1,3 3v8a3,3 0,0 1,-3 3h-4.798l1.298,-1.298a1,1 0,1 0,-1.414 -1.414L9.373,19l3.713,3.712a1,1 0,0 0,1.414 -1.414L13.202,20H18a5,5 0,0 0,5 -5V7a5,5 0,0 0,-5 -5z",
+        )
     }
 
-    // ---- list rows ----
 
-    /** Downloaded / played: the check that sits in the 22dp green circle, 2.5dp stroke. */
+    /** Filled circle with a check, for downloaded rows. */
     val Check: ImageVector by lazy {
-        stroked("Oud.Check", 109.0f, listOf("M250,-480L420,-310L710,-630" to StrokeCap.Round), size = 22.dp)
+        spotify(
+            "Oud.Check",
+            "M1,12C1,5.925 5.925,1 12,1s11,4.925 11,11 -4.925,11 -11,11S1,18.075 1,12m16.398,-2.38a1,1 0,0 0,-1.414 -1.413l-6.011,6.01 -1.894,-1.893a1,1 0,0 0,-1.414 1.414l3.308,3.308z",
+        )
     }
+
 
     private fun filled(
         name: String,
@@ -166,4 +196,31 @@ object OudIcons {
             viewportWidth = 960f,
             viewportHeight = 960f,
         )
+
+    /**
+     * Builds an icon from Spotify's 24-unit paths. The group scales them into the 960-unit
+     * space this package uses, flipping y because Compose's vector space runs upward.
+     */
+    private fun spotify(
+        name: String,
+        vararg paths: String,
+    ): ImageVector =
+        ImageVector
+            .Builder(
+                name = name,
+                defaultWidth = 24.dp,
+                defaultHeight = 24.dp,
+                viewportWidth = 960f,
+                viewportHeight = 960f,
+            ).apply {
+                addGroup(scaleX = 40f, scaleY = -40f, translationY = 960f)
+                paths.forEach { p ->
+                    addPath(
+                        pathData = PathParser().parsePathString(p).toNodes(),
+                        fill = SolidColor(Color.White),
+                        pathFillType = PathFillType.EvenOdd,
+                    )
+                }
+                clearGroup()
+            }.build()
 }
