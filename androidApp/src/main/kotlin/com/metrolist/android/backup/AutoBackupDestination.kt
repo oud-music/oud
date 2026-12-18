@@ -82,4 +82,48 @@ internal object AutoBackupDestination {
 
     /** Private fallback used below Android 10. */
     fun privateDirectory(context: Context): File = File(context.filesDir, "automatic-backups")
+
+    /** Writes a small text file next to the archives, through MediaStore when possible. */
+    fun writeText(
+        context: Context,
+        name: String,
+        text: String,
+    ) {
+        val uri = createArchive(context, name)
+        if (uri == null) {
+            val file = File(privateDirectory(context), name)
+            runCatching {
+                file.parentFile?.mkdirs()
+                file.writeText(text)
+            }
+            return
+        }
+        runCatching {
+            context.contentResolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray()) }
+            val values = ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }
+            context.contentResolver.update(uri, values, null, null)
+        }
+    }
+
+    /** Reads one of those small files back, wherever it ended up. */
+    fun readText(
+        context: Context,
+        name: String,
+    ): String? {
+        val fromPrivate =
+            File(privateDirectory(context), name).takeIf { it.isFile }?.let { runCatching { it.readText() }.getOrNull() }
+        if (fromPrivate != null) return fromPrivate
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return null
+        val selection = "${MediaStore.MediaColumns.RELATIVE_PATH} LIKE ? AND ${MediaStore.MediaColumns.DISPLAY_NAME} = ?"
+        val args = arrayOf("${Environment.DIRECTORY_DOCUMENTS}/$FOLDER%", name)
+        return runCatching {
+            context.contentResolver.query(collection(), arrayOf(MediaStore.MediaColumns._ID), selection, args, null)
+                ?.use { cursor ->
+                    if (!cursor.moveToFirst()) return@use null
+                    val id = cursor.getLong(0)
+                    val uri = android.content.ContentUris.withAppendedId(collection(), id)
+                    context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
+                }
+        }.getOrNull()
+    }
 }

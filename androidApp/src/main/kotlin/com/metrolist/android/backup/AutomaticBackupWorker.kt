@@ -45,8 +45,8 @@ class AutomaticBackupWorker(
                     AutoBackupDestination.finishArchive(applicationContext, publicUri, BACKUP_FILENAME_PREFIX)
                     // Drive is a copy on top of the local archive; a failure here never loses it.
                     runCatching {
-                        DriveBackupUploader
-                            .upload(applicationContext, name, -1L) {
+                        TelegramBackup
+                            .upload(applicationContext, name) {
                                 applicationContext.contentResolver.openInputStream(publicUri)
                             }.getOrThrow()
                     }
@@ -55,8 +55,8 @@ class AutomaticBackupWorker(
                     val local = File(directory, name)
                     manager.backup(local).getOrThrow()
                     runCatching {
-                        DriveBackupUploader
-                            .upload(applicationContext, name, local.length()) { local.inputStream() }
+                        TelegramBackup
+                            .upload(applicationContext, name) { local.inputStream() }
                             .getOrThrow()
                     }
                 }
