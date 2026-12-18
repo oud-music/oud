@@ -2653,7 +2653,11 @@ fun PlayerScreen(
                                                                             animatedVisibilityScope = this@AnimatedContent,
                                                                             boundsTransform = albumArtBoundsTransform,
                                                                             clipInOverlayDuringTransition = OverlayClip(albumArtShape),
-                                                                        ).aspectRatio(1f)
+                                                                        )
+                                                                        // Oud: 58dp margins on a 411dp screen leave the cover 295dp wide, measured
+                                                                        // from the Spotify screenshot.
+                                                                        .requiredWidth(295.dp)
+                                                                        .aspectRatio(1f)
                                                                         .clip(albumArtShape),
                                                             ) {
                                                                 CrossfadeArtwork(
