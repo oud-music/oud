@@ -90,6 +90,7 @@ import com.metrolist.shared.youtube.playback.PlaybackEventLog
 import com.metrolist.shared.youtube.playback.PlaybackNetworkStateStore
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
@@ -233,14 +234,17 @@ class App :
                                     Settings.shared.flush()
                                 }
                             }
-                            // Oud: back up when the library changes, not only on the weekly schedule.
-                            runCatching {
-                                observeLibraryChanges(get<MusicDatabase>(), get<CoroutineScope>(), this@App)
-                            }
-                            // Oud: after a reinstall, bring the last Telegram backup back, but only
-                            // when the library is empty; anything real is never overwritten.
-                            runCatching {
-                                TelegramRestore.restoreIfEmpty(this@App, get<MusicDatabase>())
+                            // Oud: neither of these may sit on the startup path; they run a few
+                            // seconds after the UI is ready so a slow database or network can
+                            // never hold the app back.
+                            get<CoroutineScope>().launch {
+                                delay(5_000)
+                                runCatching {
+                                    observeLibraryChanges(get<MusicDatabase>(), get<CoroutineScope>(), this@App)
+                                }
+                                runCatching {
+                                    TelegramRestore.restoreIfEmpty(this@App, get<MusicDatabase>())
+                                }
                             }
                         }
                     },

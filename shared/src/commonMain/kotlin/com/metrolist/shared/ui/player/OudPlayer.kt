@@ -23,8 +23,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -32,6 +34,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.sp
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -258,6 +261,9 @@ private fun TransportRow(
     onToggleShuffle: () -> Unit,
     onToggleRepeat: () -> Unit,
 ) {
+    // Oud: the transport reads left to right in Arabic too, so shuffle stays on the left and
+    // repeat on the right, and the arrows keep their direction.
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 22.dp, vertical = 6.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -298,6 +304,7 @@ private fun TransportRow(
             tint = if (repeatOn) Color(0xFF1ED760) else Color.White,
             modifier = Modifier.size(24.dp),
         )
+    }
     }
 }
 

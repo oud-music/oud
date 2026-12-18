@@ -206,8 +206,10 @@ object OudIcons {
         )
 
     /**
-     * Builds an icon from Spotify's 24-unit paths. The group scales them into the 960-unit
-     * space this package uses, flipping y because Compose's vector space runs upward.
+     * Builds an icon from Spotify's 24-unit paths.
+     *
+     * Compose's vector space has the same origin as SVG (top left, y downward), so the paths
+     * go in exactly as extracted: a 24x24 viewport, no scaling and no axis flip.
      */
     private fun spotify(
         name: String,
@@ -218,10 +220,9 @@ object OudIcons {
                 name = name,
                 defaultWidth = 24.dp,
                 defaultHeight = 24.dp,
-                viewportWidth = 960f,
-                viewportHeight = 960f,
+                viewportWidth = 24f,
+                viewportHeight = 24f,
             ).apply {
-                addGroup(scaleX = 40f, scaleY = -40f, translationY = 960f)
                 paths.forEach { p ->
                     addPath(
                         pathData = PathParser().parsePathString(p).toNodes(),
@@ -229,6 +230,5 @@ object OudIcons {
                         pathFillType = PathFillType.EvenOdd,
                     )
                 }
-                clearGroup()
             }.build()
 }
