@@ -118,8 +118,12 @@ class OudLibraryRenderTest {
         val controller = Robolectric.buildActivity(ComponentActivity::class.java)
         controller.get().requestWindowFeature(Window.FEATURE_NO_TITLE)
         val activity = controller.setup().get()
+        var probe = "launched-effect-did-not-run"
         activity.setContent {
             MaterialTheme(colorScheme = oudScheme) {
+                androidx.compose.runtime.LaunchedEffect(Unit) {
+                    probe = "launched-effect-ran"
+                }
                 Box(Modifier.fillMaxSize().background(Color(0xFF121212))) {
                     LibraryContent(
                         text = text(),
@@ -158,11 +162,18 @@ class OudLibraryRenderTest {
             }
         }
         // The library prepares its sorted items in a LaunchedEffect, which Compose dispatches on a
-        // Choreographer frame. Advance the main looper clock so those frames actually run.
+        // Choreographer frame. Unpause the frame clock and advance the main looper so those frames
+        // actually run, otherwise the screen keeps drawing its loading indicator.
+        runCatching {
+            val choreographer = Class.forName("org.robolectric.shadows.ShadowChoreographer")
+            choreographer.getMethod("setPaused", Boolean::class.javaPrimitiveType).invoke(null, false)
+        }
         val main = org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper())
         repeat(20) {
             main.idleFor(50, java.util.concurrent.TimeUnit.MILLISECONDS)
         }
+        val diag = System.getenv("OUD_RENDER_DIR") ?: "build/renders"
+        File(diag, "oud-library-probe.txt").writeText(probe)
         captureTo(activity, "oud-library.png")
     }
 
