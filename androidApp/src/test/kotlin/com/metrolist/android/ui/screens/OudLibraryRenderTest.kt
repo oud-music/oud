@@ -8,6 +8,7 @@ package com.metrolist.android.ui.screens
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.view.View
+import android.view.Window
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
@@ -18,24 +19,26 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import com.metrolist.shared.ui.screens.LibrarySortType
 import com.metrolist.shared.ui.screens.LibraryContent
 import com.metrolist.shared.ui.screens.LibraryContentText
 import com.metrolist.shared.ui.screens.LibraryFilter
+import com.metrolist.shared.ui.screens.LibrarySortType
 import com.metrolist.shared.viewmodels.LibraryPresentation
 import com.metrolist.shared.youtube.playback.AndroidContextProvider
+import kotlinx.coroutines.Dispatchers
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowLooper
 import java.io.File
 import java.io.FileOutputStream
 
 /**
- * Renders the library screen with no items, so the filter row, the spacing and the empty state
- * can be reviewed without a device.
+ * Renders the library screen with real sample rows, so the filter row, the section titles and the
+ * spacing can be reviewed without a device.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -113,7 +116,9 @@ class OudLibraryRenderTest {
     @Test
     fun renderLibrary() {
         AndroidContextProvider.applicationContext = org.robolectric.RuntimeEnvironment.getApplication()
-        val activity = Robolectric.buildActivity(ComponentActivity::class.java).setup().get()
+        val controller = Robolectric.buildActivity(ComponentActivity::class.java)
+        controller.get().requestWindowFeature(Window.FEATURE_NO_TITLE)
+        val activity = controller.setup().get()
         activity.setContent {
             MaterialTheme(colorScheme = oudScheme) {
                 Box(Modifier.fillMaxSize().background(Color(0xFF121212))) {
@@ -148,12 +153,16 @@ class OudLibraryRenderTest {
                             }
                         },
                         scrollState = rememberLazyGridState(),
-                        presentation = LibraryPresentation(),
+                        presentation = LibraryPresentation(Dispatchers.Unconfined),
                     )
                 }
             }
         }
-        org.robolectric.shadows.ShadowLooper.idleMainLooper()
+        // The library prepares its sorted items off the main thread; let it settle before capturing.
+        repeat(12) {
+            ShadowLooper.idleMainLooper()
+            Thread.sleep(40)
+        }
         captureTo(activity, "oud-library.png")
     }
 
