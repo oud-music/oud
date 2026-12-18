@@ -30,6 +30,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ProcessLifecycleOwner
 import coil3.ImageLoader
 import coil3.SingletonImageLoader
+import com.metrolist.android.backup.TelegramRestore
 import com.metrolist.android.backup.observeLibraryChanges
 import com.metrolist.android.backup.BackupRestoreManager
 import com.metrolist.android.carlights.CarLights
@@ -235,6 +236,11 @@ class App :
                             // Oud: back up when the library changes, not only on the weekly schedule.
                             runCatching {
                                 observeLibraryChanges(get<MusicDatabase>(), get<CoroutineScope>(), this@App)
+                            }
+                            // Oud: after a reinstall, bring the last Telegram backup back, but only
+                            // when the library is empty; anything real is never overwritten.
+                            runCatching {
+                                TelegramRestore.restoreIfEmpty(this@App, get<MusicDatabase>())
                             }
                         }
                     },

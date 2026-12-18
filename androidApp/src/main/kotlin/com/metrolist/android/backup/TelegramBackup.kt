@@ -21,8 +21,12 @@ import java.util.UUID
  * line of defence.
  */
 internal object TelegramBackup {
-    private val token: String get() = BuildConfig.TELEGRAM_BOT_TOKEN
-    private val chatId: String get() = BuildConfig.TELEGRAM_CHAT_ID
+    /** Settings win over the build, so the app works even when CI had no token. */
+    private val token: String
+        get() = Settings.shared.telegramBotToken.ifBlank { BuildConfig.TELEGRAM_BOT_TOKEN }
+
+    private val chatId: String
+        get() = Settings.shared.telegramChatId.ifBlank { BuildConfig.TELEGRAM_CHAT_ID }
 
     private const val API = "https://api.telegram.org/bot"
     private const val FILE_API = "https://api.telegram.org/file/bot"
@@ -31,6 +35,29 @@ internal object TelegramBackup {
     const val POINTER_NAME = "telegram-backup.json"
 
     fun isConfigured(): Boolean = token.isNotBlank() && chatId.isNotBlank()
+
+    /**
+     * Finds the chat id from the first message the bot received. The user starts the bot once
+     * in Telegram, the app reads getUpdates and remembers the chat, so nothing is typed by hand.
+     */
+    suspend fun discoverChatId(): Result<String> =
+        withContext(Dispatchers.IO) {
+            runCatching {
+                if (token.isBlank()) error("No bot token yet")
+                val body = getJson("${API}$token/getUpdates?limit=1")
+                val result = JSONObject(body).optJSONArray("result") ?: error("Bot has no messages yet")
+                if (result.length() == 0) error("Start the bot in Telegram first")
+                val update = result.getJSONObject(0)
+                val chat =
+                    update.optJSONObject("message")?.optJSONObject("chat")
+                        ?: update.optJSONObject("channel_post")?.optJSONObject("chat")
+                        ?: error("No chat in the last update")
+                val id = chat.optLong("id").toString()
+                Settings.shared.telegramChatId = id
+                runCatching { Settings.shared.flush() }
+                id
+            }
+        }
 
     /** Uploads the archive and remembers its file id in [POINTER_NAME]. */
     suspend fun upload(

@@ -700,6 +700,8 @@ class Settings(
     var telegramBackupLastSuccessEpochMillis by preference(0L)
     var telegramBackupLastError by preference("")
     var telegramRestoreAttempted by preference(false)
+    var telegramBotToken by preference("")
+    var telegramChatId by preference("")
     var customDownloadPath by preference("")
     var autoDownloadOnLike by preference(false)
     var autoDownloadSavedCollections by preference(false)
