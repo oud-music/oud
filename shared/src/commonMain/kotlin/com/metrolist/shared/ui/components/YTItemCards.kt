@@ -324,7 +324,9 @@ fun SongListItem(
 ) {
     if (song.isHiddenByAiLabel()) return
     val effectiveSong = SongMetadataState.displayed(song)
-    val hasArtwork = song.thumbnail != null && (isCurrent || showThumbnail || leadingContent != null || index == null)
+    // Oud: the artwork slot is always drawn, so a song with no picture shows the grey
+    // square instead of leaving a gap.
+    val hasArtwork = isCurrent || showThumbnail || leadingContent != null || index == null
     val colors = animateCurrentSongColors(isCurrent)
     val contentColor = colors.content
     val subtitleColor = colors.subtitle
@@ -393,10 +395,10 @@ fun SongListItem(
             Box(
                 modifier =
                     Modifier
-                        .squareArtworkSlot(if (numberedArtwork) 36.dp else 48.dp, if (isCurrent) 1f else song.previewAspectRatio)
+                        .squareArtworkSlot(if (numberedArtwork) 36.dp else 55.dp, if (isCurrent) 1f else song.previewAspectRatio)
                         .then(if (hasRotation) Modifier.graphicsLayer { rotationZ = artworkRotation } else Modifier)
                         .clip(artworkShape)
-                        .background(MaterialTheme.colorScheme.secondaryContainer),
+                        .background(androidx.compose.ui.graphics.Color(0xFF282828)),
                 contentAlignment = Alignment.Center,
             ) {
                 val imageModifier =
