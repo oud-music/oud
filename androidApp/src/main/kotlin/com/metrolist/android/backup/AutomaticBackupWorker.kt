@@ -118,6 +118,14 @@ class AutomaticBackupWorker(
             workManager.enqueueUniquePeriodicWork(WORK_NAME, ExistingPeriodicWorkPolicy.UPDATE, request)
         }
 
+        /** Runs a backup now, for the button in settings. */
+        fun runNow(context: Context) {
+            val request = OneTimeWorkRequestBuilder<AutomaticBackupWorker>().build()
+            WorkManager
+                .getInstance(context)
+                .enqueueUniqueWork("$CHANGE_WORK_NAME-now", ExistingWorkPolicy.REPLACE, request)
+        }
+
         /** Queues one backup shortly after a library change; a newer change replaces the pending one. */
         fun enqueueAfterChange(context: Context) {
             val request =
