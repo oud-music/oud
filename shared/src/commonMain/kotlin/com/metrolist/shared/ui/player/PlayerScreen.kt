@@ -166,6 +166,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import com.metrolist.shared.api.artwork.CanvasContentSource
 import com.metrolist.shared.api.lyrics.LyricsUtils
@@ -2816,7 +2817,8 @@ fun PlayerScreen(
                                                             if (usesCanvasThumbnail || compactLyrics) {
                                                                 MaterialTheme.typography.titleMedium
                                                             } else {
-                                                                MaterialTheme.typography.titleLarge
+                                                                // Oud: the mock-up sets the song title at 21sp bold.
+                                                                MaterialTheme.typography.titleLarge.copy(fontSize = 21.sp)
                                                             },
                                                         fontWeight = FontWeight.Bold,
                                                         color = textBackgroundColor,
@@ -2847,7 +2849,11 @@ fun PlayerScreen(
                                                             if (usesCanvasThumbnail || compactLyrics) {
                                                                 MaterialTheme.typography.bodyMedium
                                                             } else {
-                                                                MaterialTheme.typography.titleMedium
+                                                                // Oud: the mock-up sets the artist line at 13sp regular.
+                                                                MaterialTheme.typography.titleMedium.copy(
+                                                                    fontSize = 13.sp,
+                                                                    fontWeight = FontWeight.Normal,
+                                                                )
                                                             },
                                                         color =
                                                             textBackgroundColor.copy(
