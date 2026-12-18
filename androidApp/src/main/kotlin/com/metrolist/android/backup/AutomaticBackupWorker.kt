@@ -27,20 +27,26 @@ class AutomaticBackupWorker(
 
     private suspend fun doWorkLocked(): Result {
         if (inputData.getBoolean(PRUNE_ONLY_KEY, false)) {
-            return runCatching { pruneBackups(File(applicationContext.filesDir, BACKUP_DIRECTORY)) }
+            return runCatching { pruneBackups(AutoBackupDestination.privateDirectory(applicationContext)) }
                 .fold({ Result.success() }, { Result.retry() })
         }
         val settings = Settings.shared
         if (!settings.autoBackupEnabled) return Result.success()
 
-        val directory = File(applicationContext.filesDir, BACKUP_DIRECTORY)
-        val destination = File(directory, "${defaultBackupFilename(BACKUP_FILENAME_PREFIX)}.zip")
+        val directory = AutoBackupDestination.privateDirectory(applicationContext)
+        val name = "${defaultBackupFilename(BACKUP_FILENAME_PREFIX)}.zip"
+        val publicUri = AutoBackupDestination.createArchive(applicationContext, name)
         val backupResult =
             runCatching {
-                check(directory.isDirectory || directory.mkdirs()) { "Could not create automatic backup directory" }
-                BackupRestoreManager(applicationContext, GlobalContext.get().get<MusicDatabase>())
-                    .backup(destination)
-                    .getOrThrow()
+                val manager = BackupRestoreManager(applicationContext, GlobalContext.get().get<MusicDatabase>())
+                if (publicUri != null) {
+                    // Android 10+: the archive goes to Documents/Oud so it survives an uninstall.
+                    manager.backup(publicUri).getOrThrow()
+                    AutoBackupDestination.finishArchive(applicationContext, publicUri, BACKUP_FILENAME_PREFIX)
+                } else {
+                    check(directory.isDirectory || directory.mkdirs()) { "Could not create automatic backup directory" }
+                    manager.backup(File(directory, name)).getOrThrow()
+                }
             }
         if (backupResult.isFailure) return Result.retry()
 
