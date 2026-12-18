@@ -557,6 +557,7 @@ dependencies {
     testImplementation(libs.robolectric)
     testImplementation(libs.multiplatform.settings.test)
     testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation("androidx.compose.ui:ui-test:${libs.versions.androidxComposeUi.get()}")
 
     coreLibraryDesugaring(libs.desugaring)
 }

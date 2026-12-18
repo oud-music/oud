@@ -5,12 +5,6 @@
 
 package com.metrolist.android.ui.screens
 
-import android.graphics.Bitmap
-import android.graphics.Canvas
-import android.view.View
-import android.view.Window
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -19,6 +13,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.runComposeUiTest
 import com.metrolist.shared.ui.screens.LibraryContent
 import com.metrolist.shared.ui.screens.LibraryContentText
 import com.metrolist.shared.ui.screens.LibraryFilter
@@ -28,7 +27,6 @@ import com.metrolist.shared.youtube.playback.AndroidContextProvider
 import kotlinx.coroutines.Dispatchers
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
@@ -36,8 +34,11 @@ import java.io.File
 import java.io.FileOutputStream
 
 /**
- * Renders the library screen with real sample rows, so the filter row, the section titles and the
+ * Renders the library screen with real sample rows, so the header, the filter chips and the row
  * spacing can be reviewed without a device.
+ *
+ * The screen loads its items from a LaunchedEffect, so the test composes through [runComposeUiTest],
+ * whose idling drives the recomposer. A plain setContent plus looper idling never runs the effect.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -112,95 +113,57 @@ class OudLibraryRenderTest {
             )
         }
 
+    @OptIn(ExperimentalTestApi::class)
     @Test
     fun renderLibrary() {
         AndroidContextProvider.applicationContext = org.robolectric.RuntimeEnvironment.getApplication()
-        val controller = Robolectric.buildActivity(ComponentActivity::class.java)
-        controller.get().requestWindowFeature(Window.FEATURE_NO_TITLE)
-        val activity = controller.setup().get()
-        var probe = "launched-effect-did-not-run"
-        activity.setContent {
-            MaterialTheme(colorScheme = oudScheme) {
-                androidx.compose.runtime.LaunchedEffect(Unit) {
-                    probe = "launched-effect-ran"
-                }
-                Box(Modifier.fillMaxSize().background(Color(0xFF121212))) {
-                    LibraryContent(
-                        text = text(),
-                        items = sampleItems(),
-                        autoPlaylists = emptyList(),
-                        hiddenItemKeys = emptySet(),
-                        isLoading = false,
-                        isGridView = false,
-                        selectedFilter = null,
-                        manualOrder = "",
-                        topPadding = androidx.compose.ui.unit.Dp(0f),
-                        onFilterChange = {},
-                        onGridViewChange = {},
-                        onManualOrderChange = {},
-                        onItemClick = {},
-                        onPlaySongs = { _, _ -> },
-                        currentSongId = null,
-                        isPlaying = false,
-                        onAutoPlaylistClick = {},
-                        itemContainer = { _, item, isActive, onClick, _ ->
-                            val song = item as? com.metrolist.shared.model.SongItem
-                            if (song != null) {
-                                com.metrolist.shared.ui.components.SongListItem(
-                                    song = song,
-                                    onClick = onClick,
-                                    onShowMenu = {},
-                                    isCurrent = isActive,
-                                    showThumbnail = true,
-                                )
-                            }
-                        },
-                        scrollState = rememberLazyGridState(),
-                        presentation = LibraryPresentation(Dispatchers.Unconfined),
-                    )
+        runComposeUiTest {
+            setContent {
+                MaterialTheme(colorScheme = oudScheme) {
+                    Box(Modifier.fillMaxSize().background(Color(0xFF121212))) {
+                        LibraryContent(
+                            text = text(),
+                            items = sampleItems(),
+                            autoPlaylists = emptyList(),
+                            hiddenItemKeys = emptySet(),
+                            isLoading = false,
+                            isGridView = false,
+                            selectedFilter = null,
+                            manualOrder = "",
+                            topPadding = androidx.compose.ui.unit.Dp(0f),
+                            onFilterChange = {},
+                            onGridViewChange = {},
+                            onManualOrderChange = {},
+                            onItemClick = {},
+                            onPlaySongs = { _, _ -> },
+                            currentSongId = null,
+                            isPlaying = false,
+                            onAutoPlaylistClick = {},
+                            itemContainer = { _, item, isActive, onClick, _ ->
+                                val song = item as? com.metrolist.shared.model.SongItem
+                                if (song != null) {
+                                    com.metrolist.shared.ui.components.SongListItem(
+                                        song = song,
+                                        onClick = onClick,
+                                        onShowMenu = {},
+                                        isCurrent = isActive,
+                                        showThumbnail = true,
+                                    )
+                                }
+                            },
+                            scrollState = rememberLazyGridState(),
+                            presentation = LibraryPresentation(Dispatchers.Unconfined),
+                        )
+                    }
                 }
             }
-        }
-        val dir = System.getenv("OUD_RENDER_DIR") ?: "build/renders"
-        File(dir).mkdirs()
-        val root = activity.window.decorView
-        root.setBackgroundColor(0xFF121212.toInt())
-        // Composition only starts when the decor view is first measured, so the effects that load the
-        // library are not even queued before this. Measure once, let the effects run, measure again.
-        runCatching {
-            val choreographer = Class.forName("org.robolectric.shadows.ShadowChoreographer")
-            choreographer.getMethod("setPaused", Boolean::class.javaPrimitiveType).invoke(null, false)
-        }
-        val main = org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper())
-        repeat(3) {
-            measureAndLayout(root)
-            repeat(10) {
-                main.idleFor(50, java.util.concurrent.TimeUnit.MILLISECONDS)
+            waitForIdle()
+            val bitmap = onRoot().captureToImage().asAndroidBitmap()
+            val dir = System.getenv("OUD_RENDER_DIR") ?: "build/renders"
+            File(dir).mkdirs()
+            FileOutputStream(File(dir, "oud-library.png")).use {
+                bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it)
             }
         }
-        File(dir, "oud-library-probe.txt").writeText(probe)
-        measureAndLayout(root)
-        capture(root, "$dir/oud-library.png")
-    }
-
-    private fun measureAndLayout(root: View) {
-        root.measure(
-            View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY),
-            View.MeasureSpec.makeMeasureSpec(2211, View.MeasureSpec.EXACTLY),
-        )
-        root.layout(0, 0, 1080, 2211)
-    }
-
-    private fun capture(
-        root: View,
-        path: String,
-    ) {
-        val width = 1080
-        val height = 2211
-        val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
-        root.draw(Canvas(bitmap))
-        val out = File(path)
-        out.parentFile?.mkdirs()
-        FileOutputStream(out).use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 }
