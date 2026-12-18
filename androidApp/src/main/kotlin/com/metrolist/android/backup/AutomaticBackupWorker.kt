@@ -85,6 +85,7 @@ class AutomaticBackupWorker(
         private const val BACKUP_FILENAME_PREFIX = "metrolist-backup"
         private const val MAX_RETAINED_BACKUPS = 10
         private const val WORK_NAME = "automatic-backup"
+        private const val CHANGE_WORK_NAME = "automatic-backup-on-change"
         private const val PRUNE_WORK_NAME = "automatic-backup-prune"
         private const val PRUNE_ONLY_KEY = "pruneOnly"
 
@@ -102,6 +103,17 @@ class AutomaticBackupWorker(
                 PeriodicWorkRequestBuilder<AutomaticBackupWorker>(frequency.intervalMillis, TimeUnit.MILLISECONDS)
                     .build()
             workManager.enqueueUniquePeriodicWork(WORK_NAME, ExistingPeriodicWorkPolicy.UPDATE, request)
+        }
+
+        /** Queues one backup shortly after a library change; a newer change replaces the pending one. */
+        fun enqueueAfterChange(context: Context) {
+            val request =
+                OneTimeWorkRequestBuilder<AutomaticBackupWorker>()
+                    .setInitialDelay(5, TimeUnit.MINUTES)
+                    .build()
+            WorkManager
+                .getInstance(context)
+                .enqueueUniqueWork(CHANGE_WORK_NAME, ExistingWorkPolicy.REPLACE, request)
         }
     }
 }

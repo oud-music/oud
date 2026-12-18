@@ -30,6 +30,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ProcessLifecycleOwner
 import coil3.ImageLoader
 import coil3.SingletonImageLoader
+import com.metrolist.android.backup.observeLibraryChanges
 import com.metrolist.android.backup.BackupRestoreManager
 import com.metrolist.android.carlights.CarLights
 import com.metrolist.android.deviceconnect.AndroidDeviceConnect
@@ -230,6 +231,10 @@ class App :
                                     Settings.shared.downloadsMovedToShared = true
                                     Settings.shared.flush()
                                 }
+                            }
+                            // Oud: back up when the library changes, not only on the weekly schedule.
+                            runCatching {
+                                observeLibraryChanges(get<MusicDatabase>(), get<CoroutineScope>(), this@App)
                             }
                         }
                     },
