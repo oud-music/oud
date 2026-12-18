@@ -2052,7 +2052,9 @@ fun PlayerScreen(
                                         .windowInsetsPadding(
                                             WindowInsets.mandatorySystemGestures.only(WindowInsetsSides.Bottom),
                                         )// Oud: the artwork runs closer to the edges, as the Spotify player shows it.
-                                        .padding(horizontal = if (compactLyrics) 10.dp else 16.dp)
+                                        // Oud: measured from the Spotify player screenshot: the artwork runs from 152px to
+                                        // 926px on a 1080px screen, so the side margin is 58dp.
+                                        .padding(horizontal = if (compactLyrics) 10.dp else 58.dp)
                                         .padding(top = 4.dp),
                             ) {
                                 AnimatedContent(
