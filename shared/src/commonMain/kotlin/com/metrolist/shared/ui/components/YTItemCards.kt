@@ -391,7 +391,9 @@ fun SongListItem(
         }
 
         if (hasArtwork) {
-            val hasRotation = isCurrent || artworkRotation != 0f
+            // Oud: Spotify never spins the artwork; the green title is what marks the playing
+            // song.
+            val hasRotation = false
             Box(
                 modifier =
                     Modifier
@@ -883,7 +885,7 @@ fun YTListItem(
                 if (item is ArtistItem) artistArtworkShape(item.id) else gridCellShape(),
             )
         val artworkRotation by rememberCurrentSongArtworkRotation(currentSong, isPlaying)
-        val hasRotation = currentSong || artworkRotation != 0f
+        val hasRotation = false // Oud: no spinning artwork.
 
         Box(
             modifier =
@@ -1294,7 +1296,7 @@ fun Artwork(
 ) {
     val artworkShape = animatedCurrentSongArtworkShape(isCurrent, shape)
     val artworkRotation by rememberCurrentSongArtworkRotation(isCurrent, isPlaying)
-    val hasRotation = isCurrent || artworkRotation != 0f
+    val hasRotation = false // Oud: no spinning artwork.
     Box(modifier) {
         Box(
             modifier =
