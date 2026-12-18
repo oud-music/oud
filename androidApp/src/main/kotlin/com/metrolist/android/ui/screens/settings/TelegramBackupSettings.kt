@@ -153,10 +153,8 @@ internal fun AndroidBackupStatus() {
     val enabled =
         remember {
             runCatching {
-                android.provider.Settings.Secure.getInt(
-                    context.contentResolver,
-                    android.provider.Settings.Secure.BACKUP_ENABLED,
-                )
+                // BACKUP_ENABLED is not part of the public SDK, so the setting key is used directly.
+                android.provider.Settings.Secure.getInt(context.contentResolver, "backup_enabled")
             }.getOrNull()
         }
     SettingsSubScreenGroup(
