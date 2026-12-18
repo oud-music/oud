@@ -253,25 +253,6 @@ sentry {
     authToken.set(sentryAuthToken)
 }
 
-/**
- * Reads a value that must never be committed: local.properties first, then the environment.
- * CI passes TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID from repository secrets.
- */
-fun telegramSetting(
-    propertyName: String,
-    envName: String,
-): String {
-    val local = rootProject.file("local.properties")
-    val fromFile =
-        if (local.exists()) {
-            java.util.Properties().apply { local.inputStream().use { load(it) } }.getProperty(propertyName)
-        } else {
-            null
-        }
-    val raw = fromFile?.takeIf { it.isNotBlank() } ?: System.getenv(envName) ?: ""
-    return raw.replace("\\", "\\\\").replace("\"", "\\\"")
-}
-
 android {
     namespace = "com.metrolist.android"
     compileSdk {
@@ -300,13 +281,6 @@ android {
         buildConfigField("Long", "DISCORD_APP_ID", "1447278780795064401L")
         buildConfigField("Boolean", "UPDATER_ENABLED", "true")
         buildConfigField("String", "BUNDLED_LANGUAGE_TAGS", "\"${bundledLanguageTags.joinToString(",")}\"")
-        // Telegram backup bot. Neither value is committed: they come from local.properties
-        // (oud.telegram.botToken / oud.telegram.chatId) or the TELEGRAM_BOT_TOKEN /
-        // TELEGRAM_CHAT_ID environment variables, which CI fills from repository secrets.
-        val telegramBotToken = telegramSetting("oud.telegram.botToken", "TELEGRAM_BOT_TOKEN")
-        val telegramChatId = telegramSetting("oud.telegram.chatId", "TELEGRAM_CHAT_ID")
-        buildConfigField("String", "TELEGRAM_BOT_TOKEN", "\"$telegramBotToken\"")
-        buildConfigField("String", "TELEGRAM_CHAT_ID", "\"$telegramChatId\"")
     }
 
     // Distribution channels: every build type combines with one store flavor, so the foss APK keeps

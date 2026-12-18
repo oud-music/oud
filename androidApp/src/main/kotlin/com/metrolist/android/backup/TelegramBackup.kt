@@ -1,7 +1,6 @@
 package com.metrolist.android.backup
 
 import android.content.Context
-import com.metrolist.android.BuildConfig
 import com.metrolist.shared.settings.Settings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -15,18 +14,17 @@ import java.util.UUID
 /**
  * Sends the backup archive to a Telegram chat through a bot.
  *
- * The bot token and chat id are never in the source: they come from local.properties or from
- * TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID, which CI fills from repository secrets. With either
- * value missing every call is a no-op, so the local archive in Documents/Oud stays the first
- * line of defence.
+ * The bot token and chat id are typed into the app once and stored in its private settings;
+ * they are never in the source or in the APK, so handing the app to someone else cannot reach
+ * the owner's backups. With either value missing every call is a no-op, so the local archive
+ * in Documents/Oud stays the first line of defence.
  */
 internal object TelegramBackup {
-    /** Settings win over the build, so the app works even when CI had no token. */
-    private val token: String
-        get() = Settings.shared.telegramBotToken.ifBlank { BuildConfig.TELEGRAM_BOT_TOKEN }
+    // The token lives only in the app's private settings: never in the APK, so a copy of the
+    // app handed to someone else cannot reach the owner's backups.
+    private val token: String get() = Settings.shared.telegramBotToken
 
-    private val chatId: String
-        get() = Settings.shared.telegramChatId.ifBlank { BuildConfig.TELEGRAM_CHAT_ID }
+    private val chatId: String get() = Settings.shared.telegramChatId
 
     private const val API = "https://api.telegram.org/bot"
     private const val FILE_API = "https://api.telegram.org/file/bot"
