@@ -34,7 +34,7 @@ import java.io.FileOutputStream
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(manifest = Config.NONE, sdk = [34], qualifiers = "ar-rEG-xxhdpi")
-class BackupRestoreRenderTest {
+class OudBackupRestoreRenderTest {
     private val oudScheme =
         darkColorScheme(
             primary = Color(0xFF1ED760),
