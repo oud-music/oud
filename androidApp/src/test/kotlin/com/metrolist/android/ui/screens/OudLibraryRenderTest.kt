@@ -141,6 +141,7 @@ class OudLibraryRenderTest {
                                 com.metrolist.shared.ui.components.SongListItem(
                                     song = song,
                                     onClick = onClick,
+                                    onShowMenu = {},
                                     isCurrent = isActive,
                                     showThumbnail = true,
                                 )
