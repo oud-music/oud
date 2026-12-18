@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -86,11 +87,12 @@ fun OudPlayer(
         Box(
             modifier =
                 Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 18.dp)
+                    // Oud: 58dp margins on a 411dp screen leave the cover 295dp wide, measured
+                    // from the Spotify screenshot.
+                    .requiredWidth(295.dp)
                     .padding(top = 10.dp)
                     .aspectRatio(1f)
-                    .clip(RoundedCornerShape(10.dp))
+                    .clip(RoundedCornerShape(8.dp))
                     .background(accent.copy(alpha = 0.35f)),
         ) {
             if (artworkUrl != null) {
