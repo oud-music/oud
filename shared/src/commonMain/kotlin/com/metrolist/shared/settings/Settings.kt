@@ -388,7 +388,8 @@ class Settings(
     var explicitOnly by preference(ExplicitOnlyKey, false)
     var hideVideoSongs by preference(false)
     var hideNonMusicalVideos by preference(HideNonMusicalVideosKey, false)
-    var hidePodcasts by preference(false)
+    // Oud: podcasts are out of scope, so the podcast surfaces stay hidden everywhere.
+    var hidePodcasts by preference(true)
     var hidePlaylistRecommendations by preference(HidePlaylistRecommendationsKey, false)
     var hideShortSongs by preference(HideShortSongsKey, false)
     var minimumSongDurationSeconds by preference(MinimumSongDurationSecondsKey, 30)
