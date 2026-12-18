@@ -1025,7 +1025,7 @@ internal val LandscapePlayerHorizontalPadding = 28.dp
 internal val LandscapePlayerVerticalPadding = 20.dp
 internal val LandscapePlayerArtworkSize = 392.dp
 private const val LANDSCAPE_CONTROLS_SCRIM_ALPHA = 0.6f
-internal val PlayerArtworkCornerRadius = 12.dp
+internal val PlayerArtworkCornerRadius = 8.dp
 val PlayerArtworkShape = RoundedCornerShape(PlayerArtworkCornerRadius)
 
 // Even a white poster must leave enough contrast behind the controls after platform blur.
@@ -1055,7 +1055,9 @@ fun PlayerGradientBackground(
 
 internal fun playerGradientStops(colors: List<Color>): Array<Pair<Float, Color>> =
     when {
-        colors.size >= 3 -> arrayOf(0.0f to colors[0], 0.5f to colors[1], 1.0f to colors[2])
+        // Oud: the artwork colour reaches its darkest at 79% and stays black below, as the
+        // approved player mock-up shows, instead of running the colour to the bottom edge.
+        colors.size >= 3 -> arrayOf(0.0f to colors[0], 0.5f to colors[1], 0.79f to colors[2], 1.0f to Color.Black)
         colors.isNotEmpty() -> arrayOf(0.0f to colors[0], 0.6f to colors[0].copy(alpha = 0.7f), 1.0f to Color.Black)
         else -> emptyArray()
     }
