@@ -331,7 +331,8 @@ fun SongListItem(
     val contentColor = colors.content
     val subtitleColor = colors.subtitle
     val linkColor = colors.link
-    val artworkShape = animatedCurrentSongArtworkShape(isCurrent, gridCellShape())
+    // Oud: the cover keeps its shape when a song is current; only the title turns green.
+    val artworkShape = gridCellShape()
     val artworkRotation by rememberCurrentSongArtworkRotation(isCurrent, isPlaying)
     val numberedArtwork = index != null && !showThumbnail && leadingContent == null
     Row(
@@ -879,11 +880,9 @@ fun YTListItem(
                 .padding(contentPadding),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        // Oud: the cover keeps its shape when a song is current.
         val shape =
-            animatedCurrentSongArtworkShape(
-                currentSong,
-                if (item is ArtistItem) artistArtworkShape(item.id) else gridCellShape(),
-            )
+            if (item is ArtistItem) artistArtworkShape(item.id) else gridCellShape()
         val artworkRotation by rememberCurrentSongArtworkRotation(currentSong, isPlaying)
         val hasRotation = false // Oud: no spinning artwork.
 
@@ -1294,7 +1293,8 @@ fun Artwork(
     isCurrent: Boolean = false,
     isPlaying: Boolean = false,
 ) {
-    val artworkShape = animatedCurrentSongArtworkShape(isCurrent, shape)
+    // Oud: no shape morph for the playing song.
+    val artworkShape = shape
     val artworkRotation by rememberCurrentSongArtworkRotation(isCurrent, isPlaying)
     val hasRotation = false // Oud: no spinning artwork.
     Box(modifier) {
