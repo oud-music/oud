@@ -399,7 +399,6 @@ class OudHomeRenderTest {
                 listOf(
                     Chip(title = "الكل"),
                     Chip(title = "الموسيقى"),
-                    Chip(title = "برامج البودكاست"),
                 ),
             selectedChip = Chip(title = "الكل"),
         )
