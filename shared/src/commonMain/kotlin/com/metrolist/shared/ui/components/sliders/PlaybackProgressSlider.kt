@@ -168,7 +168,7 @@ fun PlaybackProgressSlider(
                     // Oud: a small round thumb instead of the Material bar thumb.
                     Box(
                         Modifier
-                            .size(10.dp)
+                            .size(8.dp)
                             .background(
                                 if (enabled) colors.thumbColor else colors.disabledThumbColor,
                                 CircleShape,
@@ -179,7 +179,8 @@ fun PlaybackProgressSlider(
                 // thicker than the reference, and the setting's thickness never reached it.
                 track = { state ->
                     val active = if (enabled) colors.activeTrackColor else colors.disabledActiveTrackColor
-                    val inactive = active.copy(alpha = active.alpha * (77f / 255f))
+                    // Oud: the unplayed part is a light grey line, not a dark one.
+                    val inactive = Color.White.copy(alpha = 0.35f)
                     Canvas(Modifier.fillMaxWidth().height(trackThicknessDp.coerceIn(1f, 10f).dp)) {
                         // The value is read inside the draw lambda so the played part redraws as
                         // playback moves. Read outside it, the fill never drew at all.

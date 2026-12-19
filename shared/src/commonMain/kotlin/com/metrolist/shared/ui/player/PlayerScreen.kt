@@ -2059,7 +2059,7 @@ fun PlayerScreen(
                                         // margin, the way the reference spreads them. The 58dp was
                                         // measured for the artwork and was squeezing every control
                                         // into the middle of the screen.
-                                        .padding(horizontal = if (compactLyrics) 10.dp else 16.dp)
+                                        .padding(horizontal = if (compactLyrics) 10.dp else 24.dp)
                                         .padding(top = 4.dp),
                             ) {
                                 AnimatedContent(

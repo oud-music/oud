@@ -187,9 +187,6 @@ internal fun PlayerProgressSlider(
             trackThicknessDp = 1.5f,
             modifier =
                 Modifier
-                    // Oud: the bar runs from one edge of the frame to the other, so it draws
-                    // wider than the padded column it sits in, by the column's own margin.
-                    .bleedHorizontal(16.dp)
                     .onSizeChanged { trackWidthPx = it.width }
                     .semantics {
                         contentDescription = positionLabel
