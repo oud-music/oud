@@ -215,7 +215,7 @@ private fun oudIsPodcastChip(title: String): Boolean =
 private fun oudTypeLabel(item: YTItem): String? =
     when (item) {
         is AlbumItem -> "ألبوم"
-        is SongItem -> if (item.isPodcast) "بودكاست" else "أغنية"
+        is SongItem -> "أغنية"
         is ArtistItem -> "فنان"
         is PlaylistItem -> "قائمة أغانٍ"
         is PodcastItem -> "بودكاست"
