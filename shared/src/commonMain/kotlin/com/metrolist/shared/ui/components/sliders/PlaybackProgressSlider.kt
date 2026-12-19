@@ -165,36 +165,41 @@ fun PlaybackProgressSlider(
                 onValueChangeFinished = onValueChangeFinished,
                 colors = colors,
                 interactionSource = interactionSource,
-                thumb = {
-                    // Oud: a small round thumb instead of the Material bar thumb.
-                    Box(
-                        Modifier
-                            .size(9.dp)
-                            .background(
-                                if (enabled) colors.thumbColor else colors.disabledThumbColor,
-                                CircleShape,
-                            ),
-                    )
-                },
-                // Oud: a thin track, the reference's weight. The stock Material track is far
-                // thicker than the reference, and the setting's thickness never reached it.
+                // Oud: the knob is drawn with the track, not by the slider, so its centre is the
+                // track's centre by construction. The slider's own thumb slot aligned it off the
+                // line whenever the track was thinner than the knob.
+                thumb = { Spacer(Modifier.size(0.dp)) },
                 track = { state ->
                     val active = if (enabled) colors.activeTrackColor else colors.disabledActiveTrackColor
                     // Oud: the reference's remaining track is a solid grey, not a dark line.
                     val inactive = Color(0xFF4C4C4C)
-                    Canvas(Modifier.fillMaxWidth().height(trackThicknessDp.coerceIn(1f, 10f).dp)) {
+                    val knobDp = 9.dp
+                    val bandDp = trackThicknessDp.coerceIn(1f, 10f).dp
+                    Canvas(Modifier.fillMaxWidth().height(maxOf(bandDp, knobDp))) {
                         // The value is read inside the draw lambda so the played part redraws as
                         // playback moves. Read outside it, the fill never drew at all.
                         val fraction = state.value.coerceIn(0f, 1f)
-                        val radius = CornerRadius(size.height / 2f)
-                        drawRoundRect(color = inactive, size = size, cornerRadius = radius)
+                        val centreY = size.height / 2f
+                        val band = bandDp.toPx()
+                        val radius = CornerRadius(band / 2f)
+                        val top = centreY - band / 2f
+                        drawRoundRect(
+                            color = inactive,
+                            topLeft = Offset(0f, top),
+                            size = Size(size.width, band),
+                            cornerRadius = radius,
+                        )
                         if (fraction > 0f) {
                             drawRoundRect(
                                 color = active,
-                                size = Size(size.width * fraction, size.height),
+                                topLeft = Offset(0f, top),
+                                size = Size(size.width * fraction, band),
                                 cornerRadius = radius,
                             )
                         }
+                        val knobRadius = knobDp.toPx() / 2f
+                        val knobX = (size.width * fraction).coerceIn(knobRadius, size.width - knobRadius)
+                        drawCircle(color = active, radius = knobRadius, center = Offset(knobX, centreY))
                     }
                 },
             )
