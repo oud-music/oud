@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.CircularProgressIndicator
@@ -48,14 +49,16 @@ fun OudTransportRow(
     onNext: () -> Unit,
     onSleepTimer: () -> Unit,
     modifier: Modifier = Modifier,
-    playButtonSize: Dp = 72.dp,
-    iconSize: Dp = 26.dp,
+    // Oud: the design system's 4dp grid and 16dp margin, and the reference's proportions: the
+    // side icons sit at roughly a third of the play circle, not the half they did before.
+    playButtonSize: Dp = 64.dp,
+    iconSize: Dp = 20.dp,
 ) {
     // The reference keeps shuffle on the left and the timer on the right in an Arabic layout
     // too, so this row does not mirror with the language.
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Row(
-            modifier = modifier.fillMaxWidth(),
+            modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp),
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -94,7 +97,7 @@ fun OudTransportRow(
                         imageVector = if (isPlaying) MetrolistIcons.Filled.Pause else MetrolistIcons.Filled.PlayArrow,
                         contentDescription = null,
                         tint = Color.Black,
-                        modifier = Modifier.size(34.dp),
+                        modifier = Modifier.size(28.dp),
                     )
                 }
             }
@@ -128,11 +131,11 @@ fun OudPlayerBottomRow(
     // icon, because the player menu is now the only place repeat and lyrics can be reached.
     onShowMenu: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
-    iconSize: Dp = 24.dp,
+    iconSize: Dp = 20.dp,
 ) {
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Row(
-            modifier = modifier.fillMaxWidth(),
+            modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp),
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -181,12 +184,12 @@ fun OudAddCloseRow(
     onAdd: () -> Unit,
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
-    iconSize: Dp = 26.dp,
+    iconSize: Dp = 20.dp,
 ) {
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Row(
             modifier = modifier,
-            horizontalArrangement = Arrangement.spacedBy(20.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButton(onClick = onAdd) {
