@@ -19,7 +19,9 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -27,6 +29,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -37,7 +40,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -55,6 +60,7 @@ import com.metrolist.shared.model.YTItem
 import com.metrolist.shared.ui.components.ChipShelf
 import com.metrolist.shared.ui.components.SongListItem
 import com.metrolist.shared.ui.components.YTGridItem
+import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.screens.homeContentText
 import com.metrolist.shared.viewmodels.HomeViewModel.HomeUiState
@@ -126,6 +132,11 @@ fun OudHome(
                 songs.isNotEmpty() &&
                     songs.size == section.items.size &&
                     !oudIsMixSection(section.title)
+            // Oud: a shelf of mixes or playlists scrolls sideways as cards with the name on the
+            // artwork, the way the reference draws them.
+            val asCarousel =
+                section.items.size > 2 &&
+                    (section.items.all { it is PlaylistItem } || oudIsMixSection(section.title))
             item(key = "h_" + section.title) {
                 OudSectionHeader(
                     title = section.title,
@@ -161,6 +172,8 @@ fun OudHome(
                         trailingContent = rowTrailing,
                     )
                 }
+            } else if (asCarousel) {
+                oudCarousel(section, onItemClick)
             } else {
                 oudGridRows(section, onItemClick, onItemLongClick, onArtistClick)
             }
@@ -283,6 +296,69 @@ private fun OudBrowseCard(
             fontWeight = FontWeight.Bold,
             maxLines = 3,
             overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+/* Oud: a sideways shelf of 150 cards with the name on the artwork. */
+private fun LazyListScope.oudCarousel(
+    section: HomeSection,
+    onItemClick: (YTItem) -> Unit,
+) {
+    item(key = "c_" + section.title) {
+        LazyRow(
+            contentPadding = PaddingValues(horizontal = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            items(section.items, key = { it.id }) { item ->
+                OudArtworkCard(
+                    item = item,
+                    onClick = { onItemClick(item) },
+                    modifier = Modifier.width(150.dp),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun OudArtworkCard(
+    item: YTItem,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Box(
+        modifier =
+            modifier
+                .aspectRatio(1f)
+                .clip(RoundedCornerShape(8.dp))
+                .background(Color(0xFF282828))
+                .clickable(onClick = onClick),
+    ) {
+        AsyncImage(
+            url = item.thumbnail,
+            contentDescription = null,
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.Crop,
+        )
+        // The name sits on the artwork, so it needs a dark floor under it to stay readable.
+        Box(
+            modifier =
+                Modifier
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+                    .height(56.dp)
+                    .background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xCC000000)))),
+        )
+        Text(
+            text = item.title,
+            color = Color.White,
+            fontSize = 15.sp,
+            lineHeight = 19.sp,
+            fontWeight = FontWeight.Bold,
+            maxLines = 3,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.align(Alignment.BottomStart).padding(10.dp),
         )
     }
 }
