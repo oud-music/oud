@@ -52,7 +52,7 @@ fun OudTransportRow(
     // Oud: the design system's 4dp grid and 16dp margin, and the reference's proportions: the
     // side icons sit at roughly a third of the play circle, not the half they did before.
     playButtonSize: Dp = 64.dp,
-    iconSize: Dp = 20.dp,
+    iconSize: Dp = 24.dp,
 ) {
     // The reference keeps shuffle on the left and the timer on the right in an Arabic layout
     // too, so this row does not mirror with the language.
@@ -116,7 +116,7 @@ fun OudTransportRow(
                     imageVector = MetrolistIcons.Outlined.Bedtime,
                     contentDescription = null,
                     tint = OudControlIcon,
-                    modifier = Modifier.size(iconSize * 1.5f),
+                    modifier = Modifier.size(iconSize),
                 )
             }
         }
