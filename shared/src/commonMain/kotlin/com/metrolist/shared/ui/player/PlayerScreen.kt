@@ -1032,8 +1032,8 @@ fun PlayerScreen(
         ?: remember { mutableStateOf(false) }
     val isVideoModeResolving by playerConnection?.isVideoModeResolving?.collectWhilePlayerActive(isPlayerContentVisible && isScreenVisible)
         ?: remember { mutableStateOf(false) }
-    val showVideoButton =
-        Settings.shared.showPlayerVideoButton && platform.supportsVideoPlayback &&
+    // Oud: audio only. The video toggle is gone from the player, as Ahmed asked.
+    val showVideoButton = false &&
             shouldShowVideoButton(
                 isListenTogetherGuest = isListenTogetherGuest,
                 hideVideoSongs = Settings.shared.hideVideoSongs,
@@ -2391,7 +2391,8 @@ fun PlayerScreen(
                                                             ),
                                                         modifier =
                                                             Modifier
-                                                                .align(Alignment.CenterStart)
+                                                                // Oud: the chevron sits at the right content edge.
+                                                                .align(Alignment.CenterEnd)
                                                                 .size(36.dp)
                                                                 .then(
                                                                     if (useLightClassicActionColors) {
@@ -2409,7 +2410,8 @@ fun PlayerScreen(
                                                     }
 
                                                     Row(
-                                                        modifier = Modifier.align(Alignment.CenterEnd),
+                                                        // Oud: the dots and cast sit at the left content edge.
+                                                        modifier = Modifier.align(Alignment.CenterStart),
                                                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                                                         verticalAlignment = Alignment.CenterVertically,
                                                     ) {
