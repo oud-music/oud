@@ -66,6 +66,10 @@ import com.metrolist.android.ui.component.rememberMetroEqProfilePicker
 import com.metrolist.android.ui.download.rememberDownloadPermissionGate
 import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.generated.resources.Res
+import com.metrolist.shared.generated.resources.lyrics
+import com.metrolist.shared.generated.resources.repeat_mode_all
+import com.metrolist.shared.generated.resources.repeat_mode_off
+import com.metrolist.shared.generated.resources.repeat_mode_one
 import com.metrolist.shared.generated.resources.action_download
 import com.metrolist.shared.generated.resources.back
 import com.metrolist.shared.generated.resources.blocked_artists_count
@@ -415,6 +419,41 @@ fun PlayerMenu(
                                             },
                                             onShare = playerViewModel::shareSong,
                                             onAltShare = { playerViewModel.copySongLink() },
+                                        ),
+                                )
+                            }
+
+                            // Oud: repeat and lyrics lost their buttons in the bottom row when it
+                            // went to three icons, so both live here now.
+                            item {
+                                PlayerMenuActionGroup(
+                                    actions =
+                                        listOf(
+                                            PlayerMenuAction(
+                                                icon =
+                                                    if (uiState.repeatMode == 1) {
+                                                        MetrolistIcons.Filled.RepeatOne
+                                                    } else {
+                                                        MetrolistIcons.Filled.Repeat
+                                                    },
+                                                title =
+                                                    stringResource(
+                                                        when (uiState.repeatMode) {
+                                                            1 -> Res.string.repeat_mode_one
+                                                            2 -> Res.string.repeat_mode_all
+                                                            else -> Res.string.repeat_mode_off
+                                                        },
+                                                    ),
+                                                onClick = { playerViewModel.toggleRepeat() },
+                                            ),
+                                            PlayerMenuAction(
+                                                icon = MetrolistIcons.Outlined.Lyrics,
+                                                title = stringResource(Res.string.lyrics),
+                                                onClick = {
+                                                    playerViewModel.setLyricsVisible(!uiState.isLyricsVisible)
+                                                    onDismiss()
+                                                },
+                                            ),
                                         ),
                                 )
                             }
