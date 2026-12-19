@@ -86,7 +86,18 @@ class OudLibraryRenderTest {
                         LibraryFilter.LIKED -> "المفضلة"
                     }
                 },
-            sortLabels = LibrarySortType.entries.associateWith { it.name },
+            sortLabels =
+                LibrarySortType.entries.associateWith { type ->
+                    when (type) {
+                        LibrarySortType.RECENTLY_ADDED -> "المضاف حديثًا"
+                        LibrarySortType.NAME -> "الاسم"
+                        LibrarySortType.ARTIST -> "الفنان"
+                        LibrarySortType.YEAR -> "السنة"
+                        LibrarySortType.MOST_PLAYED -> "الأكثر تشغيلًا"
+                        LibrarySortType.RECENTLY_PLAYED -> "اتشغلت قريب"
+                        else -> type.name
+                    }
+                },
             empty = "مكتبتك فاضية",
             sortOptions = "ترتيب",
             grid = "شبكة",
@@ -129,7 +140,9 @@ class OudLibraryRenderTest {
                             hiddenItemKeys = emptySet(),
                             isLoading = false,
                             isGridView = false,
-                            selectedFilter = null,
+                            // Songs only appear when a song filter is active; the app itself hides them
+                            // in the all-items view, which is why the first render came out empty.
+                            selectedFilter = LibraryFilter.TRACKS,
                             manualOrder = "",
                             topPadding = androidx.compose.ui.unit.Dp(0f),
                             onFilterChange = {},
