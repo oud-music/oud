@@ -219,8 +219,10 @@ private fun oudIsMixSection(title: String): Boolean = title.contains("ميكس")
 
 private fun oudHomeSections(feed: List<HomeSection>): List<HomeSection> {
     val seen = mutableSetOf<String>()
-    return feed.mapNotNull { section ->
+    val kept = feed.mapNotNull { section ->
         if (section.title.isBlank()) return@mapNotNull null
+        // Oud: the moods-and-genres grid is gone from his home, every card and every tile.
+        if (section.isCategoryComponent) return@mapNotNull null
         // Oud: a browse tile outside the moods-and-genres grid is an entry point, not content,
         // so it is not drawn on the home page at all.
         val items =
@@ -236,6 +238,9 @@ private fun oudHomeSections(feed: List<HomeSection>): List<HomeSection> {
         if (!seen.add(key)) return@mapNotNull null
         if (items.size == section.items.size) section else section.copy(items = items)
     }
+    // Oud: his home ends at the albums-and-singles shelf. Nothing after it is drawn.
+    val albumsIndex = kept.indexOfLast { it.title.contains("ألبومات") }
+    return if (albumsIndex >= 0) kept.subList(0, albumsIndex + 1).toList() else kept
 }
 
 @Composable
