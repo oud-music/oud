@@ -255,6 +255,14 @@ sentry {
 
 android {
     namespace = "com.metrolist.android"
+
+    // The Oud render tests host their composables in a real activity, so Robolectric needs the
+    // merged manifest and resources. Tests that want none still pass manifest = Config.NONE.
+    testOptions {
+        unitTests {
+            isIncludeAndroidResources = true
+        }
+    }
     compileSdk {
         version = release(37) { minorApiLevel = 2 }
     }
