@@ -113,10 +113,11 @@ fun OudHome(
         modifier = modifier.fillMaxWidth(),
         contentPadding = contentPadding,
     ) {
-        if (uiState.chips.isNotEmpty()) {
+        val chips = uiState.chips.filterNot { oudIsPodcastChip(it.title) }
+        if (chips.isNotEmpty()) {
             item(key = "oud_chips") {
                 ChipShelf(
-                    options = uiState.chips,
+                    options = chips,
                     selectedOption = uiState.selectedChip,
                     onSelectionChange = { chip -> if (chip != null) onChipSelect(chip) },
                     label = { it.title },
@@ -190,9 +191,16 @@ fun OudHome(
 private fun YTItem.opensRealContent(): Boolean =
     when (this) {
         is SongItem -> !isUnavailable
-        is AlbumItem, is ArtistItem, is PlaylistItem, is PodcastItem, is EpisodeItem -> true
+        is AlbumItem, is ArtistItem, is PlaylistItem -> true
+        // Oud: he does not want podcasts anywhere, so no podcast card and no episode row
+        // reaches the home page at all.
+        is PodcastItem, is EpisodeItem -> false
         is BrowseItem -> !params.isNullOrBlank() && title.isNotBlank()
     }
+
+/* Oud: no podcast chip on the home page. */
+private fun oudIsPodcastChip(title: String): Boolean =
+    title.contains("بودكاست") || title.contains("برامج") || title.contains("podcast", ignoreCase = true)
 
 /* Oud: the small grey type line above a card's title, the way the reference draws it. */
 private fun oudTypeLabel(item: YTItem): String? =
