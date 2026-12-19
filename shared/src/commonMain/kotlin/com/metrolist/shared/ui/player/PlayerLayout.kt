@@ -561,10 +561,10 @@ internal fun TabletPlayerContent(
                             )
 
                             Spacer(modifier = Modifier.height(12.dp))
-                            OudAddCloseRow(
-                                isAdded = isLiked,
-                                onAdd = onToggleLike,
-                                onClose = onClose,
+                            OudLikeLyricsRow(
+                                isLiked = isLiked,
+                                onToggleLike = onToggleLike,
+                                onLyrics = { onIsLyricsVisibleChange(!uiState.isLyricsVisible) },
                             )
                             Spacer(modifier = Modifier.height(sectionGap))
 
