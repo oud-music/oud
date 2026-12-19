@@ -505,6 +505,19 @@ internal fun TabletPlayerContent(
 
                             Spacer(modifier = Modifier.height(24.dp))
 
+                            // Oud: the line being sung sits above the title.
+                            ActiveLyricsLine(
+                                viewModel = viewModel,
+                                lyrics = uiState.lyrics,
+                                songId = currentSong?.id,
+                                timingOffsetMs = uiState.lyricsOffsetMs,
+                                isPlaying = isPlaying,
+                                showLyrics = true,
+                                textColor = textBackgroundColor.copy(alpha = 0.85f),
+                                isCasting = castState.isConnected,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+
                             Text(
                                 text = currentSong?.title ?: stringResource(Res.string.unknown),
                                 style = MaterialTheme.typography.headlineMedium,
