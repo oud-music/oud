@@ -36,7 +36,6 @@ import com.metrolist.shared.generated.resources.app_name
 import com.metrolist.shared.generated.resources.back
 import com.metrolist.shared.generated.resources.finish
 import com.metrolist.shared.generated.resources.log_in
-import com.metrolist.shared.generated.resources.logo
 import com.metrolist.shared.generated.resources.no
 import com.metrolist.shared.generated.resources.onboarding_begin_setup
 import com.metrolist.shared.generated.resources.onboarding_crash_reports_description
@@ -137,14 +136,8 @@ internal fun IosOnboarding(onComplete: (sendCrashReports: Boolean, login: Boolea
                         },
                     onBack = if (pageIndex > 0) ({ pageIndex-- }) else null,
                 ),
-            welcomeContent = { modifier ->
-                Image(
-                    painterResource(Res.drawable.logo),
-                    contentDescription = null,
-                    colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onSurface),
-                    modifier = modifier,
-                )
-            },
+            // Oud: the welcome page carries no borrowed mark.
+            welcomeContent = { _ -> },
             featureContent = { featurePage ->
                 when (featurePage) {
                     OnboardingPage.FINISH -> {

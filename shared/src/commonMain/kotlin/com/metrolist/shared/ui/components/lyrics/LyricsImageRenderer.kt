@@ -22,7 +22,6 @@ import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
-import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.text.ParagraphStyle
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextMeasurer
@@ -97,7 +96,6 @@ internal fun renderLyricsImage(
     palette: List<Color>,
     style: LyricsImageStyle,
     textMeasurer: TextMeasurer,
-    logo: Painter,
     layoutDirection: LayoutDirection,
     sizePx: Int = 2160,
     story: Boolean = false,
@@ -318,43 +316,24 @@ internal fun renderLyricsImage(
                     scale(fit.drawScale, pivot = Offset.Zero) { drawText(lyricsLayout) }
                 }
             }
-            val footerScale = scale * contentScale
-            drawCircle(
-                secondaryColor,
-                radius = (if (story) 10 else 22) * footerScale,
-                center =
-                    Offset(
-                        padding + (if (story) 28f else 22f) * footerScale,
-                        (footerTop + verticalOffset) * scale + (if (story) 14 else 22) * footerScale,
-                    ),
-            )
-            translate(
-                padding + (if (story) 18f else 3f) * footerScale,
-                (footerTop + verticalOffset) * scale + (if (story) 4 else 3) * footerScale,
-            ) {
-                with(logo) {
-                    draw(
-                        Size((if (story) 20 else 38) * footerScale, (if (story) 20 else 38) * footerScale),
-                        colorFilter = ColorFilter.tint(if (story) cardColor else style.backgroundColor),
-                    )
-                }
-            }
+            // Oud: the shared lyrics card carries the app name and nothing else; no borrowed
+            // mark sits in the footer.
             label(
                 appName,
-                layout.padding + (if (story) 44f else 52f) * contentScale,
+                layout.padding,
                 footerTop + verticalOffset + (if (story) 8f else 13f) * contentScale,
                 (if (story) 12f else 14f) * contentScale,
                 secondaryColor,
-                layout.lyricsWidth - (if (story) 62f else 52f) * contentScale,
+                layout.lyricsWidth,
             )
             if (story && shareUrl != null) {
                 label(
                     shareUrl,
-                    layout.padding + 44f * contentScale,
+                    layout.padding,
                     footerTop + verticalOffset + 20f * contentScale,
                     7f * contentScale,
                     secondaryColor,
-                    layout.lyricsWidth - 62f * contentScale,
+                    layout.lyricsWidth,
                     shrinkToFit = true,
                 )
             }

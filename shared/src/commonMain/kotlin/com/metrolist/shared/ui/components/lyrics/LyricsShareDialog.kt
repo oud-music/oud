@@ -70,7 +70,6 @@ import com.metrolist.shared.generated.resources.blurred_artwork
 import com.metrolist.shared.generated.resources.cancel
 import com.metrolist.shared.generated.resources.customize_colors
 import com.metrolist.shared.generated.resources.gradient
-import com.metrolist.shared.generated.resources.logo
 import com.metrolist.shared.generated.resources.lyrics_share_artwork_failed
 import com.metrolist.shared.generated.resources.lyrics_share_auto_fit
 import com.metrolist.shared.generated.resources.lyrics_share_color
@@ -106,7 +105,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
@@ -182,7 +180,6 @@ fun LyricsShareDialog(
     }
     val measurer = rememberTextMeasurer(cacheSize = 0)
     val renderMutex = remember { Mutex() }
-    val logo = painterResource(Res.drawable.logo)
     val appName = stringResource(Res.string.app_name)
     val direction = LocalLayoutDirection.current
     val storyBackgroundColor = MaterialTheme.colorScheme.surface
@@ -232,7 +229,6 @@ fun LyricsShareDialog(
                                 palette,
                                 style,
                                 measurer,
-                                logo,
                                 direction,
                                 sizePx = 540,
                                 story = useStoryLayout,
@@ -449,7 +445,6 @@ fun LyricsShareDialog(
                                                     palette,
                                                     style,
                                                     measurer,
-                                                    logo,
                                                     direction,
                                                     story = useStoryLayout,
                                                     storyBackgroundColor = storyBackgroundColor,
