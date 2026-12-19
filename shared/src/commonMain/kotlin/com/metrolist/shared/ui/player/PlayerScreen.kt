@@ -3301,6 +3301,9 @@ fun PlayerScreen(
                                             )
                                         } else {
                                             OudPlayerBottomRow(
+                                                // Oud: the row sits exactly on the mock's y - 4dp lower
+                                                // than it did, closing the last of the gap under it.
+                                                modifier = Modifier.offset(y = 4.dp),
                                                 onOpenQueue = { openQueueSheet() },
                                                 onShare = { shareDisplayedSong() },
                                                 onOpenDevice =
