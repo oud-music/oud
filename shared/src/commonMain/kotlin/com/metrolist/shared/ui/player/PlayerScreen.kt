@@ -2437,6 +2437,7 @@ fun PlayerScreen(
                                                             Icon(
                                                                 painter = painterResource(Res.drawable.ic_chevron_down),
                                                                 contentDescription = stringResource(Res.string.collapse),
+                                                                tint = Color.Unspecified,
                                                                 modifier = Modifier.size(24.dp),
                                                             )
                                                         }
@@ -2481,6 +2482,7 @@ fun PlayerScreen(
                                                                         // Oud: his cast shape, in both states.
                                                                         painter = painterResource(Res.drawable.ic_cast),
                                                                         contentDescription = stringResource(Res.string.cast),
+                                                                        tint = Color.Unspecified,
                                                                         modifier = Modifier.size(20.dp),
                                                                     )
                                                                 }
@@ -2504,6 +2506,7 @@ fun PlayerScreen(
                                                                     Icon(
                                                                         painter = painterResource(Res.drawable.ic_more_vert),
                                                                         contentDescription = null,
+                                                                        tint = Color.Unspecified,
                                                                         modifier = Modifier.size(20.dp),
                                                                     )
                                                                 }

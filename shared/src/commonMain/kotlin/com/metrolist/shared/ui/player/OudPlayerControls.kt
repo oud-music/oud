@@ -5,6 +5,7 @@
 
 package com.metrolist.shared.ui.player
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -82,7 +83,8 @@ fun OudTransportRow(
                 Icon(
                     painter = painterResource(Res.drawable.ic_shuffle),
                     contentDescription = null,
-                    tint = if (isShuffleOn) OudControlAccent else OudControlIcon,
+                    // Oud: his sheet carries its own colour, so no tint here.
+                    tint = Color.Unspecified,
                     modifier = Modifier.size(iconSize),
                 )
             }
@@ -90,7 +92,7 @@ fun OudTransportRow(
                 Icon(
                     painter = painterResource(Res.drawable.ic_skip_previous),
                     contentDescription = null,
-                    tint = OudControlIcon,
+                    tint = Color.Unspecified,
                     modifier = Modifier.size(iconSize),
                 )
             }
@@ -115,11 +117,11 @@ fun OudTransportRow(
                             modifier = Modifier.size(28.dp),
                         )
                     } else {
-                        Icon(
+                        // Oud: his play icon carries the white disc and the dark triangle itself.
+                        Image(
                             painter = painterResource(Res.drawable.ic_play),
                             contentDescription = null,
-                            tint = Color.Black,
-                            modifier = Modifier.size(28.dp),
+                            modifier = Modifier.size(playButtonSize),
                         )
                     }
                 }
@@ -128,7 +130,7 @@ fun OudTransportRow(
                 Icon(
                     painter = painterResource(Res.drawable.ic_skip_next),
                     contentDescription = null,
-                    tint = OudControlIcon,
+                    tint = Color.Unspecified,
                     modifier = Modifier.size(iconSize),
                 )
             }
@@ -137,7 +139,7 @@ fun OudTransportRow(
                 Icon(
                     painter = painterResource(Res.drawable.ic_timer),
                     contentDescription = null,
-                    tint = OudControlIcon,
+                    tint = Color.Unspecified,
                     modifier = Modifier.size(iconSize),
                 )
             }
@@ -168,7 +170,7 @@ fun OudPlayerBottomRow(
                     Icon(
                         painter = painterResource(Res.drawable.ic_more_vert),
                         contentDescription = null,
-                        tint = OudControlIcon,
+                        tint = Color.Unspecified,
                         modifier = Modifier.size(iconSize),
                     )
                 }
@@ -178,7 +180,7 @@ fun OudPlayerBottomRow(
                 Icon(
                     painter = painterResource(Res.drawable.ic_queue),
                     contentDescription = null,
-                    tint = OudControlIcon,
+                    tint = Color.Unspecified,
                     modifier = Modifier.size(iconSize),
                 )
             }
@@ -186,7 +188,7 @@ fun OudPlayerBottomRow(
                 Icon(
                     painter = painterResource(Res.drawable.ic_share),
                     contentDescription = null,
-                    tint = OudControlIcon,
+                    tint = Color.Unspecified,
                     modifier = Modifier.size(iconSize),
                 )
             }
@@ -194,7 +196,7 @@ fun OudPlayerBottomRow(
                 Icon(
                     painter = painterResource(Res.drawable.ic_cast),
                     contentDescription = null,
-                    tint = OudControlIcon,
+                    tint = Color.Unspecified,
                     modifier = Modifier.size(iconSize),
                 )
             }
@@ -221,7 +223,7 @@ fun OudAddCloseRow(
                 Icon(
                     painter = painterResource(Res.drawable.ic_add_circle),
                     contentDescription = null,
-                    tint = if (isAdded) OudControlAccent else OudControlIcon,
+                    tint = Color.Unspecified,
                     modifier = Modifier.size(iconSize),
                 )
             }
@@ -229,7 +231,7 @@ fun OudAddCloseRow(
                 Icon(
                     painter = painterResource(Res.drawable.ic_close),
                     contentDescription = null,
-                    tint = OudControlIcon,
+                    tint = Color.Unspecified,
                     modifier = Modifier.size(iconSize),
                 )
             }
