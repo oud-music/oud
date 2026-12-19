@@ -336,6 +336,7 @@ class App :
         fun step(name: String) {
             val now = SystemClock.elapsedRealtime()
             Timber.tag(TAG).d("startup step %s %dms", name, now - stepStart)
+            StartupTrace.mark(name)
             stepStart = now
         }
 

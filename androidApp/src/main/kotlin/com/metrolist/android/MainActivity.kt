@@ -9,6 +9,7 @@ import android.os.Bundle
 import android.os.SystemClock
 import android.os.Trace
 import android.util.Log
+import android.view.ViewTreeObserver
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
@@ -88,6 +89,7 @@ import com.metrolist.shared.youtube.playback.StreamResolver
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
@@ -112,6 +114,7 @@ internal class NavigationRestorationViewModel(
 
 class MainActivity : ComponentActivity() {
     companion object {
+        private var startupReportScheduled = false
         const val ACTION_SEARCH = "com.metrolist.music.action.SEARCH"
         const val ACTION_PLAYLIST_IMPORT = "com.metrolist.music.action.PLAYLIST_IMPORT"
         const val EXTRA_IMPORT_RESULT_MESSAGE = "import_result_message"
@@ -176,6 +179,16 @@ class MainActivity : ComponentActivity() {
             recovery.capture(error)
         }
         super.onCreate(savedInstanceState)
+        // Oud: the first frame is the number he feels, so it is measured against process start.
+        window.decorView.viewTreeObserver.addOnDrawListener(
+            object : ViewTreeObserver.OnDrawListener {
+                override fun onDraw() {
+                    StartupTrace.markFirstFrame()
+                    window.decorView.post { window.decorView.viewTreeObserver.removeOnDrawListener(this) }
+                }
+            },
+        )
+        scheduleStartupReport()
         lifecycleScope.launch {
             recovery.report.collect { id -> if (id != null) showStartupRecovery() }
         }
@@ -370,6 +383,20 @@ class MainActivity : ComponentActivity() {
                     }
                 }
             }
+        }
+    }
+
+    /**
+     * Oud: once per process, save the startup numbers into the crash-log store so the share-log
+     * button in settings sends them without a cable. Delayed so the background steps that were
+     * moved off the main thread have finished by the time it is written.
+     */
+    private fun scheduleStartupReport() {
+        if (startupReportScheduled) return
+        startupReportScheduled = true
+        lifecycleScope.launch {
+            delay(8_000)
+            CrashHandler.recordStartup(this@MainActivity)
         }
     }
 

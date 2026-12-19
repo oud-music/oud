@@ -10,12 +10,14 @@ import android.content.Intent
 import android.os.Build
 import android.os.Process
 import com.metrolist.android.BuildConfig
+import com.metrolist.android.StartupTrace
 import com.metrolist.android.ui.screens.CrashActivity
 import com.metrolist.shared.crash.CrashReport
 import com.metrolist.shared.crash.FatalCrashHandler
 import com.metrolist.shared.crash.FileCrashStore
 import com.metrolist.shared.settings.Settings
 import java.io.File
+import kotlin.time.Clock
 
 object CrashHandler {
     const val EXTRA_CRASH_ID = "crash_id"
@@ -54,6 +56,23 @@ object CrashHandler {
     }
 
     fun logsIntent(context: Context): Intent = Intent(context, CrashActivity::class.java).setAction(ACTION_LOGS)
+
+    /**
+     * Oud: the startup numbers are saved as a log entry so the share-log button sends them in one
+     * tap. It is not a crash, so it is saved without the pending marker and never uploads itself.
+     */
+    fun recordStartup(context: Context) {
+        runCatching {
+            val report =
+                CrashReport(
+                    timestamp = Clock.System.now().toEpochMilliseconds(),
+                    version = "startup \u00b7 ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
+                    platform = "Android ${Build.VERSION.RELEASE} (${Build.VERSION.SDK_INT}) / ${Build.MANUFACTURER} ${Build.MODEL}",
+                    stackTrace = StartupTrace.report(),
+                )
+            store(context).save(report.redacted(), markPending = false)
+        }
+    }
 
     fun install(context: Context) {
         val fallback = Thread.getDefaultUncaughtExceptionHandler()
