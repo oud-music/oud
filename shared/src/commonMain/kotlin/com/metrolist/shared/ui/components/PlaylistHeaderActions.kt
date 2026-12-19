@@ -2,7 +2,10 @@
 
 package com.metrolist.shared.ui.components
 
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -20,13 +23,23 @@ import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -49,16 +62,49 @@ fun PlaylistHeaderActions(
     onFavorite: (() -> Unit)?,
     buttonHeight: Dp,
 ) {
+    // Oud: the playlist action row is one line, the Spotify shape. A compact green circular play
+    // leads, shuffle sits beside it, and the remaining actions are pushed to the trailing edge. The
+    // row is laid out left to right in Arabic too, as the reference shows.
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (showPlayback) {
-            HeaderPlaybackButtons(onPlayAll, onShuffle, playLabel, shuffleLabel, buttonHeight, Modifier.weight(1f))
-        } else {
-            Spacer(Modifier.weight(1f))
+            Box(
+                modifier =
+                    Modifier
+                        .size(buttonHeight)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.primary)
+                        .clickable(onClick = onPlayAll)
+                        .semantics {
+                            contentDescription = playLabel
+                            role = Role.Button
+                        },
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    MetrolistIcons.Default.PlayArrow,
+                    contentDescription = null,
+                    modifier = Modifier.size(buttonHeight * 0.44f),
+                    tint = MaterialTheme.colorScheme.onPrimary,
+                )
+            }
+            IconButton(
+                onClick = onShuffle,
+                modifier = Modifier.size(buttonHeight).tvFocusHighlight(CircleShape),
+            ) {
+                Icon(
+                    MetrolistIcons.Rounded.Shuffle,
+                    contentDescription = shuffleLabel,
+                    modifier = Modifier.size(22.dp),
+                    tint = MaterialTheme.colorScheme.primary,
+                )
+            }
         }
+        Spacer(Modifier.weight(1f))
         if (onFavorite != null) {
             ToggleButton(
                 checked = isFavorite,
@@ -74,6 +120,7 @@ fun PlaylistHeaderActions(
                 )
             }
         }
+    }
     }
 }
 
