@@ -548,14 +548,10 @@ internal fun TabletPlayerContent(
                             )
 
                             Spacer(modifier = Modifier.height(12.dp))
-                            PlayerLikeShareButtons(
-                                isLiked = isLiked,
-                                onLikeClick = onToggleLike,
-                                onShareClick = onShareSong,
-                                onAltShareClick = onAltShareSong,
-                                groupHeight = if (compactWidth) 40.dp else 48.dp,
-                                buttonWidth = if (compactWidth) 48.dp else 56.dp,
-                                iconSize = if (compactWidth) 20.dp else 24.dp,
+                            OudAddCloseRow(
+                                isAdded = isLiked,
+                                onAdd = onToggleLike,
+                                onClose = onClose,
                             )
                             Spacer(modifier = Modifier.height(sectionGap))
 
@@ -620,43 +616,24 @@ internal fun TabletPlayerContent(
                                             modifier = Modifier.fillMaxWidth(),
                                         )
                                     } else {
-                                        PlayerPrimaryControls(
+                                        OudTransportRow(
                                             isPlaying = isPlaying,
                                             isLoading = isPlaybackLoading && LocalPlayerContentActive.current,
-                                            showLoadingIndicator = !(showVideoButton && isVideoModeResolving),
-                                            playText = stringResource(Res.string.play),
-                                            pauseText = stringResource(Res.string.pause),
-                                            onSkipPrevious = {
-                                                Logger.d("Haptics", "Trigger PlayerScreen previous click")
+                                            isShuffleOn = isShuffleOn,
+                                            onToggleShuffle = viewModel::toggleShuffle,
+                                            onPrevious = {
                                                 hapticManager.perform(HapticEvent.PRESS)
                                                 viewModel.previous()
                                             },
                                             onTogglePlay = {
-                                                Logger.d("Haptics", "Trigger PlayerScreen play pause click isPlaying=$isPlaying")
                                                 viewModel.togglePlayPause()
                                             },
-                                            onSkipNext = {
-                                                Logger.d("Haptics", "Trigger PlayerScreen next click")
+                                            onNext = {
                                                 hapticManager.perform(HapticEvent.PRESS)
                                                 viewModel.next()
                                             },
-                                            onLongSkipPrevious = {
-                                                Logger.d("Haptics", "Trigger PlayerScreen previous long click")
-                                                hapticManager.perform(HapticEvent.PRESS)
-                                                viewModel.previousTrack()
-                                            },
-                                            onLongSkipNext = {
-                                                Logger.d("Haptics", "Trigger PlayerScreen next long click")
-                                                hapticManager.perform(HapticEvent.PRESS)
-                                                viewModel.nextTrack()
-                                            },
-                                            showLabels = true,
-                                            sideButtonContainerColor = sideButtonContainerColor,
-                                            sideButtonContentColor = sideButtonContentColor,
-                                            useRoundedRect = Settings.shared.useRoundedRectPlayButton,
-                                            modifier = Modifier.fillMaxWidth(),
-                                            buttonHeight = primaryControlSize,
-                                            playPauseFocusRequester = playPauseFocusRequester,
+                                            onSleepTimer = onShowSleepTimer,
+                                            playButtonSize = if (compactHeight) 60.dp else 72.dp,
                                         )
                                     }
                                 }
@@ -670,24 +647,10 @@ internal fun TabletPlayerContent(
                     modifier = Modifier.widthIn(max = minOf(360.dp, contentMaxWidth)).fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    PlayerBottomControls(
-                        sleepTimerState = sleepTimerState,
-                        onShowSleepTimer = onShowSleepTimer,
-                        isShuffleOn = isShuffleOn,
-                        onToggleShuffle = viewModel::toggleShuffle.takeUnless { playerType == PlayerType.CLASSIC },
-                        repeatMode = repeatMode,
-                        onToggleRepeat = viewModel::toggleRepeat,
-                        showQueueHandle = false,
-                        navigationBarBottomPadding = 0.dp,
+                    OudPlayerBottomRow(
                         onOpenQueue = onOpenQueue,
-                        onShowPlayerMenu = onShowPlayerMenu,
-                        isLyricsVisible = uiState.isLyricsVisible,
-                        onIsLyricsVisibleChange = onIsLyricsVisibleChange,
-                        isVideoAvailable = uiState.isVideoAvailable,
-                        modifier = Modifier.widthIn(max = 360.dp).fillMaxWidth(),
-                        isListenTogetherGuest = isListenTogetherGuest,
-                        controlHeight = if (compactHeight) 48.dp else 56.dp,
-                        touchTarget = if (compactWidth) 40.dp else 48.dp,
+                        onShare = onShareSong,
+                        onOpenDevice = onOpenCast,
                     )
                 }
             }

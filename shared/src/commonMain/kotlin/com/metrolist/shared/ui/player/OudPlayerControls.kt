@@ -1,0 +1,197 @@
+/**
+ * Oud Project (C) 2026
+ * Licensed under GPL-3.0 | Based on Metrolist, see git history for contributors
+ */
+
+package com.metrolist.shared.ui.player
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import com.metrolist.shared.ui.icons.MetrolistIcons
+
+/*
+ * The Oud player controls, drawn the way the reference draws them: five transport buttons
+ * with one large white circle in the middle, three icons along the bottom, and a plus and a
+ * close beside the title. They sit on PlayerLayout, which is what the device draws.
+ */
+
+private val OudControlIcon = Color.White
+private val OudControlAccent = Color(0xFF1ED760)
+
+@Composable
+fun OudTransportRow(
+    isPlaying: Boolean,
+    isLoading: Boolean,
+    isShuffleOn: Boolean,
+    onToggleShuffle: (() -> Unit)?,
+    onPrevious: () -> Unit,
+    onTogglePlay: () -> Unit,
+    onNext: () -> Unit,
+    onSleepTimer: () -> Unit,
+    modifier: Modifier = Modifier,
+    playButtonSize: Dp = 72.dp,
+    iconSize: Dp = 26.dp,
+) {
+    // The reference keeps shuffle on the left and the timer on the right in an Arabic layout
+    // too, so this row does not mirror with the language.
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        Row(
+            modifier = modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceEvenly,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            IconButton(
+                onClick = { onToggleShuffle?.invoke() },
+                enabled = onToggleShuffle != null,
+            ) {
+                Icon(
+                    imageVector = MetrolistIcons.Filled.Shuffle,
+                    contentDescription = null,
+                    tint = if (isShuffleOn) OudControlAccent else OudControlIcon,
+                    modifier = Modifier.size(iconSize),
+                )
+            }
+            IconButton(onClick = onPrevious) {
+                Icon(
+                    imageVector = MetrolistIcons.Rounded.SkipPrevious,
+                    contentDescription = null,
+                    tint = OudControlIcon,
+                    modifier = Modifier.size(iconSize),
+                )
+            }
+            Box(
+                modifier =
+                    Modifier
+                        .size(playButtonSize)
+                        .clip(CircleShape)
+                        .background(Color.White)
+                        .clickable(onClick = onTogglePlay),
+                contentAlignment = Alignment.Center,
+            ) {
+                if (isLoading) {
+                    CircularProgressIndicator(modifier = Modifier.size(28.dp), color = Color.Black)
+                } else {
+                    Icon(
+                        imageVector = if (isPlaying) MetrolistIcons.Filled.Pause else MetrolistIcons.Filled.PlayArrow,
+                        contentDescription = null,
+                        tint = Color.Black,
+                        modifier = Modifier.size(34.dp),
+                    )
+                }
+            }
+            IconButton(onClick = onNext) {
+                Icon(
+                    imageVector = MetrolistIcons.Filled.SkipNext,
+                    contentDescription = null,
+                    tint = OudControlIcon,
+                    modifier = Modifier.size(iconSize),
+                )
+            }
+            IconButton(onClick = onSleepTimer) {
+                Icon(
+                    imageVector = MetrolistIcons.Outlined.Bedtime,
+                    contentDescription = null,
+                    tint = OudControlIcon,
+                    modifier = Modifier.size(iconSize),
+                )
+            }
+        }
+    }
+}
+
+/** Three icons along the bottom of the player: the queue, share, and the device. */
+@Composable
+fun OudPlayerBottomRow(
+    onOpenQueue: () -> Unit,
+    onShare: () -> Unit,
+    onOpenDevice: (() -> Unit)?,
+    modifier: Modifier = Modifier,
+    iconSize: Dp = 24.dp,
+) {
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        Row(
+            modifier = modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceEvenly,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            IconButton(onClick = onOpenQueue) {
+                Icon(
+                    imageVector = MetrolistIcons.Filled.Menu,
+                    contentDescription = null,
+                    tint = OudControlIcon,
+                    modifier = Modifier.size(iconSize),
+                )
+            }
+            IconButton(onClick = onShare) {
+                Icon(
+                    imageVector = MetrolistIcons.Filled.Share,
+                    contentDescription = null,
+                    tint = OudControlIcon,
+                    modifier = Modifier.size(iconSize),
+                )
+            }
+            IconButton(onClick = { onOpenDevice?.invoke() }, enabled = onOpenDevice != null) {
+                Icon(
+                    imageVector = MetrolistIcons.Filled.Devices,
+                    contentDescription = null,
+                    tint = OudControlIcon,
+                    modifier = Modifier.size(iconSize),
+                )
+            }
+        }
+    }
+}
+
+/** The plus and the close that sit beside the title, in place of a heart and a share. */
+@Composable
+fun OudAddCloseRow(
+    isAdded: Boolean,
+    onAdd: () -> Unit,
+    onClose: () -> Unit,
+    modifier: Modifier = Modifier,
+    iconSize: Dp = 26.dp,
+) {
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        Row(
+            modifier = modifier,
+            horizontalArrangement = Arrangement.spacedBy(20.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            IconButton(onClick = onAdd) {
+                Icon(
+                    imageVector = if (isAdded) MetrolistIcons.Filled.Check else MetrolistIcons.Filled.Add,
+                    contentDescription = null,
+                    tint = if (isAdded) OudControlAccent else OudControlIcon,
+                    modifier = Modifier.size(iconSize),
+                )
+            }
+            IconButton(onClick = onClose) {
+                Icon(
+                    imageVector = MetrolistIcons.Filled.Close,
+                    contentDescription = null,
+                    tint = OudControlIcon,
+                    modifier = Modifier.size(iconSize),
+                )
+            }
+        }
+    }
+}
