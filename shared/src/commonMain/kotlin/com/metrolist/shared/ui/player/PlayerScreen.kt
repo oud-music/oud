@@ -2378,6 +2378,28 @@ fun PlayerScreen(
                                                         }
                                                     }
 
+                                                    // Oud: the audio icon from the reference, plain on the
+                                                    // backdrop, sitting just inside the chevron. It opens the
+                                                    // output selector, the same one cast opens.
+                                                    IconButton(
+                                                        onClick = {
+                                                            hapticManager.perform(HapticEvent.PRESS)
+                                                            openCastDialog()
+                                                        },
+                                                        modifier =
+                                                            Modifier
+                                                                .align(Alignment.CenterEnd)
+                                                                .padding(end = 48.dp)
+                                                                .size(36.dp),
+                                                    ) {
+                                                        Icon(
+                                                            imageVector = MetrolistIcons.Filled.Headphones,
+                                                            contentDescription = null,
+                                                            tint = MaterialTheme.colorScheme.primary,
+                                                            modifier = Modifier.size(24.dp),
+                                                        )
+                                                    }
+
                                                     FilledIconButton(
                                                         onClick = {
                                                             hapticManager.perform(HapticEvent.PRESS)
