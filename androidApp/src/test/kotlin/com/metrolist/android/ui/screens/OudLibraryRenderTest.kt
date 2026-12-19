@@ -21,6 +21,7 @@ import com.metrolist.shared.ui.screens.LibraryContent
 import com.metrolist.shared.ui.screens.LibraryContentText
 import com.metrolist.shared.ui.screens.LibraryFilter
 import com.metrolist.shared.ui.screens.LibrarySortType
+import com.metrolist.shared.ui.screens.libraryAutoPlaylists
 import com.metrolist.shared.viewmodels.LibraryPresentation
 import com.metrolist.shared.youtube.playback.AndroidContextProvider
 import kotlinx.coroutines.Dispatchers
@@ -133,6 +134,46 @@ class OudLibraryRenderTest {
                 duration = 214,
             )
         }
+
+    @Test
+    fun renderMixes() {
+        AndroidContextProvider.applicationContext = org.robolectric.RuntimeEnvironment.getApplication()
+        compose.setContent {
+            MaterialTheme(colorScheme = oudScheme) {
+                Box(Modifier.fillMaxSize().background(Color(0xFF121212))) {
+                    LibraryContent(
+                        text = text(),
+                        items = emptyList(),
+                        autoPlaylists = libraryAutoPlaylists(),
+                        hiddenItemKeys = emptySet(),
+                        isLoading = false,
+                        isGridView = false,
+                        selectedFilter = LibraryFilter.PLAYLISTS,
+                        manualOrder = "",
+                        topPadding = androidx.compose.ui.unit.Dp(0f),
+                        onFilterChange = {},
+                        onGridViewChange = {},
+                        onManualOrderChange = {},
+                        onItemClick = {},
+                        onPlaySongs = { _, _ -> },
+                        currentSongId = null,
+                        isPlaying = false,
+                        onAutoPlaylistClick = {},
+                        itemContainer = { _, _, _, _, content -> content() },
+                        scrollState = rememberLazyGridState(),
+                        presentation = LibraryPresentation(Dispatchers.Unconfined),
+                    )
+                }
+            }
+        }
+        compose.waitForIdle()
+        val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
+        val dir = System.getenv("OUD_RENDER_DIR") ?: "build/renders"
+        File(dir).mkdirs()
+        FileOutputStream(File(dir, "oud-mixes.png")).use {
+            bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it)
+        }
+    }
 
     @Test
     fun renderLibrary() {
