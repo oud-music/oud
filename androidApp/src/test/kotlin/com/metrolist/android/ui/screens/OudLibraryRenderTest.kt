@@ -14,10 +14,9 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asAndroidBitmap
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.onRoot
-import androidx.compose.ui.test.runComposeUiTest
+import androidx.compose.ui.test.junit4.createComposeRule
 import com.metrolist.shared.ui.screens.LibraryContent
 import com.metrolist.shared.ui.screens.LibraryContentText
 import com.metrolist.shared.ui.screens.LibraryFilter
@@ -25,6 +24,7 @@ import com.metrolist.shared.ui.screens.LibrarySortType
 import com.metrolist.shared.viewmodels.LibraryPresentation
 import com.metrolist.shared.youtube.playback.AndroidContextProvider
 import kotlinx.coroutines.Dispatchers
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -37,13 +37,16 @@ import java.io.FileOutputStream
  * Renders the library screen with real sample rows, so the header, the filter chips and the row
  * spacing can be reviewed without a device.
  *
- * The screen loads its items from a LaunchedEffect, so the test composes through [runComposeUiTest],
- * whose idling drives the recomposer. A plain setContent plus looper idling never runs the effect.
+ * The screen loads its items from a LaunchedEffect, so the test composes through the Compose test
+ * rule, whose idling drives the recomposer. A plain setContent plus looper idling never runs it.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(manifest = Config.NONE, sdk = [34], qualifiers = "ar-rEG-xxhdpi")
+@Config(sdk = [34], qualifiers = "ar-rEG-xxhdpi")
 class OudLibraryRenderTest {
+    @get:Rule
+    val compose = createComposeRule()
+
     private val oudScheme =
         darkColorScheme(
             primary = Color(0xFF1ED760),
@@ -113,12 +116,10 @@ class OudLibraryRenderTest {
             )
         }
 
-    @OptIn(ExperimentalTestApi::class)
     @Test
     fun renderLibrary() {
         AndroidContextProvider.applicationContext = org.robolectric.RuntimeEnvironment.getApplication()
-        runComposeUiTest {
-            setContent {
+        compose.setContent {
                 MaterialTheme(colorScheme = oudScheme) {
                     Box(Modifier.fillMaxSize().background(Color(0xFF121212))) {
                         LibraryContent(
@@ -156,14 +157,13 @@ class OudLibraryRenderTest {
                         )
                     }
                 }
-            }
-            waitForIdle()
-            val bitmap = onRoot().captureToImage().asAndroidBitmap()
-            val dir = System.getenv("OUD_RENDER_DIR") ?: "build/renders"
-            File(dir).mkdirs()
-            FileOutputStream(File(dir, "oud-library.png")).use {
-                bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it)
-            }
+        }
+        compose.waitForIdle()
+        val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
+        val dir = System.getenv("OUD_RENDER_DIR") ?: "build/renders"
+        File(dir).mkdirs()
+        FileOutputStream(File(dir, "oud-library.png")).use {
+            bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it)
         }
     }
 }
