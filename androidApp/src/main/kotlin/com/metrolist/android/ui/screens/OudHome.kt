@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -28,6 +29,7 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -204,6 +206,53 @@ private fun OudRowPlayButton(
     }
 }
 
+
+// Oud: browse and genre tiles were a grey square with the same palette icon on every one of
+// them, which is what made the bottom of the feed look dead. Each one is now its own colour
+// with its own name on it, and it still opens the same browse screen.
+private val OudBrowsePalette =
+    listOf(
+        Color(0xFF1E3A5F),
+        Color(0xFF4A1E3A),
+        Color(0xFF2D4A1E),
+        Color(0xFF4A3A1E),
+        Color(0xFF1E4A4A),
+        Color(0xFF3A1E4A),
+        Color(0xFF4A1E1E),
+        Color(0xFF23324A),
+    )
+
+private fun oudBrowseColor(id: String): Color = OudBrowsePalette[(id.hashCode() and Int.MAX_VALUE) % OudBrowsePalette.size]
+
+@Composable
+private fun OudBrowseCard(
+    item: BrowseItem,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val color = remember(item.id) { oudBrowseColor(item.id) }
+    Box(
+        modifier =
+            modifier
+                .aspectRatio(1f)
+                .clip(RoundedCornerShape(8.dp))
+                .background(color)
+                .clickable(onClick = onClick)
+                .padding(12.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = item.title,
+            color = Color.White,
+            fontSize = 15.sp,
+            lineHeight = 19.sp,
+            fontWeight = FontWeight.Bold,
+            maxLines = 3,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
 /* Two columns of 156 cards, 16 apart, the grid the sheet repeats everywhere. */
 private fun LazyListScope.oudGridRows(
     section: HomeSection,
@@ -223,15 +272,23 @@ private fun LazyListScope.oudGridRows(
             rows[index].forEach { item ->
                 // Oud: every card on the home screen opens its item. Passing a null click here is
                 // what made the grid sections feel dead on the device.
-                YTGridItem(
-                    item = item,
-                    onClick = { onItemClick(item) },
-                    onLongClick = { onItemLongClick(item) },
-                    onShowMenu = onItemLongClick,
-                    onArtistClick = onArtistClick,
-                    modifier = Modifier.weight(1f),
-                    squareArtwork = true,
-                )
+                if (item is BrowseItem) {
+                    OudBrowseCard(
+                        item = item,
+                        onClick = { onItemClick(item) },
+                        modifier = Modifier.weight(1f),
+                    )
+                } else {
+                    YTGridItem(
+                        item = item,
+                        onClick = { onItemClick(item) },
+                        onLongClick = { onItemLongClick(item) },
+                        onShowMenu = onItemLongClick,
+                        onArtistClick = onArtistClick,
+                        modifier = Modifier.weight(1f),
+                        squareArtwork = true,
+                    )
+                }
             }
             if (rows[index].size == 1) {
                 Spacer(Modifier.weight(1f))
