@@ -2864,7 +2864,7 @@ fun PlayerScreen(
                                                                 // title reads about 17sp medium there; at 21sp bold it sat
                                                                 // noticeably heavier than the artist line below it.
                                                                 MaterialTheme.typography.titleLarge.copy(
-                                                                    fontSize = 17.sp,
+                                                                    fontSize = 16.sp,
                                                                     fontWeight = FontWeight.Medium,
                                                                 )
                                                             },

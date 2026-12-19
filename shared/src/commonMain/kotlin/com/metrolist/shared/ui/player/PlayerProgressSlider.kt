@@ -173,9 +173,10 @@ internal fun PlayerProgressSlider(
     val metroTransitionState = remember { MetroProgressTransitionState() }
     val occurrenceId by viewModel.currentTrackOccurrenceId.collectWhilePlayerActive(positionActive)
     key(songId, isLive) {
-        // Oud: the player is right to left, so the bar starts at the right and grows leftwards, and
-        // the slider maps drags in the same direction. The times below stay elapsed-on-the-right.
-        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+        // Oud: the reference keeps the progress left to right even in an Arabic layout - elapsed
+        // on the left, total on the right, the fill growing from the left edge. Measured on the
+        // phone: with the row right to left the bar filled from the right and the numbers swapped.
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         PlaybackProgressSlider(
             songId = occurrenceId,
             metroTransitionState = metroTransitionState,

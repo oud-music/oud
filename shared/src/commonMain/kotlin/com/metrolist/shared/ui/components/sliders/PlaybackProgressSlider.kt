@@ -168,22 +168,28 @@ fun PlaybackProgressSlider(
                     // Oud: a small round thumb instead of the Material bar thumb.
                     Box(
                         Modifier
-                            .size(12.dp)
+                            .size(10.dp)
                             .background(
                                 if (enabled) colors.thumbColor else colors.disabledThumbColor,
                                 CircleShape,
                             ),
                     )
                 },
-                // Oud: no Material stop dot at the end of the track.
+                // Oud: a thin track, the reference's weight. The stock Material track is far
+                // thicker than the reference, and the setting's thickness never reached it.
                 track = { state ->
-                    SliderDefaults.Track(
-                        sliderState = state,
-                        colors = colors,
-                        enabled = enabled,
-                        drawTick = { _, _ -> },
-                        drawStopIndicator = null,
-                    )
+                    val fraction = state.value.coerceIn(0f, 1f)
+                    val active = if (enabled) colors.activeTrackColor else colors.disabledActiveTrackColor
+                    val inactive = active.copy(alpha = active.alpha * (77f / 255f))
+                    Canvas(Modifier.fillMaxWidth().height(trackThicknessDp.coerceIn(1f, 10f).dp)) {
+                        val radius = CornerRadius(size.height / 2f)
+                        drawRoundRect(color = inactive, size = size, cornerRadius = radius)
+                        drawRoundRect(
+                            color = active,
+                            size = Size(size.width * fraction, size.height),
+                            cornerRadius = radius,
+                        )
+                    }
                 },
             )
         }

@@ -110,11 +110,13 @@ fun OudTransportRow(
                 )
             }
             IconButton(onClick = onSleepTimer) {
+                // Oud: the crescent sits inside its own bounds, so at the row's 20dp it read
+                // smaller than the arrows beside it. The box is larger to make the shape match.
                 Icon(
                     imageVector = MetrolistIcons.Outlined.Bedtime,
                     contentDescription = null,
                     tint = OudControlIcon,
-                    modifier = Modifier.size(iconSize),
+                    modifier = Modifier.size(iconSize * 1.25f),
                 )
             }
         }
