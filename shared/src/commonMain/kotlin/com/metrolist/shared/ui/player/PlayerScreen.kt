@@ -2458,6 +2458,29 @@ fun PlayerScreen(
                                                                 )
                                                             }
                                                         }
+                                                        // Oud: the three-dot menu sits in the top bar, so the
+                                                        // bottom row can be exactly three icons.
+                                                        if (!isTv && !isListenTogetherGuest) {
+                                                            FilledIconButton(
+                                                                onClick = {
+                                                                    hapticManager.perform(HapticEvent.PRESS)
+                                                                    showPlayerMenu = true
+                                                                },
+                                                                shapes = IconButtonDefaults.shapes(),
+                                                                colors =
+                                                                    IconButtonDefaults.filledIconButtonColors(
+                                                                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                                                                        contentColor = MaterialTheme.colorScheme.onSurface,
+                                                                    ),
+                                                                modifier = Modifier.size(36.dp),
+                                                            ) {
+                                                                Icon(
+                                                                    imageVector = MetrolistIcons.Filled.MoreVert,
+                                                                    contentDescription = null,
+                                                                    modifier = Modifier.size(20.dp),
+                                                                )
+                                                            }
+                                                        }
                                                     }
                                                 }
                                             }
@@ -2943,34 +2966,14 @@ fun PlayerScreen(
                                                 onButtonColor = MaterialTheme.colorScheme.onSecondaryContainer,
                                             )
                                         } else {
-                                            PlayerActionRow(
-                                                isLyricsVisible = uiState.isLyricsVisible,
-                                                isLyricsExpanded = uiState.isLyricsExpanded,
-                                                onToggleLyricsExpanded = {
-                                                    Logger.d(
-                                                        "Haptics",
-                                                        "Trigger PlayerScreen lyrics expand click expanded=${!uiState.isLyricsExpanded}",
-                                                    )
-                                                    hapticManager.perform(HapticEvent.PRESS)
-                                                    viewModel.setLyricsExpanded(!uiState.isLyricsExpanded)
-                                                },
-                                                onShowLyricsMenu = { showLyricsMenu = true },
-                                                isLiked = isLiked,
-                                                onLikeClick = {
-                                                    Logger.d("Haptics", "Trigger PlayerScreen like click liked=$isLiked")
+                                            // Oud: the reference puts a plus and a close beside the title.
+                                            OudAddCloseRow(
+                                                isAdded = isLiked,
+                                                onAdd = {
                                                     hapticManager.toggle(!isLiked)
                                                     toggleDisplayedLike()
                                                 },
-                                                onShareClick = {
-                                                    Logger.d("Haptics", "Trigger PlayerScreen share click")
-                                                    hapticManager.perform(HapticEvent.PRESS)
-                                                    shareDisplayedSong()
-                                                },
-                                                onAltShareClick = { onCopied ->
-                                                    Logger.d("Haptics", "Trigger PlayerScreen alt share click")
-                                                    hapticManager.perform(HapticEvent.PRESS)
-                                                    copyDisplayedSongLink(onCopied)
-                                                },
+                                                onClose = onClose,
                                             )
                                         }
                                     }
@@ -3259,7 +3262,6 @@ fun PlayerScreen(
                                                     } else {
                                                         null
                                                     },
-                                                onShowMenu = { showPlayerMenu = true },
                                             )
                                         }
                                     }
