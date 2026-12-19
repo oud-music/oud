@@ -27,11 +27,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -184,6 +187,9 @@ internal fun PlayerProgressSlider(
             trackThicknessDp = 1.5f,
             modifier =
                 Modifier
+                    // Oud: the bar runs from one edge of the frame to the other, so it draws
+                    // wider than the padded column it sits in, by the column's own margin.
+                    .bleedHorizontal(16.dp)
                     .onSizeChanged { trackWidthPx = it.width }
                     .semantics {
                         contentDescription = positionLabel
@@ -289,3 +295,20 @@ internal fun PlayerProgressSlider(
         }
     }
 }
+
+/** Oud: lets a child draw [amount] wider on each side than the padded column it sits in. */
+private fun Modifier.bleedHorizontal(amount: Dp): Modifier =
+    layout { measurable, constraints ->
+        val px = amount.roundToPx()
+        val width = constraints.maxWidth + px * 2
+        val placeable =
+            measurable.measure(
+                Constraints(
+                    minWidth = width,
+                    maxWidth = width,
+                    minHeight = constraints.minHeight,
+                    maxHeight = constraints.maxHeight,
+                ),
+            )
+        layout(constraints.maxWidth, placeable.height) { placeable.place(-px, 0) }
+    }

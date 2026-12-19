@@ -178,17 +178,21 @@ fun PlaybackProgressSlider(
                 // Oud: a thin track, the reference's weight. The stock Material track is far
                 // thicker than the reference, and the setting's thickness never reached it.
                 track = { state ->
-                    val fraction = state.value.coerceIn(0f, 1f)
                     val active = if (enabled) colors.activeTrackColor else colors.disabledActiveTrackColor
                     val inactive = active.copy(alpha = active.alpha * (77f / 255f))
                     Canvas(Modifier.fillMaxWidth().height(trackThicknessDp.coerceIn(1f, 10f).dp)) {
+                        // The value is read inside the draw lambda so the played part redraws as
+                        // playback moves. Read outside it, the fill never drew at all.
+                        val fraction = state.value.coerceIn(0f, 1f)
                         val radius = CornerRadius(size.height / 2f)
                         drawRoundRect(color = inactive, size = size, cornerRadius = radius)
-                        drawRoundRect(
-                            color = active,
-                            size = Size(size.width * fraction, size.height),
-                            cornerRadius = radius,
-                        )
+                        if (fraction > 0f) {
+                            drawRoundRect(
+                                color = active,
+                                size = Size(size.width * fraction, size.height),
+                                cornerRadius = radius,
+                            )
+                        }
                     }
                 },
             )

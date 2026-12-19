@@ -116,7 +116,7 @@ fun OudTransportRow(
                     imageVector = MetrolistIcons.Outlined.Bedtime,
                     contentDescription = null,
                     tint = OudControlIcon,
-                    modifier = Modifier.size(iconSize * 1.25f),
+                    modifier = Modifier.size(iconSize * 1.5f),
                 )
             }
         }
@@ -152,8 +152,9 @@ fun OudPlayerBottomRow(
                 }
             }
             IconButton(onClick = onOpenQueue) {
+                // Oud: the reference's first bottom icon is a queue, not a hamburger menu.
                 Icon(
-                    imageVector = MetrolistIcons.Filled.Menu,
+                    imageVector = MetrolistIcons.AutoMirrored.Filled.QueueMusic,
                     contentDescription = null,
                     tint = OudControlIcon,
                     modifier = Modifier.size(iconSize),
