@@ -183,6 +183,9 @@ internal fun PlayerProgressSlider(
             trackThicknessDp = 1.5f,
             modifier =
                 Modifier
+                    // Oud: the bar keeps the design system's 16dp margin, so it starts and ends
+                    // where the times below it do, not against the screen edge.
+                    .padding(horizontal = 16.dp)
                     .onSizeChanged { trackWidthPx = it.width }
                     .semantics {
                         contentDescription = positionLabel
@@ -254,7 +257,7 @@ internal fun PlayerProgressSlider(
 
     if (showTimers) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {

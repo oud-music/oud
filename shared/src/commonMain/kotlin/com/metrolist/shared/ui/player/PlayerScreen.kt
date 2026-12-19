@@ -3010,10 +3010,10 @@ fun PlayerScreen(
                                             canSeek = !isListenTogetherGuest,
                                             isCasting = castState.isConnected,
                                             songId = currentSong?.id,
-                                            progressColor =
-                                                textBackgroundColor.takeIf {
-                                                    whiteOverArtwork && playerType == PlayerType.MODERN
-                                                },
+                                            // Oud: on the phone player the bar reads white against the
+                                            // backdrop, the way the reference draws it, instead of the
+                                            // green accent it falls back to.
+                                            progressColor = textBackgroundColor.takeIf { playerType == PlayerType.MODERN },
                                             isLive = uiState.isLive || playbackResource?.isLive == true,
                                         )
                                     }
