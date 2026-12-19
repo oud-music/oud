@@ -270,7 +270,6 @@ fun LibraryScreen(
                 },
             )
         }
-    var selectedPodcastTab by rememberSaveable { mutableStateOf<PodcastLibraryTab?>(null) }
     var lastRegularLibraryFilter by
         remember {
             mutableStateOf(selectedFilter.takeUnless { it == LibraryFilter.PODCASTS })
