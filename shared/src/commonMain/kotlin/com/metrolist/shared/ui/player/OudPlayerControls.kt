@@ -124,6 +124,9 @@ fun OudPlayerBottomRow(
     onOpenQueue: () -> Unit,
     onShare: () -> Unit,
     onOpenDevice: (() -> Unit)?,
+    // The phone player had the three-dot menu only in this row. It stays here as the first
+    // icon, because the player menu is now the only place repeat and lyrics can be reached.
+    onShowMenu: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
     iconSize: Dp = 24.dp,
 ) {
@@ -133,6 +136,16 @@ fun OudPlayerBottomRow(
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            if (onShowMenu != null) {
+                IconButton(onClick = onShowMenu) {
+                    Icon(
+                        imageVector = MetrolistIcons.Filled.MoreVert,
+                        contentDescription = null,
+                        tint = OudControlIcon,
+                        modifier = Modifier.size(iconSize),
+                    )
+                }
+            }
             IconButton(onClick = onOpenQueue) {
                 Icon(
                     imageVector = MetrolistIcons.Filled.Menu,
