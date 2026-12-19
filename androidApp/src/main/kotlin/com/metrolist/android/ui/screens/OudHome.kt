@@ -116,14 +116,19 @@ fun OudHome(
                     )
                 }
             } else {
-                oudGridRows(section)
+                oudGridRows(section, onItemClick, onItemLongClick, onArtistClick)
             }
         }
     }
 }
 
 /* Two columns of 156 cards, 16 apart, the grid the sheet repeats everywhere. */
-private fun LazyListScope.oudGridRows(section: HomeSection) {
+private fun LazyListScope.oudGridRows(
+    section: HomeSection,
+    onItemClick: (YTItem) -> Unit,
+    onItemLongClick: (YTItem) -> Unit,
+    onArtistClick: (String) -> Unit,
+) {
     val rows = section.items.chunked(2)
     items(rows.size, key = { "g_" + section.title + "_" + it }) { index ->
         Row(
@@ -134,9 +139,14 @@ private fun LazyListScope.oudGridRows(section: HomeSection) {
             horizontalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             rows[index].forEach { item ->
+                // Oud: every card on the home screen opens its item. Passing a null click here is
+                // what made the grid sections feel dead on the device.
                 YTGridItem(
                     item = item,
-                    onClick = null,
+                    onClick = { onItemClick(item) },
+                    onLongClick = { onItemLongClick(item) },
+                    onShowMenu = onItemLongClick,
+                    onArtistClick = onArtistClick,
                     modifier = Modifier.weight(1f),
                     squareArtwork = true,
                 )
