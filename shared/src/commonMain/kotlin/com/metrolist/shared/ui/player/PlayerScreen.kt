@@ -2982,14 +2982,17 @@ fun PlayerScreen(
                                                 onButtonColor = MaterialTheme.colorScheme.onSecondaryContainer,
                                             )
                                         } else {
-                                            // Oud: the reference puts a plus and a close beside the title.
-                                            OudAddCloseRow(
-                                                isAdded = isLiked,
-                                                onAdd = {
+                                            // Oud: a heart and the lyrics button sit beside the title.
+                                            OudLikeLyricsRow(
+                                                isLiked = isLiked && displaysPlayingSong,
+                                                onToggleLike = {
                                                     hapticManager.toggle(!isLiked)
                                                     toggleDisplayedLike()
                                                 },
-                                                onClose = onClose,
+                                                onLyrics = {
+                                                    hapticManager.perform(HapticEvent.PRESS)
+                                                    viewModel.setLyricsVisible(!uiState.isLyricsVisible)
+                                                },
                                             )
                                         }
                                     }

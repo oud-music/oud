@@ -29,9 +29,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
-import com.metrolist.shared.generated.resources.ic_add_circle
+import com.metrolist.shared.generated.resources.ic_heart
+import com.metrolist.shared.generated.resources.ic_heart_filled
 import com.metrolist.shared.generated.resources.ic_cast
-import com.metrolist.shared.generated.resources.ic_close
+import com.metrolist.shared.generated.resources.ic_lyrics
 import com.metrolist.shared.generated.resources.ic_more_vert
 import com.metrolist.shared.generated.resources.ic_pause
 import com.metrolist.shared.generated.resources.ic_play
@@ -205,12 +206,16 @@ fun OudPlayerBottomRow(
     }
 }
 
-/** The plus and the close that sit beside the title, in place of a heart and a share. */
+/**
+ * The heart and the lyrics buttons that sit beside the title. The heart likes and unlikes the
+ * song and fills in the accent green when it is liked; the lyrics button opens the lyrics and
+ * takes them away again.
+ */
 @Composable
-fun OudAddCloseRow(
-    isAdded: Boolean,
-    onAdd: () -> Unit,
-    onClose: () -> Unit,
+fun OudLikeLyricsRow(
+    isLiked: Boolean,
+    onToggleLike: () -> Unit,
+    onLyrics: () -> Unit,
     modifier: Modifier = Modifier,
     iconSize: Dp = 20.dp,
 ) {
@@ -220,17 +225,22 @@ fun OudAddCloseRow(
             horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            IconButton(onClick = onAdd) {
+            IconButton(onClick = onToggleLike) {
+                // Oud: the heart is empty until the song is liked, then it fills in the accent
+                // green; every other icon keeps the plain white line colour.
                 Icon(
-                    painter = painterResource(Res.drawable.ic_add_circle),
+                    painter =
+                        painterResource(
+                            if (isLiked) Res.drawable.ic_heart_filled else Res.drawable.ic_heart,
+                        ),
                     contentDescription = null,
-                    tint = Color.Unspecified,
+                    tint = if (isLiked) OudControlAccent else Color.Unspecified,
                     modifier = Modifier.size(iconSize),
                 )
             }
-            IconButton(onClick = onClose) {
+            IconButton(onClick = onLyrics) {
                 Icon(
-                    painter = painterResource(Res.drawable.ic_close),
+                    painter = painterResource(Res.drawable.ic_lyrics),
                     contentDescription = null,
                     tint = Color.Unspecified,
                     modifier = Modifier.size(iconSize),
