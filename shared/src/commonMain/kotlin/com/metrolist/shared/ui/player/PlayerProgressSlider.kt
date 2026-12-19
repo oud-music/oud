@@ -75,7 +75,7 @@ internal fun PlayerProgressSlider(
     showTimers: Boolean = true,
     progressColor: Color? = null,
     // Oud: the mock-up sets the elapsed and total times at 10sp.
-    timerTextStyle: TextStyle = MaterialTheme.typography.labelMedium.copy(fontSize = 10.sp),
+    timerTextStyle: TextStyle = MaterialTheme.typography.labelMedium.copy(fontSize = 18.sp),
     isLive: Boolean = false,
 ) {
     val active = LocalPlayerContentActive.current
@@ -262,7 +262,8 @@ internal fun PlayerProgressSlider(
         // numbers stayed mirrored after the bar itself was fixed.
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+            // Oud: the times sit a little further under the bar, so the whole block reads bigger.
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -271,7 +272,7 @@ internal fun PlayerProgressSlider(
                 Text(
                     text = elapsedText,
                     style = timerTextStyle,
-                    color = textBackgroundColor.copy(alpha = 0.75f),
+                    color = textBackgroundColor,
                 )
             } else {
                 // Oud: elapsed on the left, total on the right, the way the reference does it.
@@ -280,12 +281,12 @@ internal fun PlayerProgressSlider(
                 Text(
                     text = elapsedText,
                     style = timerTextStyle,
-                    color = textBackgroundColor.copy(alpha = 0.75f),
+                    color = textBackgroundColor,
                 )
                 Text(
                     text = durationText,
                     style = timerTextStyle,
-                    color = textBackgroundColor.copy(alpha = 0.75f),
+                    color = textBackgroundColor,
                 )
             }
         }

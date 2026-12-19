@@ -1078,6 +1078,8 @@ fun PlayerScreen(
         when {
             showLyricsOffsetEditor -> showLyricsOffsetEditor = false
             uiState.isLyricsExpanded -> viewModel.setLyricsExpanded(false)
+            // Oud: back out of the lyrics to the poster, not out of the player.
+            uiState.isLyricsVisible -> viewModel.setLyricsVisible(false)
             uiState.isQueueVisible -> viewModel.setQueueVisible(false)
             isFullscreen && !uiState.isLyricsVisible -> viewModel.toggleFullscreen()
             else -> onClose()
@@ -2398,7 +2400,13 @@ fun PlayerScreen(
                                                             IconButton(
                                                                 onClick = {
                                                                     hapticManager.perform(HapticEvent.PRESS)
-                                                                    onClose()
+                                                                    // Oud: with the lyrics showing, this returns to the
+                                                                    // poster instead of closing the player.
+                                                                    if (uiState.isLyricsVisible) {
+                                                                        viewModel.setLyricsVisible(false)
+                                                                    } else {
+                                                                        onClose()
+                                                                    }
                                                                 },
                                                                 modifier =
                                                                     Modifier
