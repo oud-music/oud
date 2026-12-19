@@ -22,6 +22,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -68,42 +69,31 @@ fun PlayerMenuActionGroup(
 ) {
     if (actions.isEmpty()) return
 
-    Column(
+    // Oud: the menu is one surface with the rows inside it, the way Spotify draws it. Each row is
+    // not its own card; a hairline separates them and the whole group shares one rounded shape.
+    val shape = RoundedCornerShape(28.dp)
+    Surface(
+        shape = shape,
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
         modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
-        actions.forEachIndexed { index, action ->
-            val shape =
-                when {
-                    actions.size == 1 -> RoundedCornerShape(28.dp)
-                    index == 0 -> RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp, bottomStart = 6.dp, bottomEnd = 6.dp)
-                    index == actions.lastIndex -> RoundedCornerShape(topStart = 6.dp, topEnd = 6.dp, bottomStart = 28.dp, bottomEnd = 28.dp)
-                    else -> RoundedCornerShape(6.dp)
+        Column(Modifier.fillMaxWidth()) {
+            actions.forEachIndexed { index, action ->
+                if (index > 0) {
+                    HorizontalDivider(
+                        thickness = 1.dp,
+                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
+                    )
                 }
-            Card(
-                onClick = action.onClick,
-                enabled = action.enabled,
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .animateContentSize()
-                        .alpha(if (action.enabled) 1f else 0.6f)
-                        .tvFocusHighlight(shape)
-                        .navigationPopupSource(shape),
-                shape = shape,
-                colors =
-                    CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    ),
-                elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-            ) {
-                // Oud: the menu keeps its icon on the left and its label on the right in Arabic too,
-                // so the row is laid out left to right and the label is aligned to the end.
+                // The icon stays on the left and the label on the right in Arabic too, so the row is
+                // laid out left to right and the label is aligned to the end.
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                     Row(
                         modifier =
                             Modifier
                                 .fillMaxWidth()
+                                .alpha(if (action.enabled) 1f else 0.6f)
+                                .playerMenuActionClickable(action, shape)
                                 .padding(horizontal = 20.dp, vertical = 16.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
