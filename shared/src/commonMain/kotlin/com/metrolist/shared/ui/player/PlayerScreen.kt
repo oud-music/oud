@@ -2409,18 +2409,12 @@ fun PlayerScreen(
                                                             )
                                                         }
 
-                                                        FilledIconButton(
+                                                        // Oud: a bare icon button - no container, no shape, nothing behind it.
+                                                        IconButton(
                                                             onClick = {
                                                                 hapticManager.perform(HapticEvent.PRESS)
                                                                 onClose()
                                                             },
-                                                            shapes = IconButtonDefaults.shapes(shape = CircleShape),
-                                                            colors =
-                                                                // Oud: no container behind the top-bar icons.
-                                                                IconButtonDefaults.filledIconButtonColors(
-                                                                    containerColor = Color.Transparent,
-                                                                    contentColor = topActionContentColor,
-                                                                ),
                                                             modifier =
                                                                 Modifier
                                                                     // Oud: the chevron sits at the right content edge.
@@ -2451,22 +2445,11 @@ fun PlayerScreen(
                                                             if (!isTv && !isListenTogetherGuest && platform.supportsCasting &&
                                                                 Settings.shared.isPlayerCastButtonVisible
                                                             ) {
-                                                                FilledIconButton(
+                                                                IconButton(
                                                                     onClick = {
                                                                         hapticManager.perform(HapticEvent.PRESS)
                                                                         openCastDialog()
                                                                     },
-                                                                    shapes = IconButtonDefaults.shapes(shape = CircleShape),
-                                                                    colors =
-                                                                        IconButtonDefaults.filledIconButtonColors(
-                                                                            containerColor = Color.Transparent,
-                                                                            contentColor =
-                                                                                if (playerType != PlayerType.CLASSIC && castState.isConnected) {
-                                                                                    playerOnAccentContentColor()
-                                                                                } else {
-                                                                                    topActionContentColor
-                                                                                },
-                                                                        ),
                                                                     modifier =
                                                                         Modifier
                                                                             .size(36.dp)
@@ -2490,17 +2473,11 @@ fun PlayerScreen(
                                                             // Oud: the three-dot menu sits in the top bar, so the
                                                             // bottom row can be exactly three icons.
                                                             if (!isTv && !isListenTogetherGuest) {
-                                                                FilledIconButton(
+                                                                IconButton(
                                                                     onClick = {
                                                                         hapticManager.perform(HapticEvent.PRESS)
                                                                         showPlayerMenu = true
                                                                     },
-                                                                    shapes = IconButtonDefaults.shapes(),
-                                                                    colors =
-                                                                        IconButtonDefaults.filledIconButtonColors(
-                                                                            containerColor = Color.Transparent,
-                                                                            contentColor = MaterialTheme.colorScheme.onSurface,
-                                                                        ),
                                                                     modifier = Modifier.size(36.dp),
                                                                 ) {
                                                                     Icon(
