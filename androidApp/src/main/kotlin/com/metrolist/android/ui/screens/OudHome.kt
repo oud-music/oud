@@ -169,6 +169,7 @@ fun OudHome(
                         isPlaying = isPlaying && isCurrent,
                         onArtistClick = onArtistClick,
                         showThumbnail = true,
+                        artworkSize = 48.dp,
                         currentSurface = OudHomeCurrentRow,
                         trailingContent = rowTrailing,
                     )
@@ -410,6 +411,7 @@ private fun LazyListScope.oudGridRows(
                         onArtistClick = onArtistClick,
                         modifier = Modifier.weight(1f),
                         squareArtwork = true,
+                        largeText = true,
                         topLabel = oudTypeLabel(item),
                     )
                 }

@@ -321,6 +321,8 @@ fun SongListItem(
     showAlbum: Boolean = false,
     // Oud: the screen can tint the playing row itself; the home sheet puts it on #3A1F22.
     currentSurface: Color? = null,
+    // Oud: the row cover measures 48dp on the home page, 55dp elsewhere.
+    artworkSize: Dp = 55.dp,
     longClickEnabled: Boolean = true,
     enabled: Boolean = !song.isUnavailable,
 ) {
@@ -401,7 +403,7 @@ fun SongListItem(
             Box(
                 modifier =
                     Modifier
-                        .squareArtworkSlot(if (numberedArtwork) 36.dp else 55.dp, if (isCurrent) 1f else song.previewAspectRatio)
+                        .squareArtworkSlot(if (numberedArtwork) 36.dp else artworkSize, if (isCurrent) 1f else song.previewAspectRatio)
                         .then(if (hasRotation) Modifier.graphicsLayer { rotationZ = artworkRotation } else Modifier)
                         .clip(artworkShape)
                         .background(androidx.compose.ui.graphics.Color(0xFF282828)),
@@ -719,6 +721,8 @@ fun YTGridItem(
                     text = topLabel,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     style = MaterialTheme.typography.labelSmall,
+                    fontSize = 12.sp,
+                    lineHeight = 15.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.fillMaxWidth(),
