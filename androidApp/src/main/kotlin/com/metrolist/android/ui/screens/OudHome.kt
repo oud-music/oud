@@ -119,7 +119,12 @@ fun OudHome(
         }
         shown.forEach { section ->
             val songs = section.items.filterIsInstance<SongItem>()
-            val asRows = songs.isNotEmpty() && songs.size == section.items.size
+            // Oud: a mix shelf is cards, the way the sheet draws a shelf of mixes, not a long
+            // column of song rows.
+            val asRows =
+                songs.isNotEmpty() &&
+                    songs.size == section.items.size &&
+                    !oudIsMixSection(section.title)
             item(key = "h_" + section.title) {
                 OudSectionHeader(section.title, section.subtitle)
             }
@@ -168,14 +173,26 @@ private fun YTItem.opensRealContent(): Boolean =
     when (this) {
         is SongItem -> !isUnavailable
         is AlbumItem, is ArtistItem, is PlaylistItem, is PodcastItem, is EpisodeItem -> true
-        is BrowseItem -> !params.isNullOrBlank()
+        is BrowseItem -> !params.isNullOrBlank() && title.isNotBlank()
     }
+
+/* Oud: a mix shelf gets cards instead of rows. */
+private fun oudIsMixSection(title: String): Boolean = title.contains("ميكس") || title.contains("mix", ignoreCase = true)
 
 private fun oudHomeSections(feed: List<HomeSection>): List<HomeSection> {
     val seen = mutableSetOf<String>()
     return feed.mapNotNull { section ->
         if (section.title.isBlank()) return@mapNotNull null
-        val items = section.items.filter { it.opensRealContent() }
+        // Oud: a browse tile outside the moods-and-genres grid is an entry point, not content,
+        // so it is not drawn on the home page at all.
+        val items =
+            section.items.filter { item ->
+                if (item is BrowseItem && !section.isCategoryComponent) {
+                    false
+                } else {
+                    item.opensRealContent()
+                }
+            }
         if (items.isEmpty()) return@mapNotNull null
         val key = items.joinToString(",") { it.id }
         if (!seen.add(key)) return@mapNotNull null
