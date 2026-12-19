@@ -243,8 +243,9 @@ internal fun MobilePlaylistEditDialog(editor: MobilePlaylistEditor) {
                                 model =
                                     editor.coverBytes ?: if (editor.removeCover) null else playlist.customThumbnail ?: playlist.thumbnail,
                                 contentDescription = null,
-                                fallback = painterResource(Res.drawable.logo),
-                                error = painterResource(Res.drawable.logo),
+                                // Oud: no metrolist logo as a cover placeholder.
+                                fallback = null,
+                                error = null,
                                 contentScale = ContentScale.Crop,
                                 modifier = Modifier.size(72.dp).clip(RoundedCornerShape(12.dp)),
                             )

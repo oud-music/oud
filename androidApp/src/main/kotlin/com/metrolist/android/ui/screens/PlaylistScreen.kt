@@ -12,6 +12,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -1163,14 +1164,12 @@ fun PlaylistScreen(
                                             .clip(RoundedCornerShape(12.dp)),
                                 )
                             } else {
-                                Image(
-                                    painterResource(Res.drawable.logo),
-                                    contentDescription = null,
-                                    modifier =
-                                        Modifier
-                                            .size(72.dp)
-                                            .clip(RoundedCornerShape(12.dp)),
-                                    contentScale = ContentScale.Crop,
+                                // Oud: no metrolist logo as a cover placeholder.
+                                Box(
+                                    Modifier
+                                        .size(72.dp)
+                                        .clip(RoundedCornerShape(12.dp))
+                                        .background(MaterialTheme.colorScheme.surfaceContainerHigh),
                                 )
                             }
                             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {

@@ -1,16 +1,13 @@
 package com.metrolist.shared.ui.components
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
-import com.metrolist.shared.generated.resources.Res
-import com.metrolist.shared.generated.resources.logo
 import com.metrolist.shared.model.PlaylistItem
 import com.metrolist.shared.ui.components.images.AsyncImage
-import org.jetbrains.compose.resources.painterResource
 
 @Composable
 fun PlaylistCoverImage(
@@ -30,8 +27,9 @@ fun PlaylistCoverImage(
     contentScale: ContentScale = ContentScale.Crop,
     previewUrl: String? = null,
 ) {
-    val placeholder = painterResource(Res.drawable.logo)
-    val coverModifier = modifier.background(MaterialTheme.colorScheme.secondaryContainer)
+    // Oud: a cover that is missing or fails to load shows the app's own neutral fill, never the
+    // metrolist logo.
+    val coverModifier = modifier.background(MaterialTheme.colorScheme.surfaceContainerHigh)
     if (url.isAutoPlaylistIcon()) {
         AutoPlaylistThumbnail(url, coverModifier)
     } else if (!url.isNullOrBlank()) {
@@ -39,15 +37,10 @@ fun PlaylistCoverImage(
             url = url,
             modifier = coverModifier,
             contentScale = contentScale,
-            error = placeholder,
+            error = null,
             previewUrl = previewUrl,
         )
     } else {
-        Image(
-            painter = placeholder,
-            contentDescription = null,
-            modifier = coverModifier,
-            contentScale = contentScale,
-        )
+        Box(coverModifier)
     }
 }
