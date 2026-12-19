@@ -2387,53 +2387,51 @@ fun PlayerScreen(
                                                             }
                                                         }
 
-                                                        // Oud: the audio icon from the reference, plain on the
-                                                        // backdrop, sitting just inside the chevron. It opens the
-                                                        // output selector, the same one cast opens.
-                                                        IconButton(
-                                                            onClick = {
-                                                                hapticManager.perform(HapticEvent.PRESS)
-                                                                openCastDialog()
-                                                            },
-                                                            modifier =
-                                                                Modifier
-                                                                    .align(Alignment.CenterEnd)
-                                                                    .padding(end = 48.dp)
-                                                                    .size(36.dp),
+                                                        // Oud: the right side of the top bar is one row - the audio
+                                                        // icon then the chevron - so the two can never sit on top of
+                                                        // each other at any screen width.
+                                                        Row(
+                                                            modifier = Modifier.align(Alignment.CenterEnd),
+                                                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                                            verticalAlignment = Alignment.CenterVertically,
                                                         ) {
-                                                            Icon(
-                                                                imageVector = MetrolistIcons.Filled.Headphones,
-                                                                contentDescription = null,
-                                                                tint = MaterialTheme.colorScheme.primary,
-                                                                modifier = Modifier.size(24.dp),
-                                                            )
-                                                        }
-
-                                                        // Oud: a bare icon button - no container, no shape, nothing behind it.
-                                                        IconButton(
-                                                            onClick = {
-                                                                hapticManager.perform(HapticEvent.PRESS)
-                                                                onClose()
-                                                            },
-                                                            modifier =
-                                                                Modifier
-                                                                    // Oud: the chevron sits at the right content edge.
-                                                                    .align(Alignment.CenterEnd)
-                                                                    .size(36.dp)
-                                                                    .then(
-                                                                        if (useLightClassicActionColors) {
-                                                                            Modifier
-                                                                        } else {
-                                                                            Modifier.playerControlBlend()
-                                                                        },
-                                                                    ),
-                                                        ) {
-                                                            Icon(
-                                                                painter = painterResource(Res.drawable.ic_chevron_down),
-                                                                contentDescription = stringResource(Res.string.collapse),
-                                                                tint = Color.Unspecified,
-                                                                modifier = Modifier.size(24.dp),
-                                                            )
+                                                            IconButton(
+                                                                onClick = {
+                                                                    hapticManager.perform(HapticEvent.PRESS)
+                                                                    openCastDialog()
+                                                                },
+                                                                modifier = Modifier.size(36.dp),
+                                                            ) {
+                                                                Icon(
+                                                                    imageVector = MetrolistIcons.Filled.Headphones,
+                                                                    contentDescription = null,
+                                                                    tint = MaterialTheme.colorScheme.primary,
+                                                                    modifier = Modifier.size(24.dp),
+                                                                )
+                                                            }
+                                                            IconButton(
+                                                                onClick = {
+                                                                    hapticManager.perform(HapticEvent.PRESS)
+                                                                    onClose()
+                                                                },
+                                                                modifier =
+                                                                    Modifier
+                                                                        .size(36.dp)
+                                                                        .then(
+                                                                            if (useLightClassicActionColors) {
+                                                                                Modifier
+                                                                            } else {
+                                                                                Modifier.playerControlBlend()
+                                                                            },
+                                                                        ),
+                                                            ) {
+                                                                Icon(
+                                                                    painter = painterResource(Res.drawable.ic_chevron_down),
+                                                                    contentDescription = stringResource(Res.string.collapse),
+                                                                    tint = Color.Unspecified,
+                                                                    modifier = Modifier.size(24.dp),
+                                                                )
+                                                            }
                                                         }
 
                                                         Row(
