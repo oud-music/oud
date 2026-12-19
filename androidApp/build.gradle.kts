@@ -278,8 +278,10 @@ android {
         applicationId = "com.oud.music"
         minSdk = 24
         targetSdk = 37
-        versionCode = 1
-        versionName = appVersion
+        // Oud: every build is identifiable. The sha makes the version name unique, and the clock
+        // keeps the version code increasing so a new build always installs over the previous one.
+        versionCode = (System.currentTimeMillis() / 60_000L).toInt()
+        versionName = "0.1." + (System.getenv("GITHUB_SHA")?.take(7)?.takeIf { it.isNotBlank() } ?: "local")
 
         // Oud: the CI artifact can be narrowed to one ABI to keep the download small.
         providers.gradleProperty("oudAbi").orNull?.let { abi -> ndk { abiFilters += abi } }
