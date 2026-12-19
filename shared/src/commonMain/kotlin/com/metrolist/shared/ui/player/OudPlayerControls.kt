@@ -196,7 +196,7 @@ fun OudAddCloseRow(
         ) {
             IconButton(onClick = onAdd) {
                 Icon(
-                    imageVector = if (isAdded) MetrolistIcons.Filled.Check else MetrolistIcons.Filled.Add,
+                    imageVector = if (isAdded) MetrolistIcons.Filled.Check else MetrolistIcons.Outlined.AddCircleOutline,
                     contentDescription = null,
                     tint = if (isAdded) OudControlAccent else OudControlIcon,
                     modifier = Modifier.size(iconSize),
