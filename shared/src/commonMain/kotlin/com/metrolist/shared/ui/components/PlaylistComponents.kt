@@ -10,6 +10,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -18,6 +19,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
@@ -67,6 +70,7 @@ fun PlaylistHeader(
     songCountLabel: String,
     onAuthorClick: ((String) -> Unit)? = null,
     fallbackIcon: ImageVector? = null,
+    coverUrls: List<String> = emptyList(),
     isMedium: Boolean = false,
     mediumArtworkSize: Dp = 176.dp,
     titleModifier: Modifier = Modifier,
@@ -83,6 +87,7 @@ fun PlaylistHeader(
                 cover = cover ?: playlist?.let(::libraryCover),
                 previewThumbnail = previewThumbnail,
                 fallbackIcon = fallbackIcon,
+                coverUrls = coverUrls,
                 modifier = artworkModifier.clip(RoundedCornerShape(cornerRadius)),
             )
         },
@@ -105,6 +110,7 @@ private fun PlaylistHeaderArtwork(
     cover: DrawableResource?,
     previewThumbnail: String?,
     fallbackIcon: ImageVector?,
+    coverUrls: List<String>,
     modifier: Modifier,
 ) {
     when {
@@ -114,6 +120,12 @@ private fun PlaylistHeaderArtwork(
 
         !playlist?.customThumbnail.isNullOrBlank() -> {
             PlaylistCoverImage(url = playlist.customThumbnail, modifier = modifier)
+        }
+
+        // Oud: a playlist without a cover of its own shows a 2x2 mosaic of its songs' covers
+        // instead of the app logo. A custom cover above always wins.
+        coverUrls.isNotEmpty() -> {
+            PlaylistCoverGrid(urls = coverUrls, modifier = modifier)
         }
 
         playlist?.isLocal == true -> {
@@ -134,6 +146,34 @@ private fun PlaylistHeaderArtwork(
                 previewUrl = previewThumbnail,
                 modifier = modifier,
             )
+        }
+    }
+}
+
+/**
+ * Oud: the four quadrants come from the playlist's own songs, in order and without repeats. A
+ * playlist with fewer than four covers fills what it has and leaves the rest neutral.
+ */
+@Composable
+private fun PlaylistCoverGrid(
+    urls: List<String>,
+    modifier: Modifier,
+) {
+    val cells = remember(urls) { urls.filter(String::isNotBlank).distinct().take(4) }
+    Column(modifier.background(MaterialTheme.colorScheme.surfaceContainerHigh)) {
+        for (row in 0 until 2) {
+            Row(Modifier.weight(1f).fillMaxWidth()) {
+                for (column in 0 until 2) {
+                    val url = cells.getOrNull(row * 2 + column)
+                    Box(Modifier.weight(1f).fillMaxHeight()) {
+                        if (url == null) {
+                            Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceContainerHigh))
+                        } else {
+                            PlaylistCoverImage(url = url, modifier = Modifier.fillMaxSize())
+                        }
+                    }
+                }
+            }
         }
     }
 }

@@ -192,6 +192,11 @@ fun PlaylistContent(
     val onAddSong = onAddSong.takeIf { canEdit }
     val onEdit = onEdit.takeIf { canEdit }
     val headerPlaylist = remember(playlist, artworkSongs) { playlist?.withLocalArtwork(artworkSongs) }
+    // Oud: the fallback playlist cover is a mosaic of its own songs' covers.
+    val coverUrls =
+        remember(artworkSongs) {
+            artworkSongs.mapNotNull { it.thumbnail?.takeIf(String::isNotBlank) }.distinct().take(4)
+        }
     val reportedSongCount = playlist?.songCount?.takeIf { it.isNotBlank() }
     val totalSongLabel =
         reportedSongCount?.toIntOrNull()?.let { text.songCount(it) }
@@ -448,6 +453,7 @@ fun PlaylistContent(
                                             songCountLabel = songCountLabel,
                                             onAuthorClick = onArtistClick,
                                             fallbackIcon = fallbackIcon,
+                                            coverUrls = coverUrls,
                                             actions =
                                                 if (showPlayback || onAddToLibrary != null) {
                                                     {
@@ -653,6 +659,7 @@ fun PlaylistContent(
                                             songCountLabel = songCountLabel,
                                             onAuthorClick = onArtistClick,
                                             fallbackIcon = fallbackIcon,
+                                            coverUrls = coverUrls,
                                             isMedium = isMedium,
                                             mediumArtworkSize = mediumArtworkSize,
                                             actions =
