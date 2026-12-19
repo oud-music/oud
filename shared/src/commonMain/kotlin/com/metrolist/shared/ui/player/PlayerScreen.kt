@@ -2858,12 +2858,16 @@ fun PlayerScreen(
                                                         text = displayedSong?.title ?: stringResource(Res.string.unknown),
                                                         style =
                                                             if (usesCanvasThumbnail || compactLyrics) {
-                                                                MaterialTheme.typography.titleMedium
+                                                                MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
                                                             } else {
-                                                                // Oud: the mock-up sets the song title at 21sp bold.
-                                                                MaterialTheme.typography.titleLarge.copy(fontSize = 21.sp)
+                                                                // Oud: measured against the reference, not the mock-up. The
+                                                                // title reads about 17sp medium there; at 21sp bold it sat
+                                                                // noticeably heavier than the artist line below it.
+                                                                MaterialTheme.typography.titleLarge.copy(
+                                                                    fontSize = 17.sp,
+                                                                    fontWeight = FontWeight.Medium,
+                                                                )
                                                             },
-                                                        fontWeight = FontWeight.Bold,
                                                         color = textBackgroundColor,
                                                         maxLines = if (compactLyrics) 2 else 1,
                                                         softWrap = compactLyrics,
