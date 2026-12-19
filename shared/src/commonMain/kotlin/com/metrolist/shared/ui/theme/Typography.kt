@@ -42,7 +42,9 @@ expect fun localeAwareSystemFontFamily(languageTag: String): FontFamily
 
 @Composable
 fun MetrolistTypography(localeList: LocaleList = currentAppLocaleList()): Typography {
-    val font = localeAwareSystemFontFamily(localeList[0].toLanguageTag())
+    // Oud: Arabic rides on the bundled Noto Sans Arabic; Latin keeps the platform's Roboto.
+    val languageTag = localeList[0].toLanguageTag()
+    val font = if (oudUsesArabicFont(languageTag)) oudArabicFontFamily() else localeAwareSystemFontFamily(languageTag)
 
     return Typography(
         fontFamily = font,

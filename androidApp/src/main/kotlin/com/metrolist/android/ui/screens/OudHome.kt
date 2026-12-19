@@ -13,6 +13,7 @@ package com.metrolist.android.ui.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -62,6 +63,12 @@ import com.metrolist.shared.ui.components.SongListItem
 import com.metrolist.shared.ui.components.YTGridItem
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.theme.OudColors
+import com.metrolist.shared.ui.theme.OudDimens
+import com.metrolist.shared.ui.theme.OudSpacing
+import com.metrolist.shared.ui.theme.OudTextRole
+import com.metrolist.shared.ui.theme.oudColumnsFor
+import com.metrolist.shared.ui.theme.oudStyle
 import com.metrolist.shared.ui.screens.homeContentText
 import com.metrolist.shared.viewmodels.HomeViewModel.HomeUiState
 
@@ -72,10 +79,6 @@ import com.metrolist.shared.viewmodels.HomeViewModel.HomeUiState
  * Data and playback come from the shared view model; this file only lays it out.
  */
 
-// Sampled from the approved home sheet: the playing row sits on #3A1F22, not on the
-// neutral #1F1F1F the rest of the app uses.
-private val OudHomeCurrentRow = Color(0xFF3A1F22)
-private val OudSectionSubtitleColor = Color(0xFFB3B3B3)
 
 @Composable
 fun OudHome(
@@ -108,11 +111,15 @@ fun OudHome(
             )
         }
     val shown = if (sections.isNotEmpty()) sections else fallbackSections
-    LazyColumn(
-        state = listState,
-        modifier = modifier.fillMaxWidth(),
-        contentPadding = contentPadding,
-    ) {
+    BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
+        // Oud: the column count and the card width come from the width that is actually
+        // available, not from a fixed 156dp that only fits a 360dp phone.
+        val columns = oudColumnsFor(maxWidth)
+        LazyColumn(
+            state = listState,
+            modifier = Modifier.fillMaxWidth(),
+            contentPadding = contentPadding,
+        ) {
         val chips = uiState.chips.filterNot { oudIsPodcastChip(it.title) }
         if (chips.isNotEmpty()) {
             item(key = "oud_chips") {
@@ -163,22 +170,23 @@ fun OudHome(
                         onLongClick = { onItemLongClick(song) },
                         modifier =
                             Modifier
-                                .padding(horizontal = 16.dp)
-                                .heightIn(min = 68.dp),
+                                .padding(horizontal = OudDimens.ScreenPadding)
+                                .heightIn(min = OudDimens.TrackRowHeight),
                         isCurrent = isCurrent,
                         isPlaying = isPlaying && isCurrent,
                         onArtistClick = onArtistClick,
                         showThumbnail = true,
-                        artworkSize = 48.dp,
-                        currentSurface = OudHomeCurrentRow,
+                        artworkSize = OudDimens.TrackArtwork,
+                        currentSurface = OudColors.CurrentRow,
                         trailingContent = rowTrailing,
                     )
                 }
             } else if (asCarousel) {
                 oudCarousel(section, onItemClick)
             } else {
-                oudGridRows(section, onItemClick, onItemLongClick, onArtistClick)
+                oudGridRows(section, columns, onItemClick, onItemLongClick, onArtistClick)
             }
+        }
         }
     }
 }
@@ -380,18 +388,19 @@ private fun OudArtworkCard(
 /* Two columns of 156 cards, 16 apart, the grid the sheet repeats everywhere. */
 private fun LazyListScope.oudGridRows(
     section: HomeSection,
+    columns: Int,
     onItemClick: (YTItem) -> Unit,
     onItemLongClick: (YTItem) -> Unit,
     onArtistClick: (String) -> Unit,
 ) {
-    val rows = section.items.chunked(2)
+    val rows = section.items.chunked(columns.coerceAtLeast(1))
     items(rows.size, key = { "g_" + section.title + "_" + it }) { index ->
         Row(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 4.dp),
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
+                    .padding(horizontal = OudDimens.ScreenPadding, vertical = OudSpacing.xxs),
+            horizontalArrangement = Arrangement.spacedBy(OudSpacing.sm),
         ) {
             rows[index].forEach { item ->
                 // Oud: every card on the home screen opens its item. Passing a null click here is
@@ -432,12 +441,20 @@ private fun OudSectionHeader(
     // Oud: the heading wraps over two lines at full size the way the sheet draws it, instead
     // of shrinking to fit one line.
     Column(
-        modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 8.dp),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .padding(
+                    start = OudDimens.ScreenPadding,
+                    end = OudDimens.ScreenPadding,
+                    top = OudSpacing.lg,
+                    bottom = OudSpacing.xs,
+                ),
     ) {
         if (!subtitle.isNullOrBlank()) {
             Text(
                 text = subtitle,
-                color = OudSectionSubtitleColor,
+                color = OudColors.SecondaryText,
                 fontSize = 13.sp,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
@@ -447,10 +464,8 @@ private fun OudSectionHeader(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = title,
-                color = Color.White,
-                fontSize = 24.sp,
-                lineHeight = 29.sp,
-                fontWeight = FontWeight.Bold,
+                color = OudColors.PrimaryText,
+                style = oudStyle(OudTextRole.HomeHeading),
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
@@ -458,8 +473,8 @@ private fun OudSectionHeader(
             if (onShowAll != null) {
                 Text(
                     text = "عرض الكل",
-                    color = Color(0xFFB3B3B3),
-                    fontSize = 13.sp,
+                    color = OudColors.SecondaryText,
+                    style = oudStyle(OudTextRole.ArtistName),
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
                     modifier = Modifier.clickable(onClick = onShowAll).padding(start = 12.dp),
