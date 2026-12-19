@@ -184,9 +184,6 @@ internal fun PlayerProgressSlider(
             trackThicknessDp = 1.5f,
             modifier =
                 Modifier
-                    // Oud: the bar keeps the design system's 16dp margin, so it starts and ends
-                    // where the times below it do, not against the screen edge.
-                    .padding(horizontal = 16.dp)
                     .onSizeChanged { trackWidthPx = it.width }
                     .semantics {
                         contentDescription = positionLabel
@@ -257,6 +254,10 @@ internal fun PlayerProgressSlider(
     }
 
     if (showTimers) {
+        // Oud: the numbers follow the bar, so this row is left to right as well - elapsed on the
+        // left, total on the right. It sat outside the bar's direction provider, which is why the
+        // numbers stayed mirrored after the bar itself was fixed.
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -284,6 +285,7 @@ internal fun PlayerProgressSlider(
                     color = textBackgroundColor.copy(alpha = 0.75f),
                 )
             }
+        }
         }
     }
 }
