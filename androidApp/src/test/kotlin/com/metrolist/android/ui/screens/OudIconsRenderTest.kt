@@ -39,6 +39,8 @@ import androidx.compose.ui.unit.sp
 import com.metrolist.shared.ui.components.oud.OudBottomBar
 import com.metrolist.shared.ui.components.oud.OudTab
 import com.metrolist.shared.ui.icons.OudIcons
+import com.metrolist.shared.ui.player.OudPlayerBottomRow
+import com.metrolist.shared.ui.player.OudTransportRow
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -171,38 +173,24 @@ class OudIconsRenderTest {
                     Modifier.fillMaxSize().background(background).padding(horizontal = 16.dp, vertical = 24.dp),
                     verticalArrangement = Arrangement.spacedBy(28.dp),
                 ) {
-                    Text("control row", color = Color(0xFF6A6A6A), fontSize = 11.sp)
-                    Row(
-                        Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Icon(OudIcons.Shuffle, null, tint = Color(0xFF1ED760), modifier = Modifier.size(24.dp))
-                        Icon(OudIcons.SkipPrevious, null, tint = Color.White, modifier = Modifier.size(24.dp))
-                        Box(
-                            Modifier.size(64.dp).clip(CircleShape).background(Color.White),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Icon(OudIcons.Pause, null, tint = Color(0xFF121212), modifier = Modifier.size(24.dp))
-                        }
-                        Icon(OudIcons.SkipNext, null, tint = Color.White, modifier = Modifier.size(24.dp))
-                        Icon(OudIcons.Repeat, null, tint = Color.White, modifier = Modifier.size(24.dp))
-                    }
-                    Text("play, downloaded, overflow", color = Color(0xFF6A6A6A), fontSize = 11.sp)
-                    Row(
-                        Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Icon(OudIcons.Play, null, tint = Color.White, modifier = Modifier.size(48.dp))
-                        Box(
-                            Modifier.size(22.dp).clip(CircleShape).background(Color(0xFF1ED760)),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Icon(OudIcons.Check, null, tint = Color(0xFF121212), modifier = Modifier.size(22.dp))
-                        }
-                        Icon(OudIcons.MoreVert, null, tint = Color(0xFFB3B3B3), modifier = Modifier.size(22.dp))
-                    }
+                    Text("transport row, as the phone draws it", color = Color(0xFF6A6A6A), fontSize = 11.sp)
+                    OudTransportRow(
+                        isPlaying = true,
+                        isLoading = false,
+                        isShuffleOn = true,
+                        onToggleShuffle = {},
+                        onPrevious = {},
+                        onTogglePlay = {},
+                        onNext = {},
+                        onSleepTimer = {},
+                    )
+                    Text("bottom row, as the phone draws it", color = Color(0xFF6A6A6A), fontSize = 11.sp)
+                    OudPlayerBottomRow(
+                        onOpenQueue = {},
+                        onShare = {},
+                        onOpenDevice = {},
+                        onShowMenu = {},
+                    )
                 }
             }
         }
