@@ -2398,20 +2398,6 @@ fun PlayerScreen(
                                                             IconButton(
                                                                 onClick = {
                                                                     hapticManager.perform(HapticEvent.PRESS)
-                                                                    openCastDialog()
-                                                                },
-                                                                modifier = Modifier.size(36.dp),
-                                                            ) {
-                                                                Icon(
-                                                                    imageVector = MetrolistIcons.Filled.Headphones,
-                                                                    contentDescription = null,
-                                                                    tint = MaterialTheme.colorScheme.primary,
-                                                                    modifier = Modifier.size(24.dp),
-                                                                )
-                                                            }
-                                                            IconButton(
-                                                                onClick = {
-                                                                    hapticManager.perform(HapticEvent.PRESS)
                                                                     onClose()
                                                                 },
                                                                 modifier =

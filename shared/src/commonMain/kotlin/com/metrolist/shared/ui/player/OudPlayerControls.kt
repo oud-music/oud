@@ -33,6 +33,7 @@ import com.metrolist.shared.generated.resources.ic_add_circle
 import com.metrolist.shared.generated.resources.ic_cast
 import com.metrolist.shared.generated.resources.ic_close
 import com.metrolist.shared.generated.resources.ic_more_vert
+import com.metrolist.shared.generated.resources.ic_pause
 import com.metrolist.shared.generated.resources.ic_play
 import com.metrolist.shared.generated.resources.ic_queue
 import com.metrolist.shared.generated.resources.ic_share
@@ -111,7 +112,7 @@ fun OudTransportRow(
                     // Oud: his play shape; the sheet has no pause, so the pause stays Material.
                     if (isPlaying) {
                         Icon(
-                            imageVector = MetrolistIcons.Filled.Pause,
+                            painter = painterResource(Res.drawable.ic_pause),
                             contentDescription = null,
                             tint = Color.Black,
                             modifier = Modifier.size(28.dp),

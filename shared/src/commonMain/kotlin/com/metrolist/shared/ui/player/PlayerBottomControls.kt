@@ -46,6 +46,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.constants.QueuePeekHeight
 import com.metrolist.shared.generated.resources.Res
+import com.metrolist.shared.generated.resources.ic_chevron_down
+import com.metrolist.shared.generated.resources.ic_more_vert
 import com.metrolist.shared.generated.resources.collapse
 import com.metrolist.shared.generated.resources.hours
 import com.metrolist.shared.generated.resources.hours_and_minutes
@@ -75,6 +77,7 @@ import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.navigation.navigationPopupSource
 import com.metrolist.shared.utils.Logger
 import org.jetbrains.compose.resources.pluralStringResource
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -187,8 +190,9 @@ internal fun PlayerBottomControls(
                         ),
                 ) {
                     Icon(
-                        MetrolistIcons.Outlined.KeyboardArrowDown,
+                        painter = painterResource(Res.drawable.ic_chevron_down),
                         contentDescription = stringResource(Res.string.collapse),
+                        tint = Color.Unspecified,
                         modifier = Modifier.size(24.dp),
                     )
                 }
@@ -312,8 +316,9 @@ internal fun PlayerBottomControls(
                         ),
                 ) {
                     Icon(
-                        MetrolistIcons.Default.MoreVert,
+                        painter = painterResource(Res.drawable.ic_more_vert),
                         contentDescription = stringResource(Res.string.more_options),
+                        tint = Color.Unspecified,
                         modifier = Modifier.size(24.dp),
                     )
                 }
