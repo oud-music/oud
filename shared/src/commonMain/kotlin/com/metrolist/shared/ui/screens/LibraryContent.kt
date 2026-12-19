@@ -210,6 +210,8 @@ enum class LibrarySortType {
 data class LibraryContentText(
     val filterLabels: Map<LibraryFilter, String>,
     val sortLabels: Map<LibrarySortType, String>,
+    /** Shorter wording for the sort button, which cannot widen. The menu keeps [sortLabels]. */
+    val sortButtonLabels: Map<LibrarySortType, String> = emptyMap(),
     val empty: String,
     val sortOptions: String,
     val grid: String,
@@ -897,10 +899,10 @@ private fun LibraryHeader(
                                         ).menuAnchorSemantics(sortExpanded),
                             ) {
                                 Text(
-                                    text = text.sortLabels.getValue(sortType),
+                                    text = text.sortButtonLabels[sortType] ?: text.sortLabels.getValue(sortType),
                                     maxLines = 1,
                                     softWrap = false,
-                                    overflow = TextOverflow.Ellipsis,
+                                    overflow = TextOverflow.Clip,
                                 )
                             }
                         },

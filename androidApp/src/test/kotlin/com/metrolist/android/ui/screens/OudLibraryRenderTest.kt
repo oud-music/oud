@@ -98,6 +98,13 @@ class OudLibraryRenderTest {
                         else -> type.name
                     }
                 },
+            sortButtonLabels =
+                mapOf(
+                    LibrarySortType.RECENTLY_ADDED to "الأحدث",
+                    LibrarySortType.NAME to "أبجدي",
+                    LibrarySortType.ARTIST to "الفنان",
+                    LibrarySortType.MOST_PLAYED to "الأكثر تشغيلًا",
+                ),
             empty = "مكتبتك فاضية",
             sortOptions = "ترتيب",
             grid = "شبكة",

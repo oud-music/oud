@@ -187,6 +187,18 @@ fun libraryContentText() =
                 LibrarySortType.RECENTLY_PLAYED to stringResource(Res.string.recently_played),
                 LibrarySortType.MANUAL to stringResource(Res.string.manual),
             ),
+        // Oud: the sort button is narrow, so it carries the shortest unambiguous wording while the
+        // menu it opens keeps the full labels above.
+        sortButtonLabels =
+            mapOf(
+                LibrarySortType.RECENTLY_ADDED to "الأحدث",
+                LibrarySortType.LAST_UPDATED to "آخر تحديث",
+                LibrarySortType.NAME to "أبجدي",
+                LibrarySortType.ARTIST to "الفنان",
+                LibrarySortType.YEAR to "السنة",
+                LibrarySortType.MOST_PLAYED to "الأكثر تشغيلًا",
+                LibrarySortType.RECENTLY_PLAYED to "اتشغلت قريب",
+            ),
         empty = stringResource(Res.string.library_empty),
         sortOptions = stringResource(Res.string.sort_options),
         grid = stringResource(Res.string.grid_view),
