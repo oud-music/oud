@@ -90,9 +90,9 @@ class OudSearchRenderTest {
                     SearchContent(
                         uiState =
                             SearchViewModel.SearchUiState(
-                                query = "عمرو دياب",
-                                isQuerySubmitted = true,
-                                hasSearched = true,
+                                query = "",
+                                isQuerySubmitted = false,
+                                hasSearched = false,
                                 searchHistory = listOf("عمرو دياب", "كايروكي", "شيرين"),
                                 recentSearchItems = sampleItems(),
                             ),

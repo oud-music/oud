@@ -839,9 +839,17 @@ private fun LibraryHeader(
             }
         }
     val visibleFilter = selectedFilter.takeIf { it in filterOptions }
+    // Oud: the active chip is always the first one, so the row never opens on a tab the user cannot
+    // see. The shelf also scrolls to it, but this makes it certain.
+    val orderedFilterOptions =
+        if (visibleFilter != null) {
+            listOf(visibleFilter) + filterOptions.filterNot { it == visibleFilter }
+        } else {
+            filterOptions
+        }
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         ChipShelf(
-            options = filterOptions,
+            options = orderedFilterOptions,
             selectedOption = visibleFilter,
             onSelectionChange = onFilterChange,
             label = { text.filterLabels.getValue(it) },
