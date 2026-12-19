@@ -448,7 +448,13 @@ class Settings(
 
     val isPlayerCastButtonVisible: Boolean
         get() = (castEnabled || deviceConnectEnabled) && showPlayerCastButton
-    var playerBackgroundStyle by preference(PlayerBackgroundStyle.SOLID)
+    // Oud: the player backdrop is a gradient taken from the cover's dominant colours, the way the
+    // reference does it. SOLID painted a flat dark surface behind the player.
+    var playerBackgroundStyle by preference(PlayerBackgroundStyle.GRADIENT)
+
+    // Oud: one-time move for installs that already stored the old default. Once this is set, a
+    // choice made in settings is never touched again.
+    var oudGradientBackgroundApplied by preference(false)
     var sliderStyle by preference(SliderStyle.DEFAULT)
     var sliderTrackThicknessDp by preference(SliderTrackThicknessDpKey, 5f)
     var playbackSpeed by preference(PlaybackSpeedKey, 1f)

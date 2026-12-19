@@ -76,6 +76,7 @@ import com.metrolist.shared.equalizer.EqualizerProfiles
 import com.metrolist.shared.listentogether.network.isAllowedListenTogetherServerUrl
 import com.metrolist.shared.playlist.PendingPlaylistAdds
 import com.metrolist.shared.settings.BlockedContent
+import com.metrolist.shared.settings.PlayerBackgroundStyle
 import com.metrolist.shared.settings.ResumeOnOpenMode
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.GlobalYouTube
@@ -355,6 +356,14 @@ class App :
         migrateTelemetryConsent()
         migrateCleartextIntegrations()
         migrateLegacyEqualizerProfiles()
+        // Oud: installs that stored the old SOLID default move to the cover gradient once. After
+        // this, whatever the user picks in settings stays.
+        if (!Settings.shared.oudGradientBackgroundApplied) {
+            if (Settings.shared.playerBackgroundStyle == PlayerBackgroundStyle.SOLID) {
+                Settings.shared.playerBackgroundStyle = PlayerBackgroundStyle.GRADIENT
+            }
+            Settings.shared.oudGradientBackgroundApplied = true
+        }
         step("migrations")
 
         // Oud: no crash reporting is initialised.
