@@ -266,15 +266,16 @@ internal fun PlayerProgressSlider(
                     color = textBackgroundColor.copy(alpha = 0.75f),
                 )
             } else {
-                // Oud: the elapsed time sits on the left and the total on the right. In this
-                // right-to-left row the first child lands on the right, so the total comes first.
+                // Oud: elapsed on the left, total on the right, the way the reference does it.
+                // Measured on the phone, not assumed: with the total as the first child it drew
+                // on the left, so this row lays out left to right here and elapsed goes first.
                 Text(
-                    text = durationText,
+                    text = elapsedText,
                     style = timerTextStyle,
                     color = textBackgroundColor.copy(alpha = 0.75f),
                 )
                 Text(
-                    text = elapsedText,
+                    text = durationText,
                     style = timerTextStyle,
                     color = textBackgroundColor.copy(alpha = 0.75f),
                 )
