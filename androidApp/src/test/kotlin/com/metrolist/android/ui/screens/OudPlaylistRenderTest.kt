@@ -35,7 +35,7 @@ import java.io.FileOutputStream
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], qualifiers = "ar-rEG-xxhdpi")
+@Config(sdk = [34], qualifiers = "ar-rEG-w360dp-h800dp-xxhdpi")
 class OudPlaylistRenderTest {
     @get:Rule
     val compose = createComposeRule()

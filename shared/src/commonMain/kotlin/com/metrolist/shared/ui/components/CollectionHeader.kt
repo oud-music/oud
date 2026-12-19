@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -78,7 +79,14 @@ internal fun CollectionHeader(
                 CollectionInfoCard(Modifier.weight(1f), content)
             }
         } else {
-            artwork(Modifier.fillMaxWidth().aspectRatio(1f), uiEnhanced(8.dp, if (isWide) 20.dp else 28.dp))
+            // Oud: the cover is capped and centred rather than filling the width, so the play button
+            // and the first song rows stay on screen.
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                artwork(
+                    Modifier.widthIn(max = 232.dp).fillMaxWidth().aspectRatio(1f),
+                    uiEnhanced(8.dp, if (isWide) 20.dp else 28.dp),
+                )
+            }
             Spacer(Modifier.height(16.dp))
             CollectionInfoCard(content = content)
         }
