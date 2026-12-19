@@ -328,21 +328,33 @@ class App :
     }
 
     private fun initializeApp(appStart: Long) {
+        // Oud: every step below that can run later runs later. The first frame needs the Koin
+        // graph, the locale and the onboarding decision; it does not need LastFM, the network
+        // monitor, the equalizer defaults or the car UI. Each step logs its own duration so a
+        // slow start names the culprit instead of leaving it a guess.
+        var stepStart = SystemClock.elapsedRealtime()
+        fun step(name: String) {
+            val now = SystemClock.elapsedRealtime()
+            Timber.tag(TAG).d("startup step %s %dms", name, now - stepStart)
+            stepStart = now
+        }
+
         checkAndroidDatabaseVersion(this)
-        LastFM.initialize(SharedBuildConfig.LASTFM_API_KEY, SharedBuildConfig.LASTFM_SECRET)
-        LastFM.renderedPageLoader = LastFmGalleryBrowser::load
-        playbackNetworkMonitor.start()
+        step("database-version")
         AppLocale.sync(this)
+        step("locale")
         legacyInstallMigration = LegacyInstallMigration(this)
         hadLegacyInstallationAtStartup = legacyInstallMigration.hasLegacyInstallation()
+        step("legacy-install-check")
         onboardingManager = OnboardingManager(this, hadLegacyInstallationAtStartup)
         applyTvContinuePlaybackDefault()
         if (hadLegacyInstallationAtStartup) Settings.shared.migrateLegacyV13AccountSettings()
         setPlaybackServicesEnabled(onboardingManager.isComplete)
+        step("onboarding")
         migrateTelemetryConsent()
         migrateCleartextIntegrations()
         migrateLegacyEqualizerProfiles()
-        EqualizerProfiles.ensureDefaultProfile()
+        step("migrations")
 
         // Oud: no crash reporting is initialised.
 
@@ -355,13 +367,31 @@ class App :
             androidContext(this@App)
             modules(coreModule, sharedModule, appModule)
         }
+        step("koin")
         Timber.tag(TAG).d("Koin init complete elapsed=%dms", SystemClock.elapsedRealtime() - koinStart)
-        CarLights.start(
-            context = this,
-            applicationScope = get<CoroutineScope>(),
-            playerConnection = { get<PlayerConnection>() },
-            imageLoader = { get<ImageLoader>() },
-        )
+
+        // Oud: none of this is needed to draw the first frame.
+        get<CoroutineScope>().launch(Dispatchers.IO) {
+            runCatching {
+                LastFM.initialize(SharedBuildConfig.LASTFM_API_KEY, SharedBuildConfig.LASTFM_SECRET)
+                LastFM.renderedPageLoader = LastFmGalleryBrowser::load
+            }.onFailure { Timber.tag(TAG).w(it, "LastFM init failed") }
+            runCatching { playbackNetworkMonitor.start() }
+                .onFailure { Timber.tag(TAG).w(it, "Network monitor start failed") }
+            withContext(Dispatchers.Main) {
+                runCatching { EqualizerProfiles.ensureDefaultProfile() }
+                    .onFailure { Timber.tag(TAG).w(it, "Equalizer defaults failed") }
+                runCatching {
+                    CarLights.start(
+                        context = this@App,
+                        applicationScope = get<CoroutineScope>(),
+                        playerConnection = { get<PlayerConnection>() },
+                        imageLoader = { get<ImageLoader>() },
+                    )
+                }.onFailure { Timber.tag(TAG).w(it, "CarLights start failed") }
+            }
+            step("background-services")
+        }
 
         get<CoroutineScope>().launch(Dispatchers.Main.immediate) {
             ProcessLifecycleOwner
