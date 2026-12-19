@@ -175,6 +175,9 @@ import com.metrolist.shared.api.lyrics.LyricsUtils
 import com.metrolist.shared.cast.CastState
 import com.metrolist.shared.constants.QueuePeekHeight
 import com.metrolist.shared.generated.resources.Res
+import com.metrolist.shared.generated.resources.ic_cast
+import com.metrolist.shared.generated.resources.ic_chevron_down
+import com.metrolist.shared.generated.resources.ic_more_vert
 import com.metrolist.shared.generated.resources.action_like
 import com.metrolist.shared.generated.resources.album_art
 import com.metrolist.shared.generated.resources.cast
@@ -288,6 +291,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.abs
 import kotlin.time.Duration.Companion.milliseconds
@@ -2431,7 +2435,7 @@ fun PlayerScreen(
                                                                     ),
                                                         ) {
                                                             Icon(
-                                                                imageVector = MetrolistIcons.Outlined.KeyboardArrowDown,
+                                                                painter = painterResource(Res.drawable.ic_chevron_down),
                                                                 contentDescription = stringResource(Res.string.collapse),
                                                                 modifier = Modifier.size(24.dp),
                                                             )
@@ -2474,12 +2478,8 @@ fun PlayerScreen(
                                                                             ),
                                                                 ) {
                                                                     Icon(
-                                                                        imageVector =
-                                                                            if (castState.isConnected) {
-                                                                                MetrolistIcons.Filled.Cast
-                                                                            } else {
-                                                                                MetrolistIcons.Outlined.Cast
-                                                                            },
+                                                                        // Oud: his cast shape, in both states.
+                                                                        painter = painterResource(Res.drawable.ic_cast),
                                                                         contentDescription = stringResource(Res.string.cast),
                                                                         modifier = Modifier.size(20.dp),
                                                                     )
@@ -2502,7 +2502,7 @@ fun PlayerScreen(
                                                                     modifier = Modifier.size(36.dp),
                                                                 ) {
                                                                     Icon(
-                                                                        imageVector = MetrolistIcons.Filled.MoreVert,
+                                                                        painter = painterResource(Res.drawable.ic_more_vert),
                                                                         contentDescription = null,
                                                                         modifier = Modifier.size(20.dp),
                                                                     )

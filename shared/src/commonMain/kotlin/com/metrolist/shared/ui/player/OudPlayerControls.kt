@@ -27,7 +27,20 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.metrolist.shared.generated.resources.Res
+import com.metrolist.shared.generated.resources.ic_add_circle
+import com.metrolist.shared.generated.resources.ic_cast
+import com.metrolist.shared.generated.resources.ic_close
+import com.metrolist.shared.generated.resources.ic_more_vert
+import com.metrolist.shared.generated.resources.ic_play
+import com.metrolist.shared.generated.resources.ic_queue
+import com.metrolist.shared.generated.resources.ic_share
+import com.metrolist.shared.generated.resources.ic_shuffle
+import com.metrolist.shared.generated.resources.ic_skip_next
+import com.metrolist.shared.generated.resources.ic_skip_previous
+import com.metrolist.shared.generated.resources.ic_timer
 import com.metrolist.shared.ui.icons.MetrolistIcons
+import org.jetbrains.compose.resources.painterResource
 
 /*
  * The Oud player controls, drawn the way the reference draws them: five transport buttons
@@ -67,7 +80,7 @@ fun OudTransportRow(
                 enabled = onToggleShuffle != null,
             ) {
                 Icon(
-                    imageVector = MetrolistIcons.Filled.Shuffle,
+                    painter = painterResource(Res.drawable.ic_shuffle),
                     contentDescription = null,
                     tint = if (isShuffleOn) OudControlAccent else OudControlIcon,
                     modifier = Modifier.size(iconSize),
@@ -75,7 +88,7 @@ fun OudTransportRow(
             }
             IconButton(onClick = onPrevious) {
                 Icon(
-                    imageVector = MetrolistIcons.Rounded.SkipPrevious,
+                    painter = painterResource(Res.drawable.ic_skip_previous),
                     contentDescription = null,
                     tint = OudControlIcon,
                     modifier = Modifier.size(iconSize),
@@ -93,17 +106,27 @@ fun OudTransportRow(
                 if (isLoading) {
                     CircularProgressIndicator(modifier = Modifier.size(28.dp), color = Color.Black)
                 } else {
-                    Icon(
-                        imageVector = if (isPlaying) MetrolistIcons.Filled.Pause else MetrolistIcons.Filled.PlayArrow,
-                        contentDescription = null,
-                        tint = Color.Black,
-                        modifier = Modifier.size(28.dp),
-                    )
+                    // Oud: his play shape; the sheet has no pause, so the pause stays Material.
+                    if (isPlaying) {
+                        Icon(
+                            imageVector = MetrolistIcons.Filled.Pause,
+                            contentDescription = null,
+                            tint = Color.Black,
+                            modifier = Modifier.size(28.dp),
+                        )
+                    } else {
+                        Icon(
+                            painter = painterResource(Res.drawable.ic_play),
+                            contentDescription = null,
+                            tint = Color.Black,
+                            modifier = Modifier.size(28.dp),
+                        )
+                    }
                 }
             }
             IconButton(onClick = onNext) {
                 Icon(
-                    imageVector = MetrolistIcons.Filled.SkipNext,
+                    painter = painterResource(Res.drawable.ic_skip_next),
                     contentDescription = null,
                     tint = OudControlIcon,
                     modifier = Modifier.size(iconSize),
@@ -112,7 +135,7 @@ fun OudTransportRow(
             IconButton(onClick = onSleepTimer) {
                 // Oud: the reference draws a stopwatch here, not a crescent.
                 Icon(
-                    imageVector = MetrolistIcons.Outlined.Timer,
+                    painter = painterResource(Res.drawable.ic_timer),
                     contentDescription = null,
                     tint = OudControlIcon,
                     modifier = Modifier.size(iconSize),
@@ -143,7 +166,7 @@ fun OudPlayerBottomRow(
             if (onShowMenu != null) {
                 IconButton(onClick = onShowMenu) {
                     Icon(
-                        imageVector = MetrolistIcons.Filled.MoreVert,
+                        painter = painterResource(Res.drawable.ic_more_vert),
                         contentDescription = null,
                         tint = OudControlIcon,
                         modifier = Modifier.size(iconSize),
@@ -153,7 +176,7 @@ fun OudPlayerBottomRow(
             IconButton(onClick = onOpenQueue) {
                 // Oud: the reference's first bottom icon is a queue, not a hamburger menu.
                 Icon(
-                    imageVector = MetrolistIcons.AutoMirrored.Filled.QueueMusic,
+                    painter = painterResource(Res.drawable.ic_queue),
                     contentDescription = null,
                     tint = OudControlIcon,
                     modifier = Modifier.size(iconSize),
@@ -161,7 +184,7 @@ fun OudPlayerBottomRow(
             }
             IconButton(onClick = onShare) {
                 Icon(
-                    imageVector = MetrolistIcons.Filled.Share,
+                    painter = painterResource(Res.drawable.ic_share),
                     contentDescription = null,
                     tint = OudControlIcon,
                     modifier = Modifier.size(iconSize),
@@ -169,7 +192,7 @@ fun OudPlayerBottomRow(
             }
             IconButton(onClick = { onOpenDevice?.invoke() }, enabled = onOpenDevice != null) {
                 Icon(
-                    imageVector = MetrolistIcons.Filled.Devices,
+                    painter = painterResource(Res.drawable.ic_cast),
                     contentDescription = null,
                     tint = OudControlIcon,
                     modifier = Modifier.size(iconSize),
@@ -196,7 +219,7 @@ fun OudAddCloseRow(
         ) {
             IconButton(onClick = onAdd) {
                 Icon(
-                    imageVector = if (isAdded) MetrolistIcons.Filled.Check else MetrolistIcons.Outlined.AddCircleOutline,
+                    painter = painterResource(Res.drawable.ic_add_circle),
                     contentDescription = null,
                     tint = if (isAdded) OudControlAccent else OudControlIcon,
                     modifier = Modifier.size(iconSize),
@@ -204,7 +227,7 @@ fun OudAddCloseRow(
             }
             IconButton(onClick = onClose) {
                 Icon(
-                    imageVector = MetrolistIcons.Filled.Close,
+                    painter = painterResource(Res.drawable.ic_close),
                     contentDescription = null,
                     tint = OudControlIcon,
                     modifier = Modifier.size(iconSize),
