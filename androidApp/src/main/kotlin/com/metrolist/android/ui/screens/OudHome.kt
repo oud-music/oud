@@ -80,6 +80,7 @@ fun OudHome(
     onChipSelect: (Chip) -> Unit,
     currentSongId: String?,
     isPlaying: Boolean,
+    onSectionClick: (HomeSection) -> Unit = {},
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier,
     listState: LazyListState,
@@ -126,7 +127,11 @@ fun OudHome(
                     songs.size == section.items.size &&
                     !oudIsMixSection(section.title)
             item(key = "h_" + section.title) {
-                OudSectionHeader(section.title, section.subtitle)
+                OudSectionHeader(
+                    title = section.title,
+                    subtitle = section.subtitle,
+                    onShowAll = if (section.browseId != null) ({ onSectionClick(section) }) else null,
+                )
             }
             if (asRows) {
                 items(songs, key = { "s_" + section.title + "_" + it.id }) { song ->
@@ -174,6 +179,18 @@ private fun YTItem.opensRealContent(): Boolean =
         is SongItem -> !isUnavailable
         is AlbumItem, is ArtistItem, is PlaylistItem, is PodcastItem, is EpisodeItem -> true
         is BrowseItem -> !params.isNullOrBlank() && title.isNotBlank()
+    }
+
+/* Oud: the small grey type line above a card's title, the way the reference draws it. */
+private fun oudTypeLabel(item: YTItem): String? =
+    when (item) {
+        is AlbumItem -> "ألبوم"
+        is SongItem -> if (item.isPodcast) "بودكاست" else "أغنية"
+        is ArtistItem -> "فنان"
+        is PlaylistItem -> "قائمة أغانٍ"
+        is PodcastItem -> "بودكاست"
+        is EpisodeItem -> "حلقة"
+        is BrowseItem -> null
     }
 
 /* Oud: a mix shelf gets cards instead of rows. */
@@ -304,6 +321,7 @@ private fun LazyListScope.oudGridRows(
                         onArtistClick = onArtistClick,
                         modifier = Modifier.weight(1f),
                         squareArtwork = true,
+                        topLabel = oudTypeLabel(item),
                     )
                 }
             }
@@ -318,6 +336,7 @@ private fun LazyListScope.oudGridRows(
 private fun OudSectionHeader(
     title: String,
     subtitle: String?,
+    onShowAll: (() -> Unit)? = null,
 ) {
     // Oud: the heading wraps over two lines at full size the way the sheet draws it, instead
     // of shrinking to fit one line.
@@ -334,14 +353,27 @@ private fun OudSectionHeader(
             )
             Spacer(Modifier.height(6.dp))
         }
-        Text(
-            text = title,
-            color = Color.White,
-            fontSize = 24.sp,
-            lineHeight = 29.sp,
-            fontWeight = FontWeight.Bold,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = title,
+                color = Color.White,
+                fontSize = 24.sp,
+                lineHeight = 29.sp,
+                fontWeight = FontWeight.Bold,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+            )
+            if (onShowAll != null) {
+                Text(
+                    text = "عرض الكل",
+                    color = Color(0xFFB3B3B3),
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    modifier = Modifier.clickable(onClick = onShowAll).padding(start = 12.dp),
+                )
+            }
+        }
     }
 }

@@ -543,6 +543,8 @@ fun YTGridItem(
     showAlbumYear: Boolean = false,
     artwork: AlbumArtworkSource? = null,
     showDurationBadge: Boolean = false,
+    // Oud: the small grey type line the home sheet puts above a card's title.
+    topLabel: String? = null,
 ) {
     if (item.isHiddenByAiLabel()) return
     val displayedSong = (item as? SongItem)?.let { SongMetadataState.displayed(it) }
@@ -711,6 +713,17 @@ fun YTGridItem(
 
         Column(Modifier.carouselCaption(carouselItemDrawInfo)) {
             Spacer(modifier = Modifier.height(4.dp))
+
+            if (topLabel != null) {
+                Text(
+                    text = topLabel,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.labelSmall,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
 
             Text(
                 text = displayedSong?.title ?: item.displayTitle,

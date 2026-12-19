@@ -307,6 +307,9 @@ fun HomeScreen(
             onChipSelect = viewModel.shared::toggleChip,
             currentSongId = currentSongId.value,
             isPlaying = isPlaying.value,
+            onSectionClick = { section ->
+                section.browseId?.let { browseId -> onNavigateToBrowse(browseId, section.params, section.title) }
+            },
             contentPadding = PaddingValues(top = topPadding, bottom = miniPlayerInset + 16.dp),
             modifier = Modifier.fillMaxSize(),
             listState = listState,
