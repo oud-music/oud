@@ -10,45 +10,64 @@
 
 package com.metrolist.android.ui.screens
 
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.runtime.remember
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.metrolist.shared.model.AlbumItem
+import com.metrolist.shared.model.ArtistItem
+import com.metrolist.shared.model.BrowseItem
 import com.metrolist.shared.model.Chip
+import com.metrolist.shared.model.EpisodeItem
 import com.metrolist.shared.model.HomeSection
+import com.metrolist.shared.model.PlaylistItem
+import com.metrolist.shared.model.PodcastItem
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.YTItem
 import com.metrolist.shared.ui.components.ChipShelf
 import com.metrolist.shared.ui.components.SongListItem
 import com.metrolist.shared.ui.components.YTGridItem
+import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.screens.homeContentText
 import com.metrolist.shared.viewmodels.HomeViewModel.HomeUiState
 
 /*
- * The Oud home feed, built to the design sheet: one black, one green, section
- * headers at 24 bold, song rows 68 high with a 48 cover, two-column cards 156
- * wide. Data and playback come from the shared view model; this file only lays
- * it out.
+ * The Oud home feed, built to the approved home sheet: one black, one green, section
+ * headings at 24 bold wrapping over two lines, song rows 68 high with a 55 cover, the
+ * playing row on a dark maroon surface with a white play button, two-column cards 156 wide.
+ * Data and playback come from the shared view model; this file only lays it out.
  */
+
+// Sampled from the approved home sheet: the playing row sits on #3A1F22, not on the
+// neutral #1F1F1F the rest of the app uses.
+private val OudHomeCurrentRow = Color(0xFF3A1F22)
+private val OudSectionSubtitleColor = Color(0xFFB3B3B3)
 
 @Composable
 fun OudHome(
@@ -65,17 +84,21 @@ fun OudHome(
 ) {
     val text = homeContentText()
     val feed = uiState.data.orEmpty().ifEmpty { uiState.sections }
-    val sections =
-        feed.filter { it.items.isNotEmpty() }.ifEmpty {
-            listOfNotNull(
-                uiState.keepListening
-                    .takeIf { it.isNotEmpty() }
-                    ?.let { HomeSection(title = text.keepListening, items = it) },
-                uiState.quickPicks
-                    .takeIf { it.isNotEmpty() }
-                    ?.let { HomeSection(title = text.quickPicks, items = it) },
+    val sections = remember(feed) { oudHomeSections(feed) }
+    val fallbackSections =
+        remember(sections, uiState.keepListening, uiState.quickPicks) {
+            oudHomeSections(
+                listOfNotNull(
+                    uiState.keepListening
+                        .takeIf { it.isNotEmpty() }
+                        ?.let { HomeSection(title = text.keepListening, items = it) },
+                    uiState.quickPicks
+                        .takeIf { it.isNotEmpty() }
+                        ?.let { HomeSection(title = text.quickPicks, items = it) },
+                ),
             )
         }
+    val shown = if (sections.isNotEmpty()) sections else fallbackSections
     LazyColumn(
         state = listState,
         modifier = modifier.fillMaxWidth(),
@@ -92,14 +115,23 @@ fun OudHome(
                 )
             }
         }
-        sections.forEach { section ->
+        shown.forEach { section ->
             val songs = section.items.filterIsInstance<SongItem>()
             val asRows = songs.isNotEmpty() && songs.size == section.items.size
             item(key = "h_" + section.title) {
-                OudSectionHeader(section.title)
+                OudSectionHeader(section.title, section.subtitle)
             }
             if (asRows) {
                 items(songs, key = { "s_" + section.title + "_" + it.id }) { song ->
+                    val isCurrent = song.id == currentSongId
+                    // Oud: the playing row carries the transport instead of the menu, the
+                    // white circle the sheet draws on its left edge.
+                    val rowTrailing: (@Composable () -> Unit)? =
+                        if (isCurrent) {
+                            { OudRowPlayButton(isPlaying = isPlaying) { onItemClick(song) } }
+                        } else {
+                            null
+                        }
                     SongListItem(
                         song = song,
                         onClick = { onItemClick(song) },
@@ -109,16 +141,66 @@ fun OudHome(
                             Modifier
                                 .padding(horizontal = 16.dp)
                                 .heightIn(min = 68.dp),
-                        isCurrent = song.id == currentSongId,
-                        isPlaying = isPlaying && song.id == currentSongId,
+                        isCurrent = isCurrent,
+                        isPlaying = isPlaying && isCurrent,
                         onArtistClick = onArtistClick,
                         showThumbnail = true,
+                        currentSurface = OudHomeCurrentRow,
+                        trailingContent = rowTrailing,
                     )
                 }
             } else {
                 oudGridRows(section, onItemClick, onItemLongClick, onArtistClick)
             }
         }
+    }
+}
+
+/*
+ * Oud: the home page only shows a section if everything in it opens onto real songs.
+ * Songs play in place, albums and artists and playlists and podcasts each have their own
+ * screen in the app, and a browse card without params is the only item that lands nowhere.
+ * Sections left with nothing, and repeated sections, are dropped instead of drawn dead.
+ */
+private fun YTItem.opensRealContent(): Boolean =
+    when (this) {
+        is SongItem -> !isUnavailable
+        is AlbumItem, is ArtistItem, is PlaylistItem, is PodcastItem, is EpisodeItem -> true
+        is BrowseItem -> !params.isNullOrBlank()
+    }
+
+private fun oudHomeSections(feed: List<HomeSection>): List<HomeSection> {
+    val seen = mutableSetOf<String>()
+    return feed.mapNotNull { section ->
+        if (section.title.isBlank()) return@mapNotNull null
+        val items = section.items.filter { it.opensRealContent() }
+        if (items.isEmpty()) return@mapNotNull null
+        val key = items.joinToString(",") { it.id }
+        if (!seen.add(key)) return@mapNotNull null
+        if (items.size == section.items.size) section else section.copy(items = items)
+    }
+}
+
+@Composable
+private fun OudRowPlayButton(
+    isPlaying: Boolean,
+    onClick: () -> Unit,
+) {
+    Box(
+        modifier =
+            Modifier
+                .size(40.dp)
+                .clip(CircleShape)
+                .background(Color.White)
+                .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            imageVector = if (isPlaying) MetrolistIcons.Default.Pause else MetrolistIcons.Rounded.PlayArrow,
+            contentDescription = null,
+            tint = Color.Black,
+            modifier = Modifier.size(22.dp),
+        )
     }
 }
 
@@ -159,37 +241,33 @@ private fun LazyListScope.oudGridRows(
 }
 
 @Composable
-private fun OudSectionHeader(title: String) {
-    // Oud: a section title never gets cut with an ellipsis. It starts at 24sp and steps down
-    // to 16sp until the whole line fits, the way Spotify shrinks its section headings.
-    BoxWithConstraints(
+private fun OudSectionHeader(
+    title: String,
+    subtitle: String?,
+) {
+    // Oud: the heading wraps over two lines at full size the way the sheet draws it, instead
+    // of shrinking to fit one line.
+    Column(
         modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 8.dp),
     ) {
-        val measurer = rememberTextMeasurer()
-        val available = constraints.maxWidth
-        val size =
-            remember(title, available) {
-                var chosen = 24f
-                for (candidate in 24 downTo 16) {
-                    val measured =
-                        measurer.measure(
-                            text = title,
-                            style = TextStyle(fontSize = candidate.sp, fontWeight = FontWeight.Bold),
-                            maxLines = 1,
-                        )
-                    if (measured.size.width <= available) {
-                        chosen = candidate.toFloat()
-                        break
-                    }
-                }
-                chosen.sp
-            }
+        if (!subtitle.isNullOrBlank()) {
+            Text(
+                text = subtitle,
+                color = OudSectionSubtitleColor,
+                fontSize = 13.sp,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Spacer(Modifier.height(6.dp))
+        }
         Text(
             text = title,
             color = Color.White,
-            fontSize = size,
+            fontSize = 24.sp,
+            lineHeight = 29.sp,
             fontWeight = FontWeight.Bold,
-            maxLines = 1,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
         )
     }
 }

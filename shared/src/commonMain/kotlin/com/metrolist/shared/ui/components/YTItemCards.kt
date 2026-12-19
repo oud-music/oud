@@ -319,6 +319,8 @@ fun SongListItem(
     clickableMetadata: Boolean = true,
     showThumbnail: Boolean = false,
     showAlbum: Boolean = false,
+    // Oud: the screen can tint the playing row itself; the home sheet puts it on #3A1F22.
+    currentSurface: Color? = null,
     longClickEnabled: Boolean = true,
     enabled: Boolean = !song.isUnavailable,
 ) {
@@ -328,6 +330,7 @@ fun SongListItem(
     // square instead of leaving a gap.
     val hasArtwork = isCurrent || showThumbnail || leadingContent != null || index == null
     val colors = animateCurrentSongColors(isCurrent)
+    val rowContainer = if (isCurrent && currentSurface != null) currentSurface else colors.container
     val contentColor = colors.content
     val subtitleColor = colors.subtitle
     val linkColor = colors.link
@@ -342,7 +345,7 @@ fun SongListItem(
                 .heightIn(min = 68.dp)
                 .alpha(if (enabled) 1f else 0.38f)
                 .clip(if (isCurrent) RoundedCornerShape(8.dp) else gridCellShape())
-                .background(colors.container)
+                .background(rowContainer)
                 .focusOutline(if (isCurrent) RoundedCornerShape(8.dp) else gridCellShape())
                 .currentSongSemantics(isCurrent, isPlaying)
                 .combinedClickable(

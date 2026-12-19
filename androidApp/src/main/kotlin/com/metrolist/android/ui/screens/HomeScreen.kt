@@ -343,15 +343,8 @@ fun HomeScreen(
             homeContent()
         }
 
-        if (!isTv) {
-            HomeFloatingActions(
-                visibleState = showFloatingActions,
-                bottomInsetState = floatingActionsBottomInset,
-                onRecognizeMusic = onNavigateToRecognition,
-                onShuffle = ::shuffleHomeContent,
-                modifier = Modifier.align(Alignment.BottomEnd),
-            )
-        }
+        // Oud: the home sheet has no floating buttons over the feed, so the shuffle and
+        // recognise bubbles are gone; both actions stay reachable from search and the menu.
     }
 
     HomeItemMenu(
