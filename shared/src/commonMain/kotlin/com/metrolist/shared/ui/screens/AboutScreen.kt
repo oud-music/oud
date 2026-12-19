@@ -99,7 +99,7 @@ import org.jetbrains.compose.resources.stringResource
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AboutScreen(
-    logo: Painter,
+    logo: Painter?,
     modifier: Modifier = Modifier,
     appName: String = "",
     version: String = BuildConfig.APP_VERSION,
@@ -328,7 +328,7 @@ internal fun contributorShape(contributor: AboutContributor): Shape =
 
 @Composable
 private fun AppHeaderCard(
-    logo: Painter,
+    logo: Painter?,
     appName: String,
     version: String,
     architecture: String,
@@ -355,12 +355,15 @@ private fun AppHeaderCard(
                 color = colorScheme.primaryContainer,
                 modifier = Modifier.size(112.dp),
             ) {
-                Image(
-                    painter = logo,
-                    contentDescription = stringResource(Res.string.app_name),
-                    colorFilter = ColorFilter.tint(colorScheme.onPrimaryContainer, BlendMode.SrcIn),
-                    modifier = Modifier.padding(12.dp),
-                )
+                // Oud: no borrowed mark here. The card keeps its shape and the app name carries it.
+                logo?.let { painter ->
+                    Image(
+                        painter = painter,
+                        contentDescription = stringResource(Res.string.app_name),
+                        colorFilter = ColorFilter.tint(colorScheme.onPrimaryContainer, BlendMode.SrcIn),
+                        modifier = Modifier.padding(12.dp),
+                    )
+                }
             }
 
             Spacer(Modifier.height(16.dp))
@@ -397,7 +400,7 @@ private fun AppHeaderCard(
 }
 
 private fun Modifier.logoStripes(
-    logo: Painter,
+    logo: Painter?,
     tint: Color,
 ): Modifier =
     drawWithCache {
@@ -407,6 +410,7 @@ private fun Modifier.logoStripes(
         val colorFilter = ColorFilter.tint(tint, BlendMode.SrcIn)
         val reach = size.width + size.height
         onDrawBehind {
+            if (logo == null) return@onDrawBehind
             clipRect {
                 rotate(-45f) {
                     var row = 0

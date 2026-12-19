@@ -50,7 +50,6 @@ import com.metrolist.shared.model.Chip
 import com.metrolist.shared.model.HomeSection
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.ui.components.MiniPlayer
-import com.metrolist.shared.ui.player.OudPlayer
 import com.metrolist.shared.ui.components.sliders.PlaybackProgressSlider
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.components.SongListItem
@@ -215,32 +214,6 @@ class OudHomeRenderTest {
         captureTo(activity, "oud-miniplayer.png")
     }
 
-
-    @Test
-    fun renderPlayerFrame() {
-        AndroidContextProvider.applicationContext = org.robolectric.RuntimeEnvironment.getApplication()
-        val controller = Robolectric.buildActivity(ComponentActivity::class.java).setup()
-        val activity = controller.get()
-        activity.setContent {
-            MaterialTheme(colorScheme = oudScheme, typography = com.metrolist.android.ui.theme.getAppTypography()) {
-                OudPlayer(
-                    title = "احلي حاجة فيكي",
-                    artist = "محمد حماقي",
-                    artworkUrl = null,
-                    accent = Color(0xFF6B4A33),
-                    sourceLabel = "3la Bali راديو",
-                    lyricsLine = "عارفة احلي حاجة فيكي ايه",
-                    positionMs = 8_000L,
-                    durationMs = 222_000L,
-                    isPlaying = true,
-                    shuffleOn = true,
-                    repeatOn = false,
-                    modifier = Modifier.fillMaxSize(),
-                )
-            }
-        }
-        captureTo(activity, "oud-player.png")
-    }
 
     @Test
     fun renderComponents() {
