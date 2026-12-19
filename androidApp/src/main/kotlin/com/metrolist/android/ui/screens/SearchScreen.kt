@@ -472,7 +472,7 @@ fun SearchScreen(
                                 }
 
                                 is PodcastItem -> {
-                                    navigator.navigate(Screen.Podcast(item.id))
+                                    // Oud: no podcast screen to open.
                                 }
 
                                 is EpisodeItem -> {

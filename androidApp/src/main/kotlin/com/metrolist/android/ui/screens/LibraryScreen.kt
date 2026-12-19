@@ -502,26 +502,7 @@ fun LibraryScreen(
                             .padding(top = topPadding),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    val text = libraryContentText()
-                    ChipShelf(
-                        options = listOf(LibraryFilter.PODCASTS),
-                        selectedOption = selectedFilter,
-                        onSelectionChange = onFilterChange,
-                        label = { text.filterLabels.getValue(it) },
-                        modifier = Modifier.padding(top = 1.dp),
-                        trailingContent = {
-                            PodcastLibraryTabChips(
-                                selectedTab = selectedPodcastTab,
-                                onSelected = { selectedPodcastTab = it },
-                            )
-                        },
-                    )
-                    PodcastLibraryScreen(
-                        selectedTab = selectedPodcastTab,
-                        onNavigateToPodcast = onNavigateToPodcast,
-                        onNavigateToArtist = onNavigateToArtist,
-                        onNavigateToAutoPlaylist = onNavigateToAutoPlaylist ?: {},
-                    )
+                    // Oud: podcasts are gone, so the library has no podcast tab to draw.
                 }
             } else {
                 LibraryContent(

@@ -206,7 +206,6 @@ import com.metrolist.android.ui.screens.IntegrationsScreen
 import com.metrolist.android.ui.screens.LibraryScreen
 import com.metrolist.android.ui.screens.LoginScreen
 import com.metrolist.android.ui.screens.PlaylistScreen
-import com.metrolist.android.ui.screens.PodcastScreen
 import com.metrolist.android.ui.screens.RecognitionHistoryScreen
 import com.metrolist.android.ui.screens.RecognitionScreen
 import com.metrolist.android.ui.screens.SearchScreen
@@ -1251,7 +1250,7 @@ fun MetrolistApp(
                             }
 
                             is IncomingDestination.Podcast -> {
-                                navigator.navigate(Screen.Podcast(destination.id))
+                                // Oud: podcasts are gone, so an incoming podcast link lands nowhere.
                             }
 
                             is IncomingDestination.Playlist -> {
@@ -2493,7 +2492,7 @@ fun getEntryProvider(
                 onNavigateToAlbum = { albumId -> navigator.navigate(Screen.Album(albumId)) },
                 onNavigateToArtist = { artistId -> navigator.navigate(Screen.Artist(artistId)) },
                 onNavigateToPlaylist = { id, thumbnail -> navigator.navigate(Screen.Playlist(id, thumbnailHint = thumbnail)) },
-                onNavigateToPodcast = { podcastId -> navigator.navigate(Screen.Podcast(podcastId)) },
+                onNavigateToPodcast = {},
                 onNavigateToRecognition = { navigator.navigate(Screen.Recognition) },
                 onNavigateToWrapped = { navigator.navigate(Screen.Wrapped) },
                 onNavigateToLibrary = { filter ->
@@ -2528,7 +2527,7 @@ fun getEntryProvider(
                 onNavigateToAlbum = { albumId -> navigator.navigate(Screen.Album(albumId)) },
                 onNavigateToArtist = { artistId -> navigator.navigate(Screen.Artist(artistId)) },
                 onNavigateToPlaylist = { id, thumbnail -> navigator.navigate(Screen.Playlist(id, thumbnailHint = thumbnail)) },
-                onNavigateToPodcast = { podcastId -> navigator.navigate(Screen.Podcast(podcastId)) },
+                onNavigateToPodcast = {},
                 onNavigateToBrowse = { browseId, params, title ->
                     navigator.navigate(Screen.Browse(browseId, params, title))
                 },
@@ -2546,7 +2545,7 @@ fun getEntryProvider(
                 onNavigateToAlbum = { albumId -> navigator.navigate(Screen.Album(albumId)) },
                 onNavigateToArtist = { artistId -> navigator.navigate(Screen.Artist(artistId)) },
                 onNavigateToPlaylist = { id, thumbnail -> navigator.navigate(Screen.Playlist(id, thumbnailHint = thumbnail)) },
-                onNavigateToPodcast = { podcastId -> navigator.navigate(Screen.Podcast(podcastId)) },
+                onNavigateToPodcast = {},
                 onNavigateToBrowse = { browseId, params, title ->
                     navigator.navigate(Screen.Browse(browseId, params, title))
                 },
@@ -2561,7 +2560,7 @@ fun getEntryProvider(
                 onNavigateToAlbum = { albumId -> navigator.navigate(Screen.Album(albumId)) },
                 onNavigateToArtist = { artistId -> navigator.navigate(Screen.Artist(artistId)) },
                 onNavigateToPlaylist = { id, thumbnail -> navigator.navigate(Screen.Playlist(id, thumbnailHint = thumbnail)) },
-                onNavigateToPodcast = { podcastId -> navigator.navigate(Screen.Podcast(podcastId)) },
+                onNavigateToPodcast = {},
                 onNavigateToPlaylistImport = { navigator.navigate(Screen.PlaylistImport) },
                 onNavigateToAutoPlaylist = { type ->
                     // Keep podcast auto playlists on the Library stack so Back returns to the podcast library.
@@ -2650,7 +2649,7 @@ fun getEntryProvider(
                         navigator.navigateFrom(artist, Screen.Playlist(id, thumbnailHint = thumbnail))
                     },
                     onNavigateToArtist = { artistId -> navigator.navigateFrom(artist, Screen.Artist(artistId)) },
-                    onNavigateToPodcast = { podcastId -> navigator.navigateFrom(artist, Screen.Podcast(podcastId)) },
+                    onNavigateToPodcast = {},
                     onNavigateToBrowse = { browseId, params, title ->
                         navigator.navigateFrom(artist, Screen.Browse(browseId, params, title, artistId = artist.id))
                     },
@@ -2715,14 +2714,6 @@ fun getEntryProvider(
                     )
                 }
             }
-        }
-
-        entry<Screen.Podcast>(metadata = navTabMetadata) { podcast ->
-            PodcastScreen(
-                podcastId = podcast.id,
-                onNavigateBack = { navigator.goBack() },
-                onChannelClick = { navigator.navigate(Screen.Artist(it)) },
-            )
         }
 
         entry<Screen.AutoPlaylist>(metadata = navTabMetadata) { autoPlaylist ->
