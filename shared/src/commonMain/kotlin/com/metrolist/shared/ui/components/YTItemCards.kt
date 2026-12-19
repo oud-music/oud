@@ -1259,6 +1259,7 @@ fun ListCard(
                 title,
                 style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 17.sp),
                 fontWeight = FontWeight.Medium,
+                color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = titleModifier,
