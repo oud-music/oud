@@ -346,6 +346,24 @@ fun collectionFilterBarText(
     lock = if (includeManual) stringResource(Res.string.playlist_lock) else "",
 )
 
+/**
+ * Oud lab: one line, always on screen, saying what the phone scan actually saw. The numbers are the
+ * scan's own counters, not a guess.
+ */
+@Composable
+fun phoneScanLine(): String {
+    val kept = Settings.shared.phoneScanKept
+    val rows = Settings.shared.phoneScanRows
+    val files = Settings.shared.phoneScanFiles
+    val stored = Settings.shared.phoneScanStored
+    if (rows == 0 && files == 0) {
+        return "مسح التليفون: مفيش أرقام — قفل التطبيق وافتحه تاني"
+    }
+    val volumes = Settings.shared.phoneScanVolumes.ifEmpty { "-" }
+    return "المسح: $kept أغنية من $rows ملف صوتي · ملفات صوت في التخزين: $files · " +
+        "في المكتبة قبل المسح: ${if (stored < 0) "-" else stored} · أقراص: $volumes"
+}
+
 @Composable
 fun playlistContentText(useTrackCount: Boolean = false) =
     PlaylistContentText(

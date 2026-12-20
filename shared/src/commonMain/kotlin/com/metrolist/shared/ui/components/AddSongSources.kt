@@ -35,6 +35,7 @@ import com.metrolist.shared.model.isPodcast
 import com.metrolist.shared.model.sortedForLikedPlaylist
 import com.metrolist.shared.settings.BlockedContent
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.ui.screens.phoneScanLine
 import com.metrolist.shared.state.SongLikeState
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.first
@@ -72,6 +73,15 @@ fun AddSongSources(
         selectionRequired = true,
         contentPadding = PaddingValues(0.dp),
     )
+    // Oud lab: the scan's numbers, fixed under the tabs so they can be read at leisure.
+    if (source == AddSongSource.PHONE) {
+        Text(
+            phoneScanLine(),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+        )
+    }
     key(source) {
         if (source == AddSongSource.SEARCH) {
             searchContent()

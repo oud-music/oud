@@ -295,12 +295,16 @@ class MainActivity : ComponentActivity() {
                     .getOrDefault(PhoneMusicLibrary.ScanResult())
             Log.i(
                 "PhoneMusic",
-                "phone music rows=${result.scanned} flaggedMusic=${result.flaggedMusic} " +
-                    "audioMime=${result.audioMime} longEnough=${result.longEnough} kept=${result.kept}",
+                "phone music volumes=${result.volumes} rows=${result.scanned} " +
+                    "flaggedMusic=${result.flaggedMusic} audioMime=${result.audioMime} " +
+                    "longEnough=${result.longEnough} kept=${result.kept} filesAudio=${result.filesAudio} " +
+                    "storedBefore=${result.storedBefore} permission=${result.permission}",
             )
             withContext(Dispatchers.Main) {
                 toast(
                     when {
+                        !result.permission ->
+                            "أغاني التليفون: محتاج إذن الصوت الأول"
                         result.kept > 0 ->
                             "أغاني التليفون في المكتبة: ${result.kept} من ${result.scanned} ملف صوتي"
                         result.scanned > 0 ->

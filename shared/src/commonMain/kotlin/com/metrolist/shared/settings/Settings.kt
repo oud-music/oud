@@ -452,6 +452,14 @@ class Settings(
     // main app shows exactly the library it always had.
     var phoneLibraryEnabled by preference(false)
 
+    // Oud lab: what the last phone scan saw. On screen, because a toast vanishes before it is read
+    // and guessing from a toast has cost us rounds.
+    var phoneScanKept by preference(0)
+    var phoneScanRows by preference(0)
+    var phoneScanFiles by preference(0)
+    var phoneScanStored by preference(0)
+    var phoneScanVolumes by preference("")
+
     // Oud: the player backdrop is a gradient taken from the cover's dominant colours, the way the
     // reference does it. SOLID painted a flat dark surface behind the player.
     var playerBackgroundStyle by preference(PlayerBackgroundStyle.GRADIENT)

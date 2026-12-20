@@ -32,3 +32,5 @@ with the same key as the main app. It installs alongside the main app and never 
 - the scan no longer trusts IS_MUSIC: it accepts audio/*, drops clips under 30s and alert folders, and the toast shows kept out of scanned.
 
 - query() needs the selection args typed when the selection is null, or Kotlin picks the CancellationSignal overload.
+
+- the scan now reads every external volume, counts what each stage drops, and writes the numbers to Settings so the sheet and the phone screen show them permanently.

@@ -184,6 +184,7 @@ import com.metrolist.shared.ui.localizedErrorMessage
 import com.metrolist.shared.ui.navigation.navigationPopupSource
 import com.metrolist.shared.ui.screens.PlaylistContent
 import com.metrolist.shared.ui.screens.collectionFilterBarText
+import com.metrolist.shared.ui.screens.phoneScanLine
 import com.metrolist.shared.ui.screens.playlistContentText
 import com.metrolist.shared.ui.screens.playlistOrderControlsText
 import com.metrolist.shared.ui.selection.rememberSelectionState
@@ -953,7 +954,13 @@ fun AutoPlaylistScreen(
                     songs = displayedSongs,
                     artworkSongs = songs,
                     downloadedSongIds = downloadedSongIds,
-                    text = playlistContentText(useTrackCount = currentType in setOf("podcasts", "SE")),
+                    text =
+                        if (currentType == "phone") {
+                            // Oud lab: the scan's own numbers, where they stay readable.
+                            playlistContentText().let { base -> base.copy(songCount = { _ -> phoneScanLine() }) }
+                        } else {
+                            playlistContentText(useTrackCount = currentType in setOf("podcasts", "SE"))
+                        },
                     onPlayAll = { playDisplayed(shuffle = false) },
                     onShuffle = { playDisplayed(shuffle = true) },
                     onTrackClick = { _, index ->
