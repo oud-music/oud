@@ -38,3 +38,5 @@ with the same key as the main app. It installs alongside the main app and never 
 - a folder he picks himself is read with DocumentFile and a persistable permission, so songs show up whether or not the media scanner indexed them; the Files-table probe now says when it is refused instead of reporting zero.
 
 - the app answers ACTION_VIEW for audio files now, imports the file as a phone song and plays it in its own player.
+
+- a new optional parameter goes before the trailing song-list lambda, or every existing call site stops compiling.

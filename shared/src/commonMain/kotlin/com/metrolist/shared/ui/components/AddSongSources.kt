@@ -61,8 +61,9 @@ fun AddSongSources(
     isLocalPlaylist: Boolean,
     searchResults: List<SongItem>,
     searchContent: @Composable () -> Unit,
-    songList: @Composable (List<SongItem>) -> Unit,
+    // Kept before songList so the trailing lambda at every call site still means the song list.
     onPickPhoneFolder: (() -> Unit)? = null,
+    songList: @Composable (List<SongItem>) -> Unit,
 ) {
     var source by remember { mutableStateOf(AddSongSource.SEARCH) }
     // Reloads the list whenever a scan finishes, so a folder he just picked shows up at once.
