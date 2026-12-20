@@ -77,6 +77,7 @@ import com.metrolist.android.ui.toIncomingDestination
 import com.metrolist.android.utils.CrashHandler
 import com.metrolist.android.utils.isAndroidTv
 import com.metrolist.innertubex.extraction.TokenProvider
+import com.metrolist.shared.db.entities.toSongItem
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.settings.LibraryFilterType
 import com.metrolist.shared.settings.Settings
@@ -270,6 +271,7 @@ class MainActivity : ComponentActivity() {
                 prepareIncomingPlayback()
                 showContent()
                 readPhoneMusic()
+                openIncomingAudio(incomingIntentState.value)
             }
         }
     }
@@ -324,6 +326,43 @@ class MainActivity : ComponentActivity() {
                 )
             }
         }
+    }
+
+    /**
+     * Oud lab: another app asked us to open an audio file. It is stored as a phone song and played
+     * in our own player, so "open with" works like it does in a music app.
+     */
+    private val AUDIO_EXTENSIONS =
+        listOf("mp3", "m4a", "m4b", "aac", "opus", "ogg", "oga", "wav", "flac", "amr", "mka", "weba", "3gp", "mp4a")
+
+    private fun openIncomingAudio(intent: Intent?): Boolean {
+        if (intent == null || intent.action != Intent.ACTION_VIEW) return false
+        val uri = intent.data ?: return false
+        if (uri.scheme != "content" && uri.scheme != "file") return false
+        val declared = intent.type.orEmpty()
+        val type =
+            if (declared.isNotEmpty()) {
+                declared
+            } else {
+                runCatching { contentResolver.getType(uri) }.getOrNull().orEmpty()
+            }
+        val looksAudio =
+            type.startsWith("audio/") ||
+                (type.isEmpty() && AUDIO_EXTENSIONS.any { uri.toString().lowercase().endsWith(".$it") })
+        if (!looksAudio) return false
+        lifecycleScope.launch {
+            val song =
+                withContext(Dispatchers.IO) {
+                    val songId =
+                        PhoneFolderLibrary.importFile(this@MainActivity, get<MusicDatabase>(), uri)
+                            ?: return@withContext null
+                    get<MusicDatabase>().dao().getSongsByIds(listOf(songId)).firstOrNull()?.toSongItem()
+                } ?: return@launch
+            val connection = get<PlayerConnection>()
+            connection.ensureConnected()
+            connection.playSong(song, "")
+        }
+        return true
     }
 
     private fun toast(message: String) {
@@ -495,6 +534,7 @@ class MainActivity : ComponentActivity() {
         incomingPlaybackSong = null
         setIntent(intent)
         incomingIntentState.value = intent
+        openIncomingAudio(intent)
         lifecycleScope.launch {
             if (!awaitStartup()) return@launch
             (application as App).recovery.run { consumeDiscordCallback(intent) }

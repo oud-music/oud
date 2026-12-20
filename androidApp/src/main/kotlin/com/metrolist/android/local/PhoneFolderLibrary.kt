@@ -53,6 +53,62 @@ object PhoneFolderLibrary {
 
     fun isPicked(): Boolean = Settings.shared.phoneFolderUri.isNotEmpty()
 
+    /**
+     * Oud lab: a file another app asked us to open. It becomes a normal phone song, so it plays
+     * through the same path as everything else on the phone.
+     */
+    suspend fun importFile(
+        context: Context,
+        database: MusicDatabase,
+        uri: Uri,
+    ): String? =
+        withContext(Dispatchers.IO) {
+            val dao = database.dao()
+            val retriever = MediaMetadataRetriever()
+            val addedAt = Clock.System.now().toLocalDateTime(TimeZone.UTC)
+            try {
+                val durationMs =
+                    runCatching {
+                        retriever.setDataSource(context, uri)
+                        retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0L
+                    }.getOrDefault(0L)
+                val name =
+                    runCatching { uri.lastPathSegment }.getOrNull().orEmpty().substringAfterLast('/')
+                val artist =
+                    runCatching { retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_ARTIST) }
+                        .getOrNull()
+                        ?.trim()
+                        ?.takeIf { it.isNotEmpty() }
+                        ?: PhoneMusicLibrary.UNKNOWN_ARTIST
+                val title = name.substringBeforeLast('.').trim().ifEmpty { name.ifEmpty { "ملف صوتي" } }
+                val songId = "${PhoneMusicLibrary.ID_PREFIX}${PhoneMusicLibrary.FOLDER_MARK}$uri"
+                val artistId = "local_artist:${artist.lowercase().hashCode()}"
+                dao.upsert(
+                    SongEntity(
+                        id = songId,
+                        title = title,
+                        duration = (durationMs / 1000L).toInt(),
+                        albumId = PhoneMusicLibrary.PHONE_ALBUM_ID,
+                        albumName = PhoneMusicLibrary.UNKNOWN_ALBUM,
+                        isLocal = true,
+                        inLibrary = addedAt,
+                        dateModified = addedAt,
+                    ),
+                )
+                dao.upsert(
+                    com.metrolist.shared.db.entities.ArtistEntity(id = artistId, name = artist, isLocal = true),
+                )
+                dao.upsert(SongArtistMap(songId = songId, artistId = artistId, position = 0))
+                dao.upsert(SongAlbumMap(songId = songId, albumId = PhoneMusicLibrary.PHONE_ALBUM_ID, index = 0))
+                songId
+            } catch (e: Exception) {
+                Timber.tag(TAG).w(e, "Opening the shared file failed")
+                null
+            } finally {
+                runCatching { retriever.release() }
+            }
+        }
+
     suspend fun scan(
         context: Context,
         database: MusicDatabase,

@@ -36,3 +36,5 @@ with the same key as the main app. It installs alongside the main app and never 
 - the scan now reads every external volume, counts what each stage drops, and writes the numbers to Settings so the sheet and the phone screen show them permanently.
 
 - a folder he picks himself is read with DocumentFile and a persistable permission, so songs show up whether or not the media scanner indexed them; the Files-table probe now says when it is refused instead of reporting zero.
+
+- the app answers ACTION_VIEW for audio files now, imports the file as a phone song and plays it in its own player.
