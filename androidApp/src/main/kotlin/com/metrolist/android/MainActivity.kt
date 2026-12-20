@@ -193,6 +193,8 @@ class MainActivity : ComponentActivity() {
             recovery.report.collect { id -> if (id != null) showStartupRecovery() }
         }
         recovery.run { initializeActivity(savedInstanceState) }
+        // Oud: everything the first screen needs from onCreate has been asked for by now.
+        StartupTrace.mark("activity-onCreate-end")
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {

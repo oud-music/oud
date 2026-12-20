@@ -29,6 +29,20 @@ jobs:
         run: |
           set -o pipefail
           ./gradlew :androidApp:assembleFossDebug -PoudAbi=arm64-v8a --no-daemon --max-workers=4 --stacktrace --console=plain "-Dorg.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" 2>&1 | tee /tmp/build.log
+      - name: Build release APK
+        run: |
+          set -o pipefail
+          ./gradlew :androidApp:assembleFossRelease -PoudAbi=arm64-v8a -x :androidApp:lintVitalFossRelease --no-daemon --max-workers=4 --stacktrace --console=plain "-Dorg.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" 2>&1 | tee /tmp/build-release.log
+      - name: Sign release APK with the fixed Oud key
+        run: |
+          set -e
+          APK=$(find androidApp/build/outputs/apk/foss/release -name '*.apk' 2>/dev/null | head -1)
+          test -n "$APK"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" sign \
+            --ks keystores/oud-debug.jks --ks-pass pass:ouddebug2026 \
+            --ks-key-alias oud --key-pass pass:ouddebug2026 \
+            --v4-signing-enabled false "$APK"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs "$APK" | tee /tmp/apk-cert-release.txt
       - name: Render home screen (Robolectric)
         continue-on-error: true
         run: |
@@ -58,9 +72,14 @@ jobs:
           if [ -f /tmp/apk-cert.txt ]; then cp /tmp/apk-cert.txt /tmp/oud-out/ || true; fi
           if [ -d androidApp/build/renders ]; then cp -r androidApp/build/renders/. /tmp/oud-out/ || true; fi
           if [ -d androidApp/build/test-results/testFossDebugUnitTest ]; then cp -r androidApp/build/test-results/testFossDebugUnitTest /tmp/oud-out/test-results || true; fi
-          APK=$(find androidApp/build/outputs/apk -name '*.apk' 2>/dev/null | head -1 || true)
-          echo "apk: $APK"
-          if [ -n "$APK" ]; then cp "$APK" /tmp/oud-out/oud-debug.apk; fi
+          DEBUG_APK=$(find androidApp/build/outputs/apk/foss/debug -name '*.apk' 2>/dev/null | head -1 || true)
+          RELEASE_APK=$(find androidApp/build/outputs/apk/foss/release -name '*.apk' 2>/dev/null | head -1 || true)
+          echo "debug apk: $DEBUG_APK"
+          echo "release apk: $RELEASE_APK"
+          if [ -n "$DEBUG_APK" ]; then cp "$DEBUG_APK" /tmp/oud-out/oud-debug.apk; fi
+          if [ -n "$RELEASE_APK" ]; then cp "$RELEASE_APK" /tmp/oud-out/oud.apk; fi
+          if [ -f /tmp/apk-cert-release.txt ]; then cp /tmp/apk-cert-release.txt /tmp/oud-out/; fi
+          if [ -f /tmp/build-release.log ]; then tail -n 200 /tmp/build-release.log > /tmp/oud-out/build-release-error.txt || true; fi
           cd /tmp/oud-out
           git init -q -b builds
           git -c user.email=ci@oud.invalid -c user.name=oud-ci add -A

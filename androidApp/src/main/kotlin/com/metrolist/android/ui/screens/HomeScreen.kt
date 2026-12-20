@@ -64,6 +64,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.metrolist.android.LocalMiniPlayerBottomInset
 import com.metrolist.android.LocalStartupPresentation
+import com.metrolist.android.StartupTrace
 import com.metrolist.android.playback.LocalPlayerConnection
 import com.metrolist.android.ui.component.tabContentTopPadding
 import com.metrolist.android.ui.components.ErrorBox
@@ -148,7 +149,11 @@ fun HomeScreen(
     val context = LocalContext.current
     val uiState by viewModel.shared.uiState.collectAsStateWithLifecycle()
     val startupPresentation = LocalStartupPresentation.current
-    SideEffect { startupPresentation?.homeCacheReady = !uiState.isRestoringCache }
+    SideEffect {
+        startupPresentation?.homeCacheReady = !uiState.isRestoringCache
+        // Oud: the library is on screen with its stored snapshot, not waiting on the network.
+        if (!uiState.isRestoringCache) StartupTrace.mark("library-ready")
+    }
     val playerConnection = LocalPlayerConnection.current
     val currentSong = playerConnection?.currentSong?.collectAsStateWithLifecycle() ?: remember { mutableStateOf(null) }
     val isPlaying = playerConnection?.isPlaying?.collectAsStateWithLifecycle() ?: remember { mutableStateOf(false) }

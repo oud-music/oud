@@ -68,7 +68,6 @@ import com.metrolist.shared.api.lastfm.LastFM
 import com.metrolist.shared.api.lastfm.LastFmGalleryBrowser
 import com.metrolist.shared.auth.AuthManager
 import com.metrolist.shared.db.MusicDatabase
-import com.metrolist.shared.db.checkAndroidDatabaseVersion
 import com.metrolist.shared.discord.DiscordRpcManager
 import com.metrolist.shared.discord.DiscordTokenStore
 import com.metrolist.shared.discord.observeDiscordInitialization
@@ -178,6 +177,7 @@ class App :
     @OptIn(ExperimentalResourceApi::class)
     override fun onCreate() {
         super.onCreate()
+        StartupTrace.mark("process-start")
         Timber.plant(AppFailureTree())
         instance = this
         AndroidContextProvider.applicationContext = applicationContext
@@ -185,6 +185,8 @@ class App :
         if (processName == packageName) {
             Settings.shared.hasCanvasToggle = true
             recovery.run { initializeMainProcess() }
+            // Oud: onCreate is done here, whether the startup work suspended above or not.
+            StartupTrace.mark("application-onCreate-end")
             return
         }
         setResourceReaderAndroidContext(applicationContext)
@@ -198,12 +200,15 @@ class App :
     private fun initializeMainProcess() {
         setResourceReaderAndroidContext(applicationContext)
         val appStart = SystemClock.elapsedRealtime()
-        val hasPendingRestore = BackupRestoreManager.hasPendingRestore(this)
-        restoringBackup = hasPendingRestore
+        // Oud: hasPendingRestore reads the disk. It used to do that on the main thread before the
+        // first frame; now the coroutine does it off the main thread and comes straight back.
+        var hasPendingRestore = false
         CoroutineScope(Dispatchers.Main.immediate).launch(start = CoroutineStart.UNDISPATCHED) {
             try {
                 startup.initialize(
                     restore = {
+                        hasPendingRestore = withContext(Dispatchers.IO) { BackupRestoreManager.hasPendingRestore(this@App) }
+                        restoringBackup = hasPendingRestore
                         if (hasPendingRestore) {
                             withContext(Dispatchers.IO) { BackupRestoreManager.applyPendingRestore(this@App) }
                             Settings.shared.androidLastStorageAudit = 0L
@@ -341,8 +346,8 @@ class App :
             stepStart = now
         }
 
-        checkAndroidDatabaseVersion(this)
-        step("database-version")
+        // Oud: the version check lives in getDatabaseBuilder, which runs on the database's own
+        // background context. Opening song.db on the main thread here bought nothing.
         AppLocale.sync(this)
         step("locale")
         legacyInstallMigration = LegacyInstallMigration(this)
@@ -351,7 +356,6 @@ class App :
         onboardingManager = OnboardingManager(this, hadLegacyInstallationAtStartup)
         applyTvContinuePlaybackDefault()
         if (hadLegacyInstallationAtStartup) Settings.shared.migrateLegacyV13AccountSettings()
-        setPlaybackServicesEnabled(onboardingManager.isComplete)
         step("onboarding")
         migrateTelemetryConsent()
         migrateCleartextIntegrations()
@@ -379,6 +383,13 @@ class App :
         }
         step("koin")
         Timber.tag(TAG).d("Koin init complete elapsed=%dms", SystemClock.elapsedRealtime() - koinStart)
+
+        // Oud: enabling the playback services is two PackageManager binder calls, and the first
+        // frame needs neither of them. They run behind it.
+        get<CoroutineScope>().launch(Dispatchers.IO) {
+            runCatching { setPlaybackServicesEnabled(onboardingManager.isComplete) }
+                .onFailure { Timber.tag(TAG).w(it, "Playback service toggle failed") }
+        }
 
         // Oud: none of this is needed to draw the first frame.
         get<CoroutineScope>().launch(Dispatchers.IO) {
