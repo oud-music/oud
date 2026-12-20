@@ -6,3 +6,5 @@ This folder only exists to mark a build that belongs to the lab app. Touching it
 The lab app is the same source tree built with `-PoudLab=true`: its own applicationId
 (`com.oud.lab`), its own label (عود تجريبي) and its own version line (`0.0.lab.<sha>`), signed
 with the same key as the main app. It installs alongside the main app and never over it.
+
+- the phone library now also files every phone song under one album named على الجهاز, so the source is visible in the library.

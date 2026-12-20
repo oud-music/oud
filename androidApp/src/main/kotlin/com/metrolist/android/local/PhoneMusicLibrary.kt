@@ -16,7 +16,9 @@ import android.os.Build
 import android.provider.MediaStore
 import androidx.core.content.ContextCompat
 import com.metrolist.shared.db.MusicDatabase
+import com.metrolist.shared.db.entities.AlbumEntity
 import com.metrolist.shared.db.entities.ArtistEntity
+import com.metrolist.shared.db.entities.SongAlbumMap
 import com.metrolist.shared.db.entities.SongArtistMap
 import com.metrolist.shared.db.entities.SongEntity
 import com.metrolist.shared.youtube.playback.PlaybackResource
@@ -33,6 +35,9 @@ object PhoneMusicLibrary {
 
     const val UNKNOWN_ARTIST = "فنان غير معروف"
     const val UNKNOWN_ALBUM = "على الجهاز"
+
+    /** The one album that holds every phone song, so the library can point at its source. */
+    const val PHONE_ALBUM_ID = "local_album:phone"
 
     private const val TAG = "PhoneMusic"
 
@@ -65,10 +70,9 @@ object PhoneMusicLibrary {
                     MediaStore.Audio.Media._ID,
                     MediaStore.Audio.Media.TITLE,
                     MediaStore.Audio.Media.ARTIST,
-                    MediaStore.Audio.Media.ALBUM,
                     MediaStore.Audio.Media.DURATION,
                 )
-            var count = 0
+            val found = mutableListOf<Triple<String, String, Int>>()
             runCatching {
                 context.contentResolver
                     .query(
@@ -81,7 +85,6 @@ object PhoneMusicLibrary {
                         val idColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media._ID)
                         val titleColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.TITLE)
                         val artistColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.ARTIST)
-                        val albumColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.ALBUM)
                         val durationColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.DURATION)
                         while (cursor.moveToNext()) {
                             val mediaId = cursor.getLong(idColumn)
@@ -93,12 +96,6 @@ object PhoneMusicLibrary {
                                     ?.trim()
                                     ?.takeIf { it.isNotEmpty() && it != "<unknown>" }
                                     ?: UNKNOWN_ARTIST
-                            val album =
-                                cursor
-                                    .getString(albumColumn)
-                                    ?.trim()
-                                    ?.takeIf { it.isNotEmpty() && it != "<unknown>" }
-                                    ?: UNKNOWN_ALBUM
                             val durationSeconds = (cursor.getLong(durationColumn) / 1000L).toInt()
                             val songId = "$ID_PREFIX$mediaId"
                             val artistId = "local_artist:${artist.lowercase().hashCode()}"
@@ -107,7 +104,8 @@ object PhoneMusicLibrary {
                                     id = songId,
                                     title = title,
                                     duration = durationSeconds,
-                                    albumName = album,
+                                    albumId = PHONE_ALBUM_ID,
+                                    albumName = UNKNOWN_ALBUM,
                                     isLocal = true,
                                     inLibrary = addedAt,
                                     dateModified = addedAt,
@@ -115,12 +113,30 @@ object PhoneMusicLibrary {
                             )
                             dao.upsert(ArtistEntity(id = artistId, name = artist, isLocal = true))
                             dao.upsert(SongArtistMap(songId = songId, artistId = artistId, position = 0))
-                            count++
+                            dao.upsert(SongAlbumMap(songId = songId, albumId = PHONE_ALBUM_ID, index = found.size))
+                            found += Triple(songId, title, durationSeconds)
                         }
                     }
             }.onFailure { Timber.tag(TAG).w(it, "Reading the phone's music failed") }
-            Timber.tag(TAG).d("phone music scanned songs=%d", count)
-            count
+
+            // One album that holds the phone's songs, so the library says where they came from and
+            // has a place that lists only them.
+            if (found.isNotEmpty()) {
+                runCatching {
+                    dao.upsert(
+                        AlbumEntity(
+                            id = PHONE_ALBUM_ID,
+                            title = UNKNOWN_ALBUM,
+                            songCount = found.size,
+                            duration = found.sumOf { it.third },
+                            isLocal = true,
+                            inLibrary = addedAt,
+                        ),
+                    )
+                }.onFailure { Timber.tag(TAG).w(it, "Writing the phone album failed") }
+            }
+            Timber.tag(TAG).d("phone music scanned songs=%d", found.size)
+            found.size
         }
 
     /** The playback resource for a phone file, or null when the id is not one of ours. */
