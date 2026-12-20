@@ -66,6 +66,7 @@ import com.metrolist.android.playback.prefetchIncomingAudio
 import com.metrolist.android.playback.resolveIncomingPlaybackSong
 import com.metrolist.android.playback.toAndroidContentHints
 import androidx.activity.result.contract.ActivityResultContracts
+import com.metrolist.android.local.PhoneArtworkEnricher
 import com.metrolist.android.local.PhoneFolderLibrary
 import com.metrolist.android.local.PhoneMusicLibrary
 import com.metrolist.shared.db.MusicDatabase
@@ -303,6 +304,16 @@ class MainActivity : ComponentActivity() {
                     .onFailure { Log.w("PhoneFolder", "Phone folder scan failed", it) }
                     .getOrDefault(0)
             runCatching { PhoneMusicLibrary.refreshAlbum(get<MusicDatabase>()) }
+            // Covers and lyrics for the phone's songs, off the first frame and off the scan's path.
+            lifecycleScope.launch(Dispatchers.IO) {
+                runCatching {
+                    PhoneArtworkEnricher.enrich(
+                        context = this@MainActivity,
+                        database = get<MusicDatabase>(),
+                        lyricsRepository = runCatching { get<com.metrolist.shared.repository.LyricsRepository>() }.getOrNull(),
+                    )
+                }.onFailure { Log.w("PhoneArtwork", "Phone artwork and lyrics failed", it) }
+            }
             Log.i(
                 "PhoneMusic",
                 "phone music volumes=${result.volumes} rows=${result.scanned} " +

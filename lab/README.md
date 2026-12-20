@@ -40,3 +40,5 @@ with the same key as the main app. It installs alongside the main app and never 
 - the app answers ACTION_VIEW for audio files now, imports the file as a phone song and plays it in its own player.
 
 - a new optional parameter goes before the trailing song-list lambda, or every existing call site stops compiling.
+
+- phone songs get their cover from the file first, then from the same thumbnail source as online tracks, saved on disk; lyrics come from the same providers and are cached.
