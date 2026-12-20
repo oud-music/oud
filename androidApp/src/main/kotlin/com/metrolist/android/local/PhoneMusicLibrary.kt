@@ -97,6 +97,7 @@ object PhoneMusicLibrary {
                         // Oud lab: no IS_MUSIC filter here. Downloaded MP3s and forwarded audio are
                         // routinely stored with the flag at 0, and that flag alone hid his library.
                         null,
+                        null as Array<String>?,
                         "${MediaStore.Audio.Media.TITLE} COLLATE NOCASE ASC",
                     )?.use { cursor ->
                         val idColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media._ID)
