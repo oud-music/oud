@@ -9,6 +9,7 @@ import android.os.Bundle
 import android.os.SystemClock
 import android.os.Trace
 import android.util.Log
+import android.widget.Toast
 import android.view.ViewTreeObserver
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -96,6 +97,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.koin.android.ext.android.get
 import java.util.UUID
 import kotlin.time.Duration.Companion.milliseconds
@@ -276,6 +278,9 @@ class MainActivity : ComponentActivity() {
         if (PhoneMusicLibrary.hasPermission(this)) {
             scanPhoneMusic()
         } else {
+            // Oud lab: say it out loud. A missing permission used to look exactly like a missing
+            // feature, and guessing from the outside is what this line exists to stop.
+            toast(getString(R.string.phone_music_no_permission))
             runCatching { audioPermissionRequest.launch(PhoneMusicLibrary.requiredPermission()) }
                 .onFailure { (application as App).recovery.capture(it) }
         }
@@ -288,7 +293,20 @@ class MainActivity : ComponentActivity() {
                     .onFailure { Log.w("PhoneMusic", "Phone music scan failed", it) }
                     .getOrDefault(0)
             Log.i("PhoneMusic", "phone music in the library: $count")
+            withContext(Dispatchers.Main) {
+                toast(
+                    if (count > 0) {
+                        getString(R.string.phone_music_found, count)
+                    } else {
+                        getString(R.string.phone_music_none)
+                    },
+                )
+            }
         }
+    }
+
+    private fun toast(message: String) {
+        Toast.makeText(this, message, Toast.LENGTH_LONG).show()
     }
 
     private fun prepareIncomingPlayback() {
