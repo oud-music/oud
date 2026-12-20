@@ -1,0 +1,400 @@
+Build cache key for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/9.9.3/transforms/8b2e66f16b0b4386dd0729dd12a8245b/transformed/annotation-1.0.1-api.jar is bbfd75c496adc4def8af5a37e37170c2
+Stored cache entry for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/9.9.3/transforms/8b2e66f16b0b4386dd0729dd12a8245b/transformed/annotation-1.0.1-api.jar with cache key bbfd75c496adc4def8af5a37e37170c2
+Build cache key for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/junit/junit/4.13.2/8ac9e16d933b6fb43bc7f576336b8f4d7eb5ba12/junit-4.13.2.jar is c31054a1471263e2576594c58b15987f
+Stored cache entry for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/junit/junit/4.13.2/8ac9e16d933b6fb43bc7f576336b8f4d7eb5ba12/junit-4.13.2.jar with cache key c31054a1471263e2576594c58b15987f
+Build cache key for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/junit/4.18.1/66ce437b976f1cb5cd607118a02373529bc80fc/junit-4.18.1.jar is db9c319d6d12b6c29f415342fe00c96b
+Stored cache entry for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/junit/4.18.1/66ce437b976f1cb5cd607118a02373529bc80fc/junit-4.18.1.jar with cache key db9c319d6d12b6c29f415342fe00c96b
+Build cache key for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/resources/4.18.1/399feeb84901513a07ba5a7c97c2cabc7c58692e/resources-4.18.1.jar is c3c0e63849197def48016b00c948290e
+Stored cache entry for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/resources/4.18.1/399feeb84901513a07ba5a7c97c2cabc7c58692e/resources-4.18.1.jar with cache key c3c0e63849197def48016b00c948290e
+Build cache key for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/sandbox/4.18.1/872b711eea20ddd04bb5b1e66d7d5f2fba703f1b/sandbox-4.18.1.jar is 5df60d2116aa98ce9125f93e4ba4fd4c
+Stored cache entry for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/sandbox/4.18.1/872b711eea20ddd04bb5b1e66d7d5f2fba703f1b/sandbox-4.18.1.jar with cache key 5df60d2116aa98ce9125f93e4ba4fd4c
+Build cache key for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/utils-reflector/4.18.1/f91dc2674aad0847e655e4d4856f7f5e1960fa6e/utils-reflector-4.18.1.jar is 67381ed9eae9812621173f058bfeffeb
+Stored cache entry for ClasspathEntrySnapshotTransform: /home/runner/work/oud/oud/androidApp/build/intermediates/compile_app_classes_jar/fossDebug/bundleFossDebugClassesToCompileJar/classes.jar with cache key ba526dfa82cd26a81d5ea68ec2114155
+Build cache key for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/plugins-maven-dependency-resolver/4.18.1/a300c76f1ac7423d9198f1929bb494f578185fe3/plugins-maven-dependency-resolver-4.18.1.jar is c2a3a90e792ced347ef7a81407d18214
+Stored cache entry for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/utils-reflector/4.18.1/f91dc2674aad0847e655e4d4856f7f5e1960fa6e/utils-reflector-4.18.1.jar with cache key 67381ed9eae9812621173f058bfeffeb
+Build cache key for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/nativeruntime/4.18.1/f062b34631df930797eb25e1c69547246ea85f6d/nativeruntime-4.18.1.jar is eb33e8c7f2f431cc4d79e7a3594f53dc
+Stored cache entry for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/plugins-maven-dependency-resolver/4.18.1/a300c76f1ac7423d9198f1929bb494f578185fe3/plugins-maven-dependency-resolver-4.18.1.jar with cache key c2a3a90e792ced347ef7a81407d18214
+Build cache key for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/shadowapi/4.18.1/9286c5deb7e1032be293c1502c63bd6b6fa66eb6/shadowapi-4.18.1.jar is 7160f396d1fc28bd3c138f88d8706e44
+Stored cache entry for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/nativeruntime/4.18.1/f062b34631df930797eb25e1c69547246ea85f6d/nativeruntime-4.18.1.jar with cache key eb33e8c7f2f431cc4d79e7a3594f53dc
+Build cache key for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/utils/4.18.1/578ddad75cd792d631bec0bbef76bf11851dcdba/utils-4.18.1.jar is 72cec1b75c43551cf329d5da2f1eb055
+Stored cache entry for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/shadowapi/4.18.1/9286c5deb7e1032be293c1502c63bd6b6fa66eb6/shadowapi-4.18.1.jar with cache key 7160f396d1fc28bd3c138f88d8706e44
+Build cache key for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/pluginapi/4.18.1/5e58d90330f4d18f8c4c534541470d63b176f33a/pluginapi-4.18.1.jar is 4df0c25802a4ee5ef26062f5ee94df4e
+Stored cache entry for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/utils/4.18.1/578ddad75cd792d631bec0bbef76bf11851dcdba/utils-4.18.1.jar with cache key 72cec1b75c43551cf329d5da2f1eb055
+Build cache key for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/annotations/4.18.1/4dd89c385fe98cf05936e8748a75d0cc07fef852/annotations-4.18.1.jar is 706122aecb150d39e97e13223b97f836
+Stored cache entry for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/annotations/4.18.1/4dd89c385fe98cf05936e8748a75d0cc07fef852/annotations-4.18.1.jar with cache key 706122aecb150d39e97e13223b97f836
+Stored cache entry for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/pluginapi/4.18.1/5e58d90330f4d18f8c4c534541470d63b176f33a/pluginapi-4.18.1.jar with cache key 4df0c25802a4ee5ef26062f5ee94df4e
+Build cache key for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.jspecify/jspecify/1.0.1/3d60fd98eb8ade73004f4195c37b6317e02cf3d7/jspecify-1.0.1.jar is 1ea1ebcef4bd14ae6ca225be34e139f7
+Build cache key for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/guava/33.7.2-jre/e601df8fa35293ad4fa7c6ec4522152d304eb41/guava-33.7.2-android.jar is cc520e50502e726149a1e8f8055b93a7
+Stored cache entry for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.jspecify/jspecify/1.0.1/3d60fd98eb8ade73004f4195c37b6317e02cf3d7/jspecify-1.0.1.jar with cache key 1ea1ebcef4bd14ae6ca225be34e139f7
+Build cache key for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.hamcrest/hamcrest-core/1.3/42a25dc3219429f0e5d060061f71acb49bf010a0/hamcrest-core-1.3.jar is 8eabea23604b6b57fc577a950444a494
+Stored cache entry for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.hamcrest/hamcrest-core/1.3/42a25dc3219429f0e5d060061f71acb49bf010a0/hamcrest-core-1.3.jar with cache key 8eabea23604b6b57fc577a950444a494
+Build cache key for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/javax.inject/javax.inject/1/6975da39a7040257bd51d21a231b76c915872d38/javax.inject-1.jar is df81e2300069cb9d17da2582b51ed023
+Stored cache entry for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/javax.inject/javax.inject/1/6975da39a7040257bd51d21a231b76c915872d38/javax.inject-1.jar with cache key df81e2300069cb9d17da2582b51ed023
+Build cache key for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/javax.annotation/javax.annotation-api/1.3.2/934c04d3cfef185a8008e7bf34331b79730a9d43/javax.annotation-api-1.3.2.jar is 1e41d5fe42576ef5c6b0230e437851c5
+Stored cache entry for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/javax.annotation/javax.annotation-api/1.3.2/934c04d3cfef185a8008e7bf34331b79730a9d43/javax.annotation-api-1.3.2.jar with cache key 1e41d5fe42576ef5c6b0230e437851c5
+Stored cache entry for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/shadows-framework/4.18.1/cbe29cf8e1b0a9f1068f31f4e64923f9c7694733/shadows-framework-4.18.1.jar with cache key 0aaf43a38a0e7f452342d5aff59bb703
+Build cache key for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.bouncycastle/bcprov-jdk18on/1.86/830c8467bed8e4c1148262386b09fc42aedcf262/bcprov-jdk18on-1.86.jar is 0502b236ea428ba35d495fcc5060f961
+Build cache key for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/failureaccess/1.0.3/aeaffd00d57023a2c947393ed251f0354f0985fc/failureaccess-1.0.3.jar is ec4cec9269eeaba316df83d7c1ce5d89
+Stored cache entry for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/guava/33.7.2-jre/e601df8fa35293ad4fa7c6ec4522152d304eb41/guava-33.7.2-android.jar with cache key cc520e50502e726149a1e8f8055b93a7
+Build cache key for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.code.findbugs/jsr305/2.0.2/516c03b21d50a644d538de0f0369c620989cd8f0/jsr305-2.0.2.jar is dcb860b166d59af28c3b98d2a905f500
+Stored cache entry for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/failureaccess/1.0.3/aeaffd00d57023a2c947393ed251f0354f0985fc/failureaccess-1.0.3.jar with cache key ec4cec9269eeaba316df83d7c1ce5d89
+Build cache key for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.50.0/74ba43e49ab1184d41634af2ef0047e82c4064b0/error_prone_annotations-2.50.0.jar is f0f3f7f5103d47c45f42f546f7146653
+Stored cache entry for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.code.findbugs/jsr305/2.0.2/516c03b21d50a644d538de0f0369c620989cd8f0/jsr305-2.0.2.jar with cache key dcb860b166d59af28c3b98d2a905f500
+Build cache key for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.j2objc/j2objc-annotations/3.1/a892ca9507839bbdb900d64310ac98256cab992f/j2objc-annotations-3.1.jar is 87c1c10170f60007b136580e26e1f64c
+Stored cache entry for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.50.0/74ba43e49ab1184d41634af2ef0047e82c4064b0/error_prone_annotations-2.50.0.jar with cache key f0f3f7f5103d47c45f42f546f7146653
+Stored cache entry for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.j2objc/j2objc-annotations/3.1/a892ca9507839bbdb900d64310ac98256cab992f/j2objc-annotations-3.1.jar with cache key 87c1c10170f60007b136580e26e1f64c
+Build cache key for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.auto.value/auto-value-annotations/1.11.1/3493561c5809b92f9e5f54f48ecfe9682ba6cbbe/auto-value-annotations-1.11.1.jar is 8a7e47f67c97dca7bb934744f4a204f4
+Build cache key for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-commons/9.11.1/3707c04c3f7197c3d1d8dbc728b791a58809a59e/asm-commons-9.11.1.jar is 7497551426efb02c9e70bbc035f6a24c
+Stored cache entry for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.auto.value/auto-value-annotations/1.11.1/3493561c5809b92f9e5f54f48ecfe9682ba6cbbe/auto-value-annotations-1.11.1.jar with cache key 8a7e47f67c97dca7bb934744f4a204f4
+Build cache key for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-tree/9.11.1/ad2b01f445d65aa84cb65900d1c848d121843986/asm-tree-9.11.1.jar is 441a96a8a090f892d709117433e692c7
+Stored cache entry for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-commons/9.11.1/3707c04c3f7197c3d1d8dbc728b791a58809a59e/asm-commons-9.11.1.jar with cache key 7497551426efb02c9e70bbc035f6a24c
+Build cache key for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm/9.11.1/edb29aa0c2da2918ce338fb7b218c21ea138dde2/asm-9.11.1.jar is fb6266c199edf46f53666a3daadf7540
+Stored cache entry for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-tree/9.11.1/ad2b01f445d65aa84cb65900d1c848d121843986/asm-tree-9.11.1.jar with cache key 441a96a8a090f892d709117433e692c7
+Build cache key for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.almworks.sqlite4java/sqlite4java/1.0.392/d6234e08ff4e1607ff5321da2579571f05ff778d/sqlite4java-1.0.392.jar is 2213af3701df7b5711767c0628d7f3ac
+Stored cache entry for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.almworks.sqlite4java/sqlite4java/1.0.392/d6234e08ff4e1607ff5321da2579571f05ff778d/sqlite4java-1.0.392.jar with cache key 2213af3701df7b5711767c0628d7f3ac
+Stored cache entry for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm/9.11.1/edb29aa0c2da2918ce338fb7b218c21ea138dde2/asm-9.11.1.jar with cache key fb6266c199edf46f53666a3daadf7540
+Build cache key for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.ibm.icu/icu4j/79.1/e9625cd26b59e7929978f649d0e7152a99a3de35/icu4j-79.1.jar is e2d2f69ad8d3655308d26b1096c47612
+Stored cache entry for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.bouncycastle/bcprov-jdk18on/1.86/830c8467bed8e4c1148262386b09fc42aedcf262/bcprov-jdk18on-1.86.jar with cache key 0502b236ea428ba35d495fcc5060f961
+Stored cache entry for ClasspathEntrySnapshotTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.ibm.icu/icu4j/79.1/e9625cd26b59e7929978f649d0e7152a99a3de35/icu4j-79.1.jar with cache key e2d2f69ad8d3655308d26b1096c47612
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFoss/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFoss/kotlin', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testDebug/kotlin', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFossDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFossDebug/kotlin', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFoss/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFossDebug/java', not found
+Custom actions are attached to task ':androidApp:compileFossDebugUnitTestKotlin'.
+Build cache key for task ':androidApp:compileFossDebugUnitTestKotlin' is 7a509646d1949ee17dee86b6d56ed038
+Task ':androidApp:compileFossDebugUnitTestKotlin' is not up-to-date because:
+  No history is available.
+The input changes require a full rebuild for incremental task ':androidApp:compileFossDebugUnitTestKotlin'.
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFoss/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFoss/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFoss/kotlin', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFoss/kotlin', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testDebug/kotlin', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testDebug/kotlin', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFossDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFossDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFossDebug/kotlin', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFossDebug/kotlin', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFoss/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFoss/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFossDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFossDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFoss/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFoss/kotlin', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testDebug/kotlin', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFossDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFossDebug/kotlin', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFoss/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFossDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFoss/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFoss/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFoss/kotlin', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFoss/kotlin', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testDebug/kotlin', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testDebug/kotlin', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFossDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFossDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFossDebug/kotlin', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFossDebug/kotlin', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFoss/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFoss/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFossDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFossDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFoss/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFoss/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFoss/kotlin', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFoss/kotlin', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testDebug/kotlin', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testDebug/kotlin', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFossDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFossDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFossDebug/kotlin', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFossDebug/kotlin', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFoss/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFoss/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFossDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFossDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFoss/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFoss/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFoss/kotlin', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFoss/kotlin', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testDebug/kotlin', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testDebug/kotlin', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFossDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFossDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFossDebug/kotlin', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFossDebug/kotlin', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFoss/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFoss/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFossDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFossDebug/java', not found
+Kotlin source files: /home/runner/work/oud/oud/androidApp/src/test/kotlin/com/metrolist/android/onboarding/LegacyInstallMigrationTest.kt, /home/runner/work/oud/oud/androidApp/src/test/kotlin/com/metrolist/android/onboarding/LegacyMigrationRecoveryTest.kt, /home/runner/work/oud/oud/androidApp/src/test/kotlin/com/metrolist/android/OudStartupTest.kt, /home/runner/work/oud/oud/androidApp/src/test/kotlin/com/metrolist/android/ui/screens/OudMenuRenderTest.kt, /home/runner/work/oud/oud/androidApp/src/test/kotlin/com/metrolist/android/ui/screens/OudLibraryRenderTest.kt, /home/runner/work/oud/oud/androidApp/src/test/kotlin/com/metrolist/android/ui/screens/OudIconsRenderTest.kt, /home/runner/work/oud/oud/androidApp/src/test/kotlin/com/metrolist/android/ui/screens/OudPlaylistRenderTest.kt, /home/runner/work/oud/oud/androidApp/src/test/kotlin/com/metrolist/android/ui/screens/OudHomeRenderTest.kt, /home/runner/work/oud/oud/androidApp/src/test/kotlin/com/metrolist/android/ui/screens/settings/OudBackupRestoreRenderTest.kt, /home/runner/work/oud/oud/androidApp/src/test/kotlin/com/metrolist/android/ui/screens/OudSearchRenderTest.kt, /home/runner/work/oud/oud/androidApp/src/test/kotlin/com/metrolist/android/playback/LegacyDownloadImportTest.kt, /home/runner/work/oud/oud/androidApp/src/test/kotlin/com/metrolist/android/playback/PendingQueueRestorePositionTest.kt, /home/runner/work/oud/oud/androidApp/src/test/kotlin/com/metrolist/android/playback/AudioCacheCorruptionTest.kt, /home/runner/work/oud/oud/androidApp/src/test/kotlin/com/metrolist/android/playback/M4aMetadataTest.kt, /home/runner/work/oud/oud/androidApp/src/test/kotlin/com/metrolist/android/playback/SharedCacheWebmTest.kt, /home/runner/work/oud/oud/androidApp/src/test/kotlin/com/metrolist/android/db/DatabaseTestSql.kt, /home/runner/work/oud/oud/androidApp/src/test/kotlin/com/metrolist/android/backup/ConcurrentBackupExportTest.kt, /home/runner/work/oud/oud/androidApp/src/test/kotlin/com/metrolist/android/backup/RoomDatabaseSnapshotTest.kt, /home/runner/work/oud/oud/androidApp/src/test/kotlin/com/metrolist/android/backup/BackupStagingCleanupTest.kt, /home/runner/work/oud/oud/androidApp/src/test/kotlin/com/metrolist/android/backup/PendingRestoreTest.kt
+Java source files: /home/runner/work/oud/oud/androidApp/src/test/java/android/util/SparseBooleanArray.java
+Script source files: 
+Script file extensions: 
+Using Kotlin/JVM incremental compilation
+[KOTLIN] Kotlin compilation 'jdkHome' argument: /usr/lib/jvm/temurin-25-jdk-amd64
+
+Resolve mutations for :androidApp:bundleFossDebugClassesToRuntimeJar (Thread[#82,Execution worker Thread 2,5,main]) started.
+:androidApp:bundleFossDebugClassesToRuntimeJar (Thread[#82,Execution worker Thread 2,5,main]) started.
+
+> Task :androidApp:bundleFossDebugClassesToRuntimeJar
+Caching disabled for task ':androidApp:bundleFossDebugClassesToRuntimeJar' because:
+  Caching has been disabled for the task
+Task ':androidApp:bundleFossDebugClassesToRuntimeJar' is not up-to-date because:
+  No history is available.
+work action resolve classes.jar (project ':androidApp') (Thread[#82,Execution worker Thread 2,5,main]) started.
+
+> Task :androidApp:compileFossDebugUnitTestKotlin
+i: Non-incremental compilation will be performed: Unknown inputs changes
+i: Finished executing kotlin compiler using IN_PROCESS strategy
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'fun createComposeRule(effectContext: CoroutineContext = ...): ComposeContentTestRule' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+    Location: /home/runner/work/oud/oud/androidApp/src/test/kotlin/com/metrolist/android/ui/screens/OudLibraryRenderTest.kt:49
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'fun createComposeRule(effectContext: CoroutineContext = ...): ComposeContentTestRule' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+    Location: /home/runner/work/oud/oud/androidApp/src/test/kotlin/com/metrolist/android/ui/screens/OudMenuRenderTest.kt:45
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'fun createComposeRule(effectContext: CoroutineContext = ...): ComposeContentTestRule' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+    Location: /home/runner/work/oud/oud/androidApp/src/test/kotlin/com/metrolist/android/ui/screens/OudPlaylistRenderTest.kt:41
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'fun createComposeRule(effectContext: CoroutineContext = ...): ComposeContentTestRule' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+    Location: /home/runner/work/oud/oud/androidApp/src/test/kotlin/com/metrolist/android/ui/screens/OudSearchRenderTest.kt:41
+Stored cache entry for task ':androidApp:compileFossDebugUnitTestKotlin' with cache key 7a509646d1949ee17dee86b6d56ed038
+Resolve mutations for :androidApp:compileFossDebugUnitTestJavaWithJavac (Thread[#81,Execution worker,5,main]) started.
+:androidApp:compileFossDebugUnitTestJavaWithJavac (Thread[#81,Execution worker,5,main]) started.
+
+> Task :androidApp:compileFossDebugUnitTestJavaWithJavac
+Custom actions are attached to task ':androidApp:compileFossDebugUnitTestJavaWithJavac'.
+Build cache key for task ':androidApp:compileFossDebugUnitTestJavaWithJavac' is b8e4639a53e1bc136d99da4ff0fbd5ff
+Task ':androidApp:compileFossDebugUnitTestJavaWithJavac' is not up-to-date because:
+  No history is available.
+The input changes require a full rebuild for incremental task ':androidApp:compileFossDebugUnitTestJavaWithJavac'.
+Compilation mode: in-process compilation
+Full recompilation is required because no incremental change information is available. This is usually caused by clean builds or changing compiler arguments.
+Compiling with toolchain '/usr/lib/jvm/temurin-25-jdk-amd64'.
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFoss/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testDebug/java', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFossDebug/java', not found
+Compiling with JDK Java compiler API.
+Class dependency analysis for incremental compilation took 0.005 secs.
+Created classpath snapshot for incremental compilation in 3.185 secs.
+Stored cache entry for task ':androidApp:compileFossDebugUnitTestJavaWithJavac' with cache key b8e4639a53e1bc136d99da4ff0fbd5ff
+Resolve mutations for :androidApp:compressFossDebugUnitTestJavaRes (Thread[#82,Execution worker Thread 2,5,main]) started.
+:androidApp:compressFossDebugUnitTestJavaRes (Thread[#82,Execution worker Thread 2,5,main]) started.
+
+> Task :androidApp:compressFossDebugUnitTestJavaRes
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFoss/resources', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testDebug/resources', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFossDebug/resources', not found
+Build cache key for task ':androidApp:compressFossDebugUnitTestJavaRes' is b3983e9e6d76df0d6ace202b6b2df6de
+Task ':androidApp:compressFossDebugUnitTestJavaRes' is not up-to-date because:
+  No history is available.
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFoss/resources', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testDebug/resources', not found
+file or directory '/home/runner/work/oud/oud/androidApp/src/testFossDebug/resources', not found
+Stored cache entry for task ':androidApp:compressFossDebugUnitTestJavaRes' with cache key b3983e9e6d76df0d6ace202b6b2df6de
+Resolve mutations for :androidApp:extractFossDebugUnitTestJavaRes (Thread[#82,Execution worker Thread 2,5,main]) started.
+:androidApp:extractFossDebugUnitTestJavaRes (Thread[#82,Execution worker Thread 2,5,main]) started.
+
+> Task :androidApp:extractFossDebugUnitTestJavaRes
+Caching disabled for task ':androidApp:extractFossDebugUnitTestJavaRes' because:
+  Fast task
+Task ':androidApp:extractFossDebugUnitTestJavaRes' is not up-to-date because:
+  No history is available.
+Resolve mutations for :androidApp:generateFossDebugUnitTestConfig (Thread[#81,Execution worker,5,main]) started.
+:androidApp:generateFossDebugUnitTestConfig (Thread[#81,Execution worker,5,main]) started.
+
+> Task :androidApp:generateFossDebugUnitTestConfig
+Caching disabled for task ':androidApp:generateFossDebugUnitTestConfig' because:
+  Caching has been disabled for the task
+Task ':androidApp:generateFossDebugUnitTestConfig' is not up-to-date because:
+  No history is available.
+Resolve mutations for :androidApp:testFossDebugUnitTest (Thread[#81,Execution worker,5,main]) started.
+:androidApp:testFossDebugUnitTest (Thread[#81,Execution worker,5,main]) started.
+
+> Task :androidApp:testFossDebugUnitTest
+Caching disabled for AarToClassTransform: /home/runner/.gradle/caches/modules-2/files-2.1/androidx.test.ext/junit/1.1.5/7428e93063c869a537fadbdfcb15f37131c57965/junit-1.1.5.aar because:
+  Caching not enabled.
+Caching disabled for AarToClassTransform: /home/runner/.gradle/caches/modules-2/files-2.1/androidx.test.espresso/espresso-core/3.7.0/9f54800d1df0414ce8584a05637f8004b344bd12/espresso-core-3.7.0.aar because:
+  Caching not enabled.
+Caching disabled for AarToClassTransform: /home/runner/.gradle/caches/modules-2/files-2.1/androidx.compose.ui/ui-test-android/1.14.0-alpha02/f22907cb5555eb4a1946a6ae58b8d048738c3b3b/ui-test.aar because:
+  Caching not enabled.
+Caching disabled for AarToClassTransform: /home/runner/.gradle/caches/modules-2/files-2.1/androidx.test/core/1.7.0/442a8eec92a3a26cd48e9605b161611520efd586/core-1.7.0.aar because:
+  Caching not enabled.
+Caching disabled for AarToClassTransform: /home/runner/.gradle/caches/modules-2/files-2.1/androidx.compose.ui/ui-test-junit4-android/1.14.0-alpha02/dc51f0723ff3661f4a04cd1de6d27fd3a8a32e04/ui-test-junit4.aar because:
+  Caching not enabled.
+Caching disabled for AarToClassTransform: /home/runner/.gradle/caches/modules-2/files-2.1/androidx.test/runner/1.7.0/ad0c5f9cec6021f875a7bd1ed9599083b144f58d/runner-1.7.0.aar because:
+  Caching not enabled.
+Caching disabled for AarToClassTransform: /home/runner/.gradle/caches/modules-2/files-2.1/androidx.test.services/storage/1.6.0/25ee07e80508898ef0fb74ddec44f56fd7221011/storage-1.6.0.aar because:
+  Caching not enabled.
+Caching disabled for AarToClassTransform: /home/runner/.gradle/caches/modules-2/files-2.1/androidx.test/monitor/1.8.0/3b49e700fa301ccfc2126d60d0a2064836cfec85/monitor-1.8.0.aar because:
+  Caching not enabled.
+Caching disabled for AarToClassTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.russhwolf/multiplatform-settings-test-android-debug/1.3.0/318f43f456529cb79bc0b0e792d8627f70a93b5/multiplatform-settings-test-debug.aar because:
+  Caching not enabled.
+Caching disabled for AarToClassTransform: /home/runner/.gradle/caches/modules-2/files-2.1/androidx.test.espresso/espresso-idling-resource/3.7.0/70b1e522e90b228d9d1aad1b22409ebb7657f43e/espresso-idling-resource-3.7.0.aar because:
+  Caching not enabled.
+Downloading https://repo.maven.apache.org/maven2/org/hamcrest/hamcrest-library/1.3/hamcrest-library-1.3.jar to /home/runner/.gradle/.tmp/gradle_download13106809288895048921bin
+Downloading https://repo.maven.apache.org/maven2/org/conscrypt/conscrypt-openjdk-uber/2.8.0/conscrypt-openjdk-uber-2.8.0.jar to /home/runner/.gradle/.tmp/gradle_download1187709891583986221bin
+Caching disabled for IdentityTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.hamcrest/hamcrest-library/1.3/4785a3c21320980282f9f33d0d1264a69040538f/hamcrest-library-1.3.jar because:
+  Caching not enabled.
+Downloading https://repo.maven.apache.org/maven2/com/google/testparameterinjector/test-parameter-injector/1.25/test-parameter-injector-1.25.jar to /home/runner/.gradle/.tmp/gradle_download15446052654925905601bin
+Downloading https://repo.maven.apache.org/maven2/org/yaml/snakeyaml/2.7/snakeyaml-2.7.jar to /home/runner/.gradle/.tmp/gradle_download16996325108833770081bin
+Caching disabled for IdentityTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.testparameterinjector/test-parameter-injector/1.25/c23398e413c8ae78f4dbd5fa8bc9606f50f180a2/test-parameter-injector-1.25.jar because:
+  Caching not enabled.
+Caching disabled for IdentityTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.yaml/snakeyaml/2.7/47713fda569f07641538ff7f2fa9cb3ead4603e5/snakeyaml-2.7.jar because:
+  Caching not enabled.
+Caching disabled for IdentityTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.conscrypt/conscrypt-openjdk-uber/2.8.0/69c08720637bd82fa7c9c3bae7f3ab862b383555/conscrypt-openjdk-uber-2.8.0.jar because:
+  Caching not enabled.
+Downloading https://repo.maven.apache.org/maven2/org/robolectric/nativeruntime-dist-compat/1.0.20/nativeruntime-dist-compat-1.0.20.jar to /home/runner/.gradle/.tmp/gradle_download287889137008493095bin
+Caching disabled for IdentityTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/nativeruntime-dist-compat/1.0.20/bceced8728e7ea2e5e89bfebc710e2d09e9effaf/nativeruntime-dist-compat-1.0.20.jar because:
+  Caching not enabled.
+Build cache key for JavaResCompressionFromExplodedAarTransform: /home/runner/.gradle/caches/9.9.3/transforms/eeb5c664bb518dce5a9c3148d93c5be2/transformed/ui-test is 12543ac2fbadc195a8aa2ab29ea01e8f
+Build cache key for JavaResCompressionFromExplodedAarTransform: /home/runner/.gradle/caches/9.9.3/transforms/6520e4f414282fbd5e92f05b3561e681/transformed/espresso-core-3.7.0 is a140dbb7afe713a5d48aa0f8350bb9b8
+Build cache key for JavaResCompressionFromExplodedAarTransform: /home/runner/.gradle/caches/9.9.3/transforms/60c68e7de3a8867da5284cc24efec269/transformed/junit-1.1.5 is 9a136d0462e562ab06da6f4f7140a41c
+Stored cache entry for JavaResCompressionFromExplodedAarTransform: /home/runner/.gradle/caches/9.9.3/transforms/60c68e7de3a8867da5284cc24efec269/transformed/junit-1.1.5 with cache key 9a136d0462e562ab06da6f4f7140a41c
+Build cache key for JavaResCompressionFromExplodedAarTransform: /home/runner/.gradle/caches/9.9.3/transforms/3cb93321d5d3fd408cbc8a1e5afbed05/transformed/core-1.7.0 is 801b02111ac5c1d4ec100a81d10205b9
+Stored cache entry for JavaResCompressionFromExplodedAarTransform: /home/runner/.gradle/caches/9.9.3/transforms/6520e4f414282fbd5e92f05b3561e681/transformed/espresso-core-3.7.0 with cache key a140dbb7afe713a5d48aa0f8350bb9b8
+Stored cache entry for JavaResCompressionFromExplodedAarTransform: /home/runner/.gradle/caches/9.9.3/transforms/eeb5c664bb518dce5a9c3148d93c5be2/transformed/ui-test with cache key 12543ac2fbadc195a8aa2ab29ea01e8f
+Stored cache entry for JavaResCompressionFromExplodedAarTransform: /home/runner/.gradle/caches/9.9.3/transforms/3cb93321d5d3fd408cbc8a1e5afbed05/transformed/core-1.7.0 with cache key 801b02111ac5c1d4ec100a81d10205b9
+Build cache key for JavaResCompressionFromExplodedAarTransform: /home/runner/.gradle/caches/9.9.3/transforms/71a6a1e99ca2f02b7db0091cf1712a04/transformed/ui-test-junit4 is c12e8493e73b49499fe1c599848c9f6d
+Build cache key for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/junit/junit/4.13.2/8ac9e16d933b6fb43bc7f576336b8f4d7eb5ba12/junit-4.13.2.jar is b8bf58d5cc11aefba08cb6bfe513765d
+Build cache key for JavaResCompressionFromExplodedAarTransform: /home/runner/.gradle/caches/9.9.3/transforms/f935cc9881d94089ee53f33f169b31ef/transformed/runner-1.7.0 is b092157c42e57a3c43f9a8052b28cfae
+Stored cache entry for JavaResCompressionFromExplodedAarTransform: /home/runner/.gradle/caches/9.9.3/transforms/71a6a1e99ca2f02b7db0091cf1712a04/transformed/ui-test-junit4 with cache key c12e8493e73b49499fe1c599848c9f6d
+Stored cache entry for JavaResCompressionFromExplodedAarTransform: /home/runner/.gradle/caches/9.9.3/transforms/f935cc9881d94089ee53f33f169b31ef/transformed/runner-1.7.0 with cache key b092157c42e57a3c43f9a8052b28cfae
+Build cache key for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/robolectric/4.18.1/d6f9f8138a0ce9b2bc698ddbae5e2153e81999df/robolectric-4.18.1.jar is 4a36517f70578a8590bb89555711c1d5
+Build cache key for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlinx/kotlinx-coroutines-test-jvm/1.11.0/1dfe8ce2b805d913922f283b386895bd0979dfcb/kotlinx-coroutines-test-jvm-1.11.0.jar is 2875b11d4a5ad9ca6eb52bb53dd3d559
+Stored cache entry for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/junit/junit/4.13.2/8ac9e16d933b6fb43bc7f576336b8f4d7eb5ba12/junit-4.13.2.jar with cache key b8bf58d5cc11aefba08cb6bfe513765d
+Build cache key for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/io.ktor/ktor-client-mock-jvm/3.6.2/b50ddac6ba8e244f38ca51c83e6e99782445672d/ktor-client-mock-jvm-3.6.2.jar is f656e37e79e66dd2642fe3962e23ce75
+Stored cache entry for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlinx/kotlinx-coroutines-test-jvm/1.11.0/1dfe8ce2b805d913922f283b386895bd0979dfcb/kotlinx-coroutines-test-jvm-1.11.0.jar with cache key 2875b11d4a5ad9ca6eb52bb53dd3d559
+Stored cache entry for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/io.ktor/ktor-client-mock-jvm/3.6.2/b50ddac6ba8e244f38ca51c83e6e99782445672d/ktor-client-mock-jvm-3.6.2.jar with cache key f656e37e79e66dd2642fe3962e23ce75
+Stored cache entry for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/robolectric/4.18.1/d6f9f8138a0ce9b2bc698ddbae5e2153e81999df/robolectric-4.18.1.jar with cache key 4a36517f70578a8590bb89555711c1d5
+Build cache key for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/shadows-framework/4.18.1/cbe29cf8e1b0a9f1068f31f4e64923f9c7694733/shadows-framework-4.18.1.jar is 2974175460103d9333ac63ec7cb4957a
+Build cache key for JavaResCompressionFromExplodedAarTransform: /home/runner/.gradle/caches/9.9.3/transforms/714bd867b6438a93ac11ac5d40299b9f/transformed/storage-1.6.0 is 24731e5ee80fda37ea653fda53534b37
+Build cache key for JavaResCompressionFromExplodedAarTransform: /home/runner/.gradle/caches/9.9.3/transforms/8d69bb94d7acfa5ba0d915709f61b82d/transformed/monitor-1.8.0 is fddbe78a5eb7cf686593578d2a70d409
+Stored cache entry for JavaResCompressionFromExplodedAarTransform: /home/runner/.gradle/caches/9.9.3/transforms/714bd867b6438a93ac11ac5d40299b9f/transformed/storage-1.6.0 with cache key 24731e5ee80fda37ea653fda53534b37
+Stored cache entry for JavaResCompressionFromExplodedAarTransform: /home/runner/.gradle/caches/9.9.3/transforms/8d69bb94d7acfa5ba0d915709f61b82d/transformed/monitor-1.8.0 with cache key fddbe78a5eb7cf686593578d2a70d409
+Build cache key for JavaResCompressionFromExplodedAarTransform: /home/runner/.gradle/caches/9.9.3/transforms/124593e281a6f47b8393dafea5b590e3/transformed/multiplatform-settings-test-debug is 30002660c14ca6186d6aa0b4e7e88d93
+Stored cache entry for JavaResCompressionFromExplodedAarTransform: /home/runner/.gradle/caches/9.9.3/transforms/124593e281a6f47b8393dafea5b590e3/transformed/multiplatform-settings-test-debug with cache key 30002660c14ca6186d6aa0b4e7e88d93
+Build cache key for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.hamcrest/hamcrest-library/1.3/4785a3c21320980282f9f33d0d1264a69040538f/hamcrest-library-1.3.jar is a64dafce22dd7e4d3cc9e2dc147993e6
+Stored cache entry for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.hamcrest/hamcrest-library/1.3/4785a3c21320980282f9f33d0d1264a69040538f/hamcrest-library-1.3.jar with cache key a64dafce22dd7e4d3cc9e2dc147993e6
+Build cache key for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.hamcrest/hamcrest-core/1.3/42a25dc3219429f0e5d060061f71acb49bf010a0/hamcrest-core-1.3.jar is 6f445109ed5b231359c98c18020e1958
+Stored cache entry for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.hamcrest/hamcrest-core/1.3/42a25dc3219429f0e5d060061f71acb49bf010a0/hamcrest-core-1.3.jar with cache key 6f445109ed5b231359c98c18020e1958
+Build cache key for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.conscrypt/conscrypt-openjdk-uber/2.8.0/69c08720637bd82fa7c9c3bae7f3ab862b383555/conscrypt-openjdk-uber-2.8.0.jar is fa8508f9036deecd1de32beb7d60bd98
+Build cache key for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.yaml/snakeyaml/2.7/47713fda569f07641538ff7f2fa9cb3ead4603e5/snakeyaml-2.7.jar is 4186843ed5a45185a8baddaa7b8326e9
+Stored cache entry for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.yaml/snakeyaml/2.7/47713fda569f07641538ff7f2fa9cb3ead4603e5/snakeyaml-2.7.jar with cache key 4186843ed5a45185a8baddaa7b8326e9
+Build cache key for JavaResCompressionFromExplodedAarTransform: /home/runner/.gradle/caches/9.9.3/transforms/2a1cf32a43266c93f3b3f69b5e89a626/transformed/espresso-idling-resource-3.7.0 is 738624ff1bcee2ebf54df8224d54c98b
+Stored cache entry for JavaResCompressionFromExplodedAarTransform: /home/runner/.gradle/caches/9.9.3/transforms/2a1cf32a43266c93f3b3f69b5e89a626/transformed/espresso-idling-resource-3.7.0 with cache key 738624ff1bcee2ebf54df8224d54c98b
+Build cache key for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.testparameterinjector/test-parameter-injector/1.25/c23398e413c8ae78f4dbd5fa8bc9606f50f180a2/test-parameter-injector-1.25.jar is a25ac50cb02506170d4a71cf8640cc6a
+Stored cache entry for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.testparameterinjector/test-parameter-injector/1.25/c23398e413c8ae78f4dbd5fa8bc9606f50f180a2/test-parameter-injector-1.25.jar with cache key a25ac50cb02506170d4a71cf8640cc6a
+Build cache key for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/junit/4.18.1/66ce437b976f1cb5cd607118a02373529bc80fc/junit-4.18.1.jar is ea1564054f7e250dcf41b73199c7750e
+Stored cache entry for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/junit/4.18.1/66ce437b976f1cb5cd607118a02373529bc80fc/junit-4.18.1.jar with cache key ea1564054f7e250dcf41b73199c7750e
+Build cache key for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/resources/4.18.1/399feeb84901513a07ba5a7c97c2cabc7c58692e/resources-4.18.1.jar is 8fb9218b5c81c00edce7514e1065f878
+Stored cache entry for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/resources/4.18.1/399feeb84901513a07ba5a7c97c2cabc7c58692e/resources-4.18.1.jar with cache key 8fb9218b5c81c00edce7514e1065f878
+Build cache key for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/sandbox/4.18.1/872b711eea20ddd04bb5b1e66d7d5f2fba703f1b/sandbox-4.18.1.jar is 85ae975bf0fba186755ab7233d15cf5e
+Stored cache entry for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/sandbox/4.18.1/872b711eea20ddd04bb5b1e66d7d5f2fba703f1b/sandbox-4.18.1.jar with cache key 85ae975bf0fba186755ab7233d15cf5e
+Build cache key for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/utils-reflector/4.18.1/f91dc2674aad0847e655e4d4856f7f5e1960fa6e/utils-reflector-4.18.1.jar is 1993e2b0a6eb36e3af135f6037937fc0
+Stored cache entry for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/utils-reflector/4.18.1/f91dc2674aad0847e655e4d4856f7f5e1960fa6e/utils-reflector-4.18.1.jar with cache key 1993e2b0a6eb36e3af135f6037937fc0
+Build cache key for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/plugins-maven-dependency-resolver/4.18.1/a300c76f1ac7423d9198f1929bb494f578185fe3/plugins-maven-dependency-resolver-4.18.1.jar is 88b65c9a73ccd96c7408eff0ec3c0b53
+Stored cache entry for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/plugins-maven-dependency-resolver/4.18.1/a300c76f1ac7423d9198f1929bb494f578185fe3/plugins-maven-dependency-resolver-4.18.1.jar with cache key 88b65c9a73ccd96c7408eff0ec3c0b53
+Build cache key for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/nativeruntime/4.18.1/f062b34631df930797eb25e1c69547246ea85f6d/nativeruntime-4.18.1.jar is 92640765924795c30e371603d8780fbb
+Stored cache entry for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/nativeruntime/4.18.1/f062b34631df930797eb25e1c69547246ea85f6d/nativeruntime-4.18.1.jar with cache key 92640765924795c30e371603d8780fbb
+Build cache key for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/shadowapi/4.18.1/9286c5deb7e1032be293c1502c63bd6b6fa66eb6/shadowapi-4.18.1.jar is 1aaa59e2e85036fe58820d1c14700a60
+Stored cache entry for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/shadowapi/4.18.1/9286c5deb7e1032be293c1502c63bd6b6fa66eb6/shadowapi-4.18.1.jar with cache key 1aaa59e2e85036fe58820d1c14700a60
+Build cache key for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/utils/4.18.1/578ddad75cd792d631bec0bbef76bf11851dcdba/utils-4.18.1.jar is f08e7335b47bd969357d9d804aee1e06
+Stored cache entry for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/utils/4.18.1/578ddad75cd792d631bec0bbef76bf11851dcdba/utils-4.18.1.jar with cache key f08e7335b47bd969357d9d804aee1e06
+Build cache key for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/pluginapi/4.18.1/5e58d90330f4d18f8c4c534541470d63b176f33a/pluginapi-4.18.1.jar is d0375b777b0628cb6cec3003bbdc87da
+Stored cache entry for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/pluginapi/4.18.1/5e58d90330f4d18f8c4c534541470d63b176f33a/pluginapi-4.18.1.jar with cache key d0375b777b0628cb6cec3003bbdc87da
+Build cache key for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/annotations/4.18.1/4dd89c385fe98cf05936e8748a75d0cc07fef852/annotations-4.18.1.jar is c67bc1be05df58a5e30df2465081c37c
+Stored cache entry for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/annotations/4.18.1/4dd89c385fe98cf05936e8748a75d0cc07fef852/annotations-4.18.1.jar with cache key c67bc1be05df58a5e30df2465081c37c
+Build cache key for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/javax.inject/javax.inject/1/6975da39a7040257bd51d21a231b76c915872d38/javax.inject-1.jar is f7ad15ea54581d5554057e1db4760a25
+Stored cache entry for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/javax.inject/javax.inject/1/6975da39a7040257bd51d21a231b76c915872d38/javax.inject-1.jar with cache key f7ad15ea54581d5554057e1db4760a25
+Build cache key for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/javax.annotation/javax.annotation-api/1.3.2/934c04d3cfef185a8008e7bf34331b79730a9d43/javax.annotation-api-1.3.2.jar is 2a64069fd457cbe40f39aea3fd4b9844
+Stored cache entry for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/javax.annotation/javax.annotation-api/1.3.2/934c04d3cfef185a8008e7bf34331b79730a9d43/javax.annotation-api-1.3.2.jar with cache key 2a64069fd457cbe40f39aea3fd4b9844
+Build cache key for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.bouncycastle/bcprov-jdk18on/1.86/830c8467bed8e4c1148262386b09fc42aedcf262/bcprov-jdk18on-1.86.jar is 5f8b85ca0f7b9aca334a3d4bb50fb1cb
+Stored cache entry for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.bouncycastle/bcprov-jdk18on/1.86/830c8467bed8e4c1148262386b09fc42aedcf262/bcprov-jdk18on-1.86.jar with cache key 5f8b85ca0f7b9aca334a3d4bb50fb1cb
+Build cache key for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/guava/33.7.2-jre/e601df8fa35293ad4fa7c6ec4522152d304eb41/guava-33.7.2-android.jar is bfef0743cd3c5fb56867d160d94c0c4e
+Stored cache entry for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/guava/33.7.2-jre/e601df8fa35293ad4fa7c6ec4522152d304eb41/guava-33.7.2-android.jar with cache key bfef0743cd3c5fb56867d160d94c0c4e
+Build cache key for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.jspecify/jspecify/1.0.1/3d60fd98eb8ade73004f4195c37b6317e02cf3d7/jspecify-1.0.1.jar is d9e3fed95a1c82c2dc265ad9466b9461
+Stored cache entry for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.jspecify/jspecify/1.0.1/3d60fd98eb8ade73004f4195c37b6317e02cf3d7/jspecify-1.0.1.jar with cache key d9e3fed95a1c82c2dc265ad9466b9461
+Build cache key for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.auto.value/auto-value-annotations/1.11.1/3493561c5809b92f9e5f54f48ecfe9682ba6cbbe/auto-value-annotations-1.11.1.jar is 3a552d2c5acdf93f65a6a301fccf441e
+Stored cache entry for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.auto.value/auto-value-annotations/1.11.1/3493561c5809b92f9e5f54f48ecfe9682ba6cbbe/auto-value-annotations-1.11.1.jar with cache key 3a552d2c5acdf93f65a6a301fccf441e
+Build cache key for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-commons/9.11.1/3707c04c3f7197c3d1d8dbc728b791a58809a59e/asm-commons-9.11.1.jar is 9605d059fc5b07c862a7a557e1de0936
+Stored cache entry for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-commons/9.11.1/3707c04c3f7197c3d1d8dbc728b791a58809a59e/asm-commons-9.11.1.jar with cache key 9605d059fc5b07c862a7a557e1de0936
+Build cache key for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-tree/9.11.1/ad2b01f445d65aa84cb65900d1c848d121843986/asm-tree-9.11.1.jar is fd8e51f2b94ffee8c9b617e188abe124
+Stored cache entry for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-tree/9.11.1/ad2b01f445d65aa84cb65900d1c848d121843986/asm-tree-9.11.1.jar with cache key fd8e51f2b94ffee8c9b617e188abe124
+Build cache key for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm/9.11.1/edb29aa0c2da2918ce338fb7b218c21ea138dde2/asm-9.11.1.jar is 64176d7e2c753d1d98b7cf4370100253
+Stored cache entry for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm/9.11.1/edb29aa0c2da2918ce338fb7b218c21ea138dde2/asm-9.11.1.jar with cache key 64176d7e2c753d1d98b7cf4370100253
+Build cache key for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.almworks.sqlite4java/sqlite4java/1.0.392/d6234e08ff4e1607ff5321da2579571f05ff778d/sqlite4java-1.0.392.jar is 0c7b4f059539067165e9d8d8fdc1ec52
+Stored cache entry for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.almworks.sqlite4java/sqlite4java/1.0.392/d6234e08ff4e1607ff5321da2579571f05ff778d/sqlite4java-1.0.392.jar with cache key 0c7b4f059539067165e9d8d8fdc1ec52
+Build cache key for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.ibm.icu/icu4j/79.1/e9625cd26b59e7929978f649d0e7152a99a3de35/icu4j-79.1.jar is 7a45697aba9a8e62b00598d8e9af72a1
+Stored cache entry for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/shadows-framework/4.18.1/cbe29cf8e1b0a9f1068f31f4e64923f9c7694733/shadows-framework-4.18.1.jar with cache key 2974175460103d9333ac63ec7cb4957a
+Build cache key for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/failureaccess/1.0.3/aeaffd00d57023a2c947393ed251f0354f0985fc/failureaccess-1.0.3.jar is a1f79a473e76ff3808b387d266aa3e3b
+Stored cache entry for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/failureaccess/1.0.3/aeaffd00d57023a2c947393ed251f0354f0985fc/failureaccess-1.0.3.jar with cache key a1f79a473e76ff3808b387d266aa3e3b
+Build cache key for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.50.0/74ba43e49ab1184d41634af2ef0047e82c4064b0/error_prone_annotations-2.50.0.jar is 93e2d0c2365dae40fd99c3800089957b
+Stored cache entry for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.50.0/74ba43e49ab1184d41634af2ef0047e82c4064b0/error_prone_annotations-2.50.0.jar with cache key 93e2d0c2365dae40fd99c3800089957b
+Build cache key for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.j2objc/j2objc-annotations/3.1/a892ca9507839bbdb900d64310ac98256cab992f/j2objc-annotations-3.1.jar is 0a1bcb3c5869fb361427d1a64057d6fd
+Stored cache entry for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.google.j2objc/j2objc-annotations/3.1/a892ca9507839bbdb900d64310ac98256cab992f/j2objc-annotations-3.1.jar with cache key 0a1bcb3c5869fb361427d1a64057d6fd
+Stored cache entry for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.conscrypt/conscrypt-openjdk-uber/2.8.0/69c08720637bd82fa7c9c3bae7f3ab862b383555/conscrypt-openjdk-uber-2.8.0.jar with cache key fa8508f9036deecd1de32beb7d60bd98
+Build cache key for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/nativeruntime-dist-compat/1.0.20/bceced8728e7ea2e5e89bfebc710e2d09e9effaf/nativeruntime-dist-compat-1.0.20.jar is ba3061d12821f118bbd5f4103915e8c5
+Stored cache entry for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.ibm.icu/icu4j/79.1/e9625cd26b59e7929978f649d0e7152a99a3de35/icu4j-79.1.jar with cache key 7a45697aba9a8e62b00598d8e9af72a1
+Stored cache entry for JavaResCompressionTransform: /home/runner/.gradle/caches/modules-2/files-2.1/org.robolectric/nativeruntime-dist-compat/1.0.20/bceced8728e7ea2e5e89bfebc710e2d09e9effaf/nativeruntime-dist-compat-1.0.20.jar with cache key ba3061d12821f118bbd5f4103915e8c5
+Build cache key for MockableJarTransform: /usr/local/lib/android/sdk/platforms/android-37.2/android.jar is b94f0e47bf61d1a3419ca19c1c486608
+Calling mockable JAR artifact transform to create file: /home/runner/.gradle/caches/9.9.3/transforms/82ffc8c75eb1a84f0e90df91f3b23b16/transformed/android.jar with input /usr/local/lib/android/sdk/platforms/android-37.2/android.jar
+Stored cache entry for MockableJarTransform: /usr/local/lib/android/sdk/platforms/android-37.2/android.jar with cache key b94f0e47bf61d1a3419ca19c1c486608
+Custom actions are attached to task ':androidApp:testFossDebugUnitTest'.
+Build cache key for task ':androidApp:testFossDebugUnitTest' is d0d95dd12e6c52809381f1e7757294e6
+Task ':androidApp:testFossDebugUnitTest' is not up-to-date because:
+  No history is available.
+Starting process 'Gradle Test Executor 1'. Working directory: /home/runner/work/oud/oud/androidApp Command: /usr/lib/jvm/temurin-25-jdk-amd64/bin/java -Djava.awt.headless=true -Djava.library.path=/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib:/home/runner/work/oud/oud/androidApp/src/testFossDebug/jniLibs:/home/runner/work/oud/oud/androidApp/src/testDebug/jniLibs:/home/runner/work/oud/oud/androidApp/src/testFoss/jniLibs:/home/runner/work/oud/oud/androidApp/src/test/jniLibs -Dorg.gradle.internal.worker.tmpdir=/home/runner/work/oud/oud/androidApp/build/tmp/testFossDebugUnitTest/work --enable-native-access=ALL-UNNAMED --sun-misc-unsafe-memory-access=allow --add-opens=java.base/java.io=ALL-UNNAMED @/home/runner/.gradle/.tmp/gradle-worker-classpath5334179910047174155txt -Xmx512m -Dfile.encoding=UTF-8 -Duser.country -Duser.language=en -Duser.variant -ea worker.org.gradle.process.internal.worker.GradleWorkerMain 'Gradle Test Executor 1'
+Successfully started process 'Gradle Test Executor 1'
+
+Gradle Test Executor 1 started executing tests.
+
+> Task :androidApp:testFossDebugUnitTest
+
+OudStartupTest > applicationStartupCompletes STANDARD_ERROR
+    SLF4J(W): No SLF4J providers were found.
+    SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+    SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+
+Gradle Test Executor 1 finished executing tests.
+
+> Task :androidApp:testFossDebugUnitTest
+Generating HTML test report...
+Finished generating test html results (0.081 secs) into: /home/runner/work/oud/oud/androidApp/build/reports/tests/testFossDebugUnitTest
+Finished generating test XML results (0.006 secs) into: /home/runner/work/oud/oud/androidApp/build/test-results/testFossDebugUnitTest
+Stored cache entry for task ':androidApp:testFossDebugUnitTest' with cache key d0d95dd12e6c52809381f1e7757294e6
+AAPT2 aapt2-9.5.3-16666295-linux Daemon #0: shutdown
+
+[Incubating] Problems report is available at: file:///home/runner/work/oud/oud/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 1m 53s
+82 actionable tasks: 21 executed, 1 from cache, 60 up-to-date

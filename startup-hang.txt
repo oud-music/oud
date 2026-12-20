@@ -1,0 +1,4 @@
+application=com.metrolist.android.App
+isReady=true
+readyAfterMs=763
+appStartupReadyMs=0

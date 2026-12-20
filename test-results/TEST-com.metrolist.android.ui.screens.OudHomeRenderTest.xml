@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.metrolist.android.ui.screens.OudHomeRenderTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-20T05:15:25.929Z" hostname="runnervmee2he" time="5.984">
+  <properties/>
+  <testcase name="renderLists" classname="com.metrolist.android.ui.screens.OudHomeRenderTest" time="4.347"/>
+  <testcase name="renderMiniPlayer" classname="com.metrolist.android.ui.screens.OudHomeRenderTest" time="0.427"/>
+  <testcase name="renderComponents" classname="com.metrolist.android.ui.screens.OudHomeRenderTest" time="0.278"/>
+  <testcase name="renderGrid" classname="com.metrolist.android.ui.screens.OudHomeRenderTest" time="0.353"/>
+  <testcase name="renderHome" classname="com.metrolist.android.ui.screens.OudHomeRenderTest" time="0.564"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

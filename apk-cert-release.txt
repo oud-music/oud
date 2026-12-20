@@ -1,0 +1,4 @@
+Signer #1 certificate DN: CN=Oud Debug, O=Oud, C=EG
+Signer #1 certificate SHA-256 digest: 2a0428ad19dfaa1651aca2dfc943a0b6952848a686520cbd4713cc6d7c8d8c1d
+Signer #1 certificate SHA-1 digest: 26cf8bae2f6d61ea26a13cb02eb9b8d53f5de809
+Signer #1 certificate MD5 digest: acf7bf747484baa9014aedf1c7a5541e

@@ -1,0 +1,200 @@
+> Task :shared:copyNonXmlValueResourcesForCommonMain UP-TO-DATE
+> Task :shared:prepareComposeResourcesTaskForCommonMain UP-TO-DATE
+> Task :shared:generateResourceAccessorsForCommonMain UP-TO-DATE
+> Task :shared:convertXmlValueResourcesForJvmSharedMain NO-SOURCE
+> Task :shared:copyNonXmlValueResourcesForJvmSharedMain NO-SOURCE
+> Task :shared:prepareComposeResourcesTaskForJvmSharedMain NO-SOURCE
+> Task :shared:generateResourceAccessorsForJvmSharedMain NO-SOURCE
+> Task :shared:generateActualResourceCollectorsForAndroidMain UP-TO-DATE
+> Task :shared:generateAndroidMainEmptyResourceFiles UP-TO-DATE
+> Task :shared:copyAndroidMainComposeResourcesToAndroidAssets UP-TO-DATE
+> Task :shared:packageAndroidMainResources UP-TO-DATE
+> Task :shared:parseAndroidMainLocalResources UP-TO-DATE
+> Task :shared:generateAndroidMainRFile UP-TO-DATE
+> Task :shared:generateBuildConfig UP-TO-DATE
+> Task :shared:generateComposeResClass UP-TO-DATE
+> Task :shared:generateExpectResourceCollectorsForCommonMain UP-TO-DATE
+> Task :androidApp:expandFossReleaseL8ArtProfileWildcards
+> Task :shared:kspAndroidMain UP-TO-DATE
+> Task :shared:compileAndroidMain UP-TO-DATE
+> Task :shared:mergeAndroidMainGeneratedProguardFiles
+> Task :shared:exportAndroidMainConsumerProguardFiles
+> Task :opusDecoder:generateReleaseResources FROM-CACHE
+> Task :opusDecoder:packageReleaseResources
+> Task :opusDecoder:processReleaseNavigationResources FROM-CACHE
+> Task :opusDecoder:parseReleaseLocalResources FROM-CACHE
+> Task :opusDecoder:generateReleaseRFile FROM-CACHE
+> Task :opusDecoder:compileReleaseKotlin NO-SOURCE
+> Task :opusDecoder:javaPreCompileRelease FROM-CACHE
+> Task :opusDecoder:compileReleaseJavaWithJavac FROM-CACHE
+> Task :opusDecoder:mergeReleaseGeneratedProguardFiles
+> Task :opusDecoder:exportReleaseConsumerProguardFiles
+> Task :shared:bundleAndroidMainClassesToRuntimeJar UP-TO-DATE
+> Task :opusDecoder:bundleLibRuntimeToJarRelease
+> Task :androidApp:generateFossReleaseBuildConfig
+> Task :androidApp:checkFossReleaseDuplicateClasses
+> Task :androidApp:generateAndroidStrings UP-TO-DATE
+> Task :androidApp:generateFossReleaseResources FROM-CACHE
+> Task :androidApp:packageFossReleaseResources
+> Task :androidApp:processFossReleaseNavigationResources FROM-CACHE
+> Task :androidApp:parseFossReleaseLocalResources FROM-CACHE
+> Task :androidApp:generateFossReleaseRFile FROM-CACHE
+> Task :opusDecoder:bundleLibCompileToJarRelease
+> Task :shared:bundleAndroidMainClassesToCompileJar UP-TO-DATE
+> Task :androidApp:javaPreCompileFossRelease FROM-CACHE
+> Task :shared:writeAndroidMainAarMetadata UP-TO-DATE
+> Task :opusDecoder:writeReleaseAarMetadata
+> Task :androidApp:mapFossReleaseSourceSetPaths
+> Task :androidApp:compileFossReleaseNavigationResources FROM-CACHE
+> Task :androidApp:checkFossReleaseAarMetadata
+> Task :androidApp:createFossReleaseCompatibleScreenManifests
+> Task :androidApp:extractDeepLinksFossRelease FROM-CACHE
+> Task :opusDecoder:extractDeepLinksRelease FROM-CACHE
+> Task :opusDecoder:processReleaseManifest FROM-CACHE
+> Task :shared:processAndroidMainManifest UP-TO-DATE
+> Task :androidApp:processFossReleaseMainManifest
+> Task :androidApp:processFossReleaseManifest
+> Task :opusDecoder:mapReleaseSourceSetPaths
+> Task :androidApp:processFossReleaseManifestForPackage
+> Task :opusDecoder:compileReleaseLibraryResources
+> Task :shared:mapAndroidMainSourceSetPaths UP-TO-DATE
+> Task :shared:compileAndroidMainLibraryResources UP-TO-DATE
+> Task :androidApp:extractProguardFiles
+> Task :opusDecoder:compressReleaseJavaRes FROM-CACHE
+> Task :shared:compressAndroidMainJavaRes UP-TO-DATE
+> Task :androidApp:mergeFossReleaseStartupProfile
+> Task :androidApp:generateFossReleaseAssets UP-TO-DATE
+> Task :opusDecoder:generateReleaseAssets UP-TO-DATE
+> Task :opusDecoder:mergeReleaseAssets
+> Task :shared:generateAndroidMainAssets UP-TO-DATE
+> Task :shared:mergeAndroidMainAssets UP-TO-DATE
+> Task :androidApp:mergeFossReleaseAssets
+> Task :androidApp:extractFossReleaseVersionControlInfo
+> Task :androidApp:collectFossReleaseDependencies
+> Task :androidApp:mergeFossReleaseResources
+> Task :androidApp:sdkFossReleaseDependencyData
+> Task :androidApp:writeFossReleaseAppMetadata
+> Task :androidApp:compressFossReleaseAssets
+> Task :androidApp:writeFossReleaseSigningConfigVersions
+> Task :androidApp:processFossReleaseResources
+> Task :androidApp:compileFossReleaseKotlin
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/App.kt:237
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/App.kt:248
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED_COERCION (id: RETURN_VALUE_NOT_USED_COERCION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/App.kt:251
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/backup/AutoBackupDestination.kt:49
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/backup/AutoBackupDestination.kt:66
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED_COERCION (id: RETURN_VALUE_NOT_USED_COERCION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/backup/AutoBackupDestination.kt:77
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/backup/AutoBackupDestination.kt:95
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/backup/AutoBackupDestination.kt:101
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED_COERCION (id: RETURN_VALUE_NOT_USED_COERCION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/backup/AutomaticBackupTriggers.kt:20
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/backup/TelegramBackup.kt:55
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/backup/TelegramBackup.kt:107
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED_COERCION (id: RETURN_VALUE_NOT_USED_COERCION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/backup/TelegramBackup.kt:115
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/backup/TelegramRestore.kt:28
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'getOrThrow'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/backup/TelegramRestore.kt:32
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/backup/TelegramRestore.kt:36
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED_COERCION (id: RETURN_VALUE_NOT_USED_COERCION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/backup/TelegramRestore.kt:40
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'class Token : Any, Parcelable' is deprecated. Deprecated in Java.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/car/CarScreens.kt:106
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'fun setTint(p0: CarColor): CarIcon.Builder' is deprecated. Deprecated in Java.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/car/CarScreens.kt:372
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'fun OutlinedTextField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., readOnly: Boolean = ..., textStyle: TextStyle = ..., label: ComposableFunction0<Unit>? = ..., placeholder: ComposableFunction0<Unit>? = ..., leadingIcon: ComposableFunction0<Unit>? = ..., trailingIcon: ComposableFunction0<Unit>? = ..., prefix: ComposableFunction0<Unit>? = ..., suffix: ComposableFunction0<Unit>? = ..., supportingText: ComposableFunction0<Unit>? = ..., isError: Boolean = ..., visualTransformation: VisualTransformation = ..., keyboardOptions: KeyboardOptions = ..., keyboardActions: KeyboardActions = ..., singleLine: Boolean = ..., maxLines: Int = ..., minLines: Int = ..., interactionSource: MutableInteractionSource? = ..., shape: Shape = ..., colors: TextFieldColors = ...): Unit' is deprecated. Use the OutlinedTextField(state: TextFieldState, ...) overload instead. To migrate: create a TextFieldState via rememberTextFieldState(initialText) in composition or TextFieldState(initialText) in a state holder; read text from state.text and update it programmatically via state.edit { ... } or state.setTextAndPlaceCursorAtEnd(text); observe text changes for side effects via snapshotFlow { state.text }.collect { ... }; and replace onValueChange input filtering with InputTransformation, visualTransformation with OutputTransformation (or OutlinedSecureTextField for passwords), singleLine/maxLines/minLines with TextFieldLineLimits, and keyboardActions with KeyboardActionHandler. See https://developer.android.com/develop/ui/compose/text/migrate-state-based for full migration guidance.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/ui/screens/settings/TelegramBackupSettings.kt:111
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/ui/screens/settings/TelegramBackupSettings.kt:123
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/ui/screens/settings/TelegramBackupSettings.kt:141
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'recoverCatching'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/ui/screens/settings/TelegramBackupSettings.kt:195
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/utils/CrashHandler.kt:65
+Problem found: Kotlin compiler: UNNECESSARY_SAFE_CALL (id: UNNECESSARY_SAFE_CALL, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unnecessary safe call on a receiver of non-null type 'PlaylistEntity'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/viewmodels/PlaylistViewModel.kt:329
+
+> Task :androidApp:compileFossReleaseJavaWithJavac
+> Task :androidApp:compressFossReleaseJavaRes FROM-CACHE
+> Task :androidApp:mergeFossReleaseJavaResource
+> Task :androidApp:transformFossReleaseClassesWithAsm
+> Task :androidApp:mergeFossReleaseGeneratedProguardFiles
+> Task :androidApp:expandFossReleaseArtProfileWildcards
+> Task :androidApp:produceFossReleaseComposeMapping
+> Task :androidApp:reportFossReleaseComposeMappingErrors
+> Task :androidApp:minifyFossReleaseWithR8
+> Task :androidApp:convertShrunkResourcesToBinaryFossRelease
+> Task :androidApp:optimizeFossReleaseResources
+> Task :androidApp:l8DexDesugarLibFossRelease
+> Task :androidApp:mergeFossReleaseComposeMapping
+> Task :androidApp:compileFossReleaseArtProfile
+> Task :androidApp:packageFossRelease
+> Task :androidApp:createFossReleaseApkListingFileRedirect
+> Task :androidApp:assembleFossRelease
+> Task :androidApp:verifyFossReleaseComposeResources
+
+[Incubating] Problems report is available at: file:///home/runner/work/oud/oud/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 8m 12s
+111 actionable tasks: 60 executed, 17 from cache, 34 up-to-date
