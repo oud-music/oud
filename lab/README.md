@@ -28,3 +28,5 @@ with the same key as the main app. It installs alongside the main app and never 
 - fixed: the phone tab needed kotlinx.coroutines.flow.first.
 
 - the phone card and tab use written-out Arabic text, not new string resources (the resource generator did not see them).
+
+- the scan no longer trusts IS_MUSIC: it accepts audio/*, drops clips under 30s and alert folders, and the toast shows kept out of scanned.

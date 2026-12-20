@@ -289,17 +289,24 @@ class MainActivity : ComponentActivity() {
 
     private fun scanPhoneMusic() {
         lifecycleScope.launch(Dispatchers.IO) {
-            val count =
+            val result =
                 runCatching { PhoneMusicLibrary.scan(this@MainActivity, get<MusicDatabase>()) }
                     .onFailure { Log.w("PhoneMusic", "Phone music scan failed", it) }
-                    .getOrDefault(0)
-            Log.i("PhoneMusic", "phone music in the library: $count")
+                    .getOrDefault(PhoneMusicLibrary.ScanResult())
+            Log.i(
+                "PhoneMusic",
+                "phone music rows=${result.scanned} flaggedMusic=${result.flaggedMusic} " +
+                    "audioMime=${result.audioMime} longEnough=${result.longEnough} kept=${result.kept}",
+            )
             withContext(Dispatchers.Main) {
                 toast(
-                    if (count > 0) {
-                        "أغاني التليفون في المكتبة: $count"
-                    } else {
-                        "أغاني التليفون: صفر — التطبيق مش لاقي ملفات صوت في تخزين التليفون"
+                    when {
+                        result.kept > 0 ->
+                            "أغاني التليفون في المكتبة: ${result.kept} من ${result.scanned} ملف صوتي"
+                        result.scanned > 0 ->
+                            "أغاني التليفون: صفر — شاف ${result.scanned} ملف صوتي واستبعدهم كلهم"
+                        else ->
+                            "أغاني التليفون: صفر — مفيش أي ملف صوتي في فهرس التليفون"
                     },
                 )
             }

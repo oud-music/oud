@@ -41,6 +41,12 @@ object PhoneMusicLibrary {
 
     private const val TAG = "PhoneMusic"
 
+    /** Shorter than this is a clip, a voice note or an alert, not a song. */
+    private const val MIN_DURATION_MS = 30_000L
+
+    private val JUNK_FOLDERS =
+        listOf("/ringtones/", "/notifications/", "/alarms/", "/ui/", "/system_alerts/")
+
     fun isPhoneSong(id: String): Boolean = id.startsWith(ID_PREFIX)
 
     fun requiredPermission(): String =
@@ -60,25 +66,36 @@ object PhoneMusicLibrary {
     suspend fun scan(
         context: Context,
         database: MusicDatabase,
-    ): Int =
+    ): ScanResult =
         withContext(Dispatchers.IO) {
-            if (!hasPermission(context)) return@withContext 0
+            if (!hasPermission(context)) return@withContext ScanResult()
             val dao = database.dao()
             val addedAt = Clock.System.now().toLocalDateTime(TimeZone.UTC)
-            val projection =
-                arrayOf(
-                    MediaStore.Audio.Media._ID,
-                    MediaStore.Audio.Media.TITLE,
-                    MediaStore.Audio.Media.ARTIST,
-                    MediaStore.Audio.Media.DURATION,
-                )
+            val columns =
+                buildList {
+                    add(MediaStore.Audio.Media._ID)
+                    add(MediaStore.Audio.Media.TITLE)
+                    add(MediaStore.Audio.Media.ARTIST)
+                    add(MediaStore.Audio.Media.DURATION)
+                    add(MediaStore.Audio.Media.MIME_TYPE)
+                    add(MediaStore.Audio.Media.IS_MUSIC)
+                    add(MediaStore.Audio.Media.SIZE)
+                    add(MediaStore.Audio.Media.DATA)
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) add(MediaStore.Audio.Media.RELATIVE_PATH)
+                }.toTypedArray()
             val found = mutableListOf<Triple<String, String, Int>>()
+            var scanned = 0
+            var flaggedMusic = 0
+            var audioMime = 0
+            var longEnough = 0
+            var kept = 0
             runCatching {
                 context.contentResolver
                     .query(
                         MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,
-                        projection,
-                        "${MediaStore.Audio.Media.IS_MUSIC} != 0",
+                        columns,
+                        // Oud lab: no IS_MUSIC filter here. Downloaded MP3s and forwarded audio are
+                        // routinely stored with the flag at 0, and that flag alone hid his library.
                         null,
                         "${MediaStore.Audio.Media.TITLE} COLLATE NOCASE ASC",
                     )?.use { cursor ->
@@ -86,17 +103,48 @@ object PhoneMusicLibrary {
                         val titleColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.TITLE)
                         val artistColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.ARTIST)
                         val durationColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.DURATION)
+                        val mimeColumn = cursor.getColumnIndex(MediaStore.Audio.Media.MIME_TYPE)
+                        val musicColumn = cursor.getColumnIndex(MediaStore.Audio.Media.IS_MUSIC)
+                        val sizeColumn = cursor.getColumnIndex(MediaStore.Audio.Media.SIZE)
+                        val dataColumn = cursor.getColumnIndex(MediaStore.Audio.Media.DATA)
+                        val relativeColumn =
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                                cursor.getColumnIndex(MediaStore.Audio.Media.RELATIVE_PATH)
+                            } else {
+                                -1
+                            }
                         while (cursor.moveToNext()) {
-                            val mediaId = cursor.getLong(idColumn)
+                            scanned++
+                            val mime = if (mimeColumn >= 0) cursor.getString(mimeColumn)?.lowercase().orEmpty() else ""
+                            val isMusic = musicColumn >= 0 && cursor.getInt(musicColumn) != 0
+                            val durationMs = if (durationColumn >= 0) cursor.getLong(durationColumn) else 0L
+                            val size = if (sizeColumn >= 0) cursor.getLong(sizeColumn) else 0L
+                            val path =
+                                (
+                                    (if (relativeColumn >= 0) cursor.getString(relativeColumn) else null)
+                                        ?: (if (dataColumn >= 0) cursor.getString(dataColumn) else null)
+                                )?.lowercase().orEmpty()
+                            if (isMusic) flaggedMusic++
+                            if (mime.startsWith("audio/")) audioMime++
+                            // Keep it if either the scanner calls it music or it is plainly audio.
+                            if (!isMusic && !mime.startsWith("audio/")) continue
+                            // Junk by behaviour, not by the scanner's flag: short clips, empty rows
+                            // and the folders that only ever hold alerts.
+                            if (durationMs < MIN_DURATION_MS) continue
+                            longEnough++
+                            if (size <= 0L) continue
+                            if (path.isNotEmpty() && JUNK_FOLDERS.any { path.contains(it) }) continue
                             val title = cursor.getString(titleColumn)?.trim().orEmpty()
                             if (title.isEmpty()) continue
+                            kept++
+                            val mediaId = cursor.getLong(idColumn)
                             val artist =
                                 cursor
                                     .getString(artistColumn)
                                     ?.trim()
                                     ?.takeIf { it.isNotEmpty() && it != "<unknown>" }
                                     ?: UNKNOWN_ARTIST
-                            val durationSeconds = (cursor.getLong(durationColumn) / 1000L).toInt()
+                            val durationSeconds = (durationMs / 1000L).toInt()
                             val songId = "$ID_PREFIX$mediaId"
                             val artistId = "local_artist:${artist.lowercase().hashCode()}"
                             dao.upsert(
@@ -138,9 +186,33 @@ object PhoneMusicLibrary {
                     )
                 }.onFailure { Timber.tag(TAG).w(it, "Writing the phone album failed") }
             }
-            Timber.tag(TAG).d("phone music scanned songs=%d", found.size)
-            found.size
+            val result =
+                ScanResult(
+                    kept = kept,
+                    scanned = scanned,
+                    flaggedMusic = flaggedMusic,
+                    audioMime = audioMime,
+                    longEnough = longEnough,
+                )
+            Timber.tag(TAG).d(
+                "phone music scanned rows=%d flaggedMusic=%d audioMime=%d longEnough=%d kept=%d",
+                result.scanned,
+                result.flaggedMusic,
+                result.audioMime,
+                result.longEnough,
+                result.kept,
+            )
+            result
         }
+
+    /** What one scan saw, so the app can say which filter was doing the excluding. */
+    data class ScanResult(
+        val kept: Int = 0,
+        val scanned: Int = 0,
+        val flaggedMusic: Int = 0,
+        val audioMime: Int = 0,
+        val longEnough: Int = 0,
+    )
 
     /** The playback resource for a phone file, or null when the id is not one of ours. */
     fun playbackResource(songId: String): PlaybackResource? {
