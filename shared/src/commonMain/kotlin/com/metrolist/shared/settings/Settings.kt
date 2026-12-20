@@ -448,6 +448,10 @@ class Settings(
 
     val isPlayerCastButtonVisible: Boolean
         get() = (castEnabled || deviceConnectEnabled) && showPlayerCastButton
+    // Oud lab: the phone's own songs are a library source. Only the lab app turns this on, so the
+    // main app shows exactly the library it always had.
+    var phoneLibraryEnabled by preference(false)
+
     // Oud: the player backdrop is a gradient taken from the cover's dominant colours, the way the
     // reference does it. SOLID painted a flat dark surface behind the player.
     var playerBackgroundStyle by preference(PlayerBackgroundStyle.GRADIENT)

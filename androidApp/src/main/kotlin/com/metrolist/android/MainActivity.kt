@@ -275,6 +275,7 @@ class MainActivity : ComponentActivity() {
 
     private fun readPhoneMusic() {
         if (!BuildConfig.OUD_LAB) return
+        Settings.shared.phoneLibraryEnabled = true
         if (PhoneMusicLibrary.hasPermission(this)) {
             scanPhoneMusic()
         } else {

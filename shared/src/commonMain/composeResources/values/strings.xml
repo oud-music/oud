@@ -6011,4 +6011,6 @@
     <string name="remote_api_revoke">Revoke</string>
     <!-- Translators: %1$s is the name of a client. -->
     <string name="remote_api_revoke_message">%1$s is disconnected and can no longer connect. This cannot be undone.</string>
+    <string name="phone_local_songs">على الجهاز</string>
+    <string name="phone_local_songs_subtitle">أغاني التليفون</string>
 </resources>

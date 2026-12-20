@@ -382,6 +382,15 @@ fun LibraryScreen(
                         .map { it.toSongItem() }
                 }
 
+                "phone" -> {
+                    database
+                        .dao()
+                        .songsByCreateDateAsc()
+                        .first()
+                        .filter { it.song.id.startsWith("local_ms:") }
+                        .map { it.toSongItem() }
+                }
+
                 "cached" -> {
                     loadOrderedCachedSongs(database)
                 }

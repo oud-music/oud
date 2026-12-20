@@ -624,6 +624,23 @@ fun AutoPlaylistScreen(
                 }
             }
 
+            "phone" -> {
+                // Oud lab: the phone's own files, read into the library by the MediaStore scan.
+                songs =
+                    withContext(Dispatchers.Default) {
+                        BlockedContent.filterSongs(
+                            database
+                                .dao()
+                                .songsByCreateDateAsc()
+                                .first()
+                                .filter { it.song.id.startsWith("local_ms:") }
+                                .map { it.toSongItem() },
+                        )
+                    }
+                isLoading = false
+                return@LaunchedEffect
+            }
+
             "downloaded" -> {
                 database.dao().cachedAudioByKind(KIND_DOWNLOAD).collectLatest { downloadedSongs ->
                     val storedSongs =

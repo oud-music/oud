@@ -219,6 +219,7 @@ private fun libraryAutoPlaylistLabels(type: String): Pair<String, String>? {
             "top100" -> Res.string.my_top_100 to Res.string.library_top_songs
             "cached" -> Res.string.cached_playlist to Res.string.library_cached_songs
             "uploaded" -> Res.string.uploaded_playlist_name to Res.string.library_uploaded_songs
+            "phone" -> Res.string.phone_local_songs to Res.string.phone_local_songs_subtitle
             else -> return null
         }
     return stringResource(resources.first) to stringResource(resources.second)
@@ -278,6 +279,17 @@ fun libraryAutoPlaylists(hasNewUploads: Boolean = false): List<LibraryAutoPlayli
                         title,
                         subtitle,
                         MetrolistIcons.AutoMirrored.Outlined.TrendingUp,
+                    ),
+                )
+            }
+            if (Settings.shared.phoneLibraryEnabled) {
+                val (title, subtitle) = checkNotNull(libraryAutoPlaylistLabels("phone"))
+                add(
+                    LibraryAutoPlaylist(
+                        "phone",
+                        title,
+                        subtitle,
+                        MetrolistIcons.Outlined.PhoneAndroid,
                     ),
                 )
             }
