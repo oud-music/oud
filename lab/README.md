@@ -48,3 +48,5 @@ with the same key as the main app. It installs alongside the main app and never 
 - an inline runCatching around a chain of suspend calls needs its type written out, or the compiler cannot infer it.
 
 - a Flow needs kotlinx.coroutines.flow.first imported in every file that calls it.
+
+- the app is called Oud now, and every brand surface reads one file: drawable-nodpi/oud_mark.webp.

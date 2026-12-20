@@ -278,7 +278,9 @@ android {
     // not ready for the main one. Its own package and its own version line, so it can never
     // install over the main app and its builds cannot be mistaken for the main app's.
     val oudLab = providers.gradleProperty("oudLab").orNull == "true"
-    val appLabel = if (oudLab) "عود تجريبي" else "@string/app_name"
+    // Oud: the name under the icon, on both builds. The lab keeps its own package id, so it still
+    // installs over the lab build already on the phone and nothing in the library is lost.
+    val appLabel = "Oud"
 
     defaultConfig {
         applicationId = if (oudLab) "com.oud.lab" else "com.oud.music"
