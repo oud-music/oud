@@ -84,14 +84,18 @@ object PhoneFolderLibrary {
                 val songId = "${PhoneMusicLibrary.ID_PREFIX}${PhoneMusicLibrary.FOLDER_MARK}$uri"
                 val artistId = "local_artist:${artist.lowercase().hashCode()}"
                 // A cover he picked for this artist must not be wiped by opening one of her files.
-                val knownArtistCover =
+                val knownArtistCover: String? =
                     runCatching {
-                        dao
-                            .songsByCreateDateAsc()
-                            .first()
-                            .flatMap { it.artists }
-                            .firstOrNull { it.name.equals(artist, ignoreCase = true) }
-                            ?.thumbnailUrl
+                        val rows = dao.songsByCreateDateAsc().first()
+                        var cover: String? = null
+                        for (row in rows) {
+                            val match = row.artists.firstOrNull { it.name.equals(artist, ignoreCase = true) }
+                            if (match != null) {
+                                cover = match.thumbnailUrl
+                                break
+                            }
+                        }
+                        cover
                     }.getOrNull()
                 dao.upsert(
                     SongEntity(

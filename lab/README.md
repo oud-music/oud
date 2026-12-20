@@ -44,3 +44,5 @@ with the same key as the main app. It installs alongside the main app and never 
 - phone songs get their cover from the file first, then from the same thumbnail source as online tracks, saved on disk; lyrics come from the same providers and are cached.
 
 - lyrics are matched by a chain of attempts with a duration check, and an artist cover he picks is stored once and carried through every scan.
+
+- an inline runCatching around a chain of suspend calls needs its type written out, or the compiler cannot infer it.
