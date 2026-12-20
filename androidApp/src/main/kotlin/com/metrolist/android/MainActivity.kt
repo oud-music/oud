@@ -280,7 +280,7 @@ class MainActivity : ComponentActivity() {
         } else {
             // Oud lab: say it out loud. A missing permission used to look exactly like a missing
             // feature, and guessing from the outside is what this line exists to stop.
-            toast(getString(R.string.phone_music_no_permission))
+            toast("إذن الموسيقى غير ممنوح: الإعدادات ← التطبيقات ← عود تجريبي ← الأذونات ← الموسيقى والصوت")
             runCatching { audioPermissionRequest.launch(PhoneMusicLibrary.requiredPermission()) }
                 .onFailure { (application as App).recovery.capture(it) }
         }
@@ -296,9 +296,9 @@ class MainActivity : ComponentActivity() {
             withContext(Dispatchers.Main) {
                 toast(
                     if (count > 0) {
-                        getString(R.string.phone_music_found, count)
+                        "أغاني التليفون في المكتبة: $count"
                     } else {
-                        getString(R.string.phone_music_none)
+                        "أغاني التليفون: صفر — التطبيق مش لاقي ملفات صوت في تخزين التليفون"
                     },
                 )
             }

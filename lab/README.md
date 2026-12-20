@@ -16,3 +16,5 @@ with the same key as the main app. It installs alongside the main app and never 
 - the phone album is bookmarked too, so it shows in Albums whether or not the app is signed in.
 
 - the app now says at launch how many phone tracks it found, or that the permission is missing.
+
+- the status line is a plain Arabic string, not a string resource, so it cannot miss the build.
