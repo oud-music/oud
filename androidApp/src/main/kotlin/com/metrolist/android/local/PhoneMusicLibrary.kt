@@ -131,6 +131,9 @@ object PhoneMusicLibrary {
                             duration = found.sumOf { it.third },
                             isLocal = true,
                             inLibrary = addedAt,
+                            // Bookmarked as well as in the library: a signed-in account lists only
+                            // bookmarked albums, and his phone songs must show either way.
+                            bookmarkedAt = addedAt,
                         ),
                     )
                 }.onFailure { Timber.tag(TAG).w(it, "Writing the phone album failed") }
