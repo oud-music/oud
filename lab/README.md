@@ -52,3 +52,5 @@ with the same key as the main app. It installs alongside the main app and never 
 - the app is called Oud now, and every brand surface reads one file: drawable-nodpi/oud_mark.webp.
 
 - the final mark assets are in: adaptive foreground and monochrome, notification glyph at three densities, the splash art on #252827, and one in-app mark file.
+
+- the notification mark is the two-wave version, sharper at 24dp.
