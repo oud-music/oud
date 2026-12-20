@@ -64,6 +64,9 @@ import com.metrolist.android.playback.playbackAudioQuality
 import com.metrolist.android.playback.prefetchIncomingAudio
 import com.metrolist.android.playback.resolveIncomingPlaybackSong
 import com.metrolist.android.playback.toAndroidContentHints
+import androidx.activity.result.contract.ActivityResultContracts
+import com.metrolist.android.local.PhoneMusicLibrary
+import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.android.ui.IncomingDestination
 import com.metrolist.android.ui.MetrolistApp
 import com.metrolist.android.ui.screens.settings.DiscordLoginFlow
@@ -140,6 +143,13 @@ class MainActivity : ComponentActivity() {
         recovery.run { context = AppLocale.wrap(newBase) }
         super.attachBaseContext(context)
     }
+
+    // Oud lab: the phone's own music is one of the library's sources, so the read permission is
+    // asked for once on first launch and the files are re-read every time the app opens.
+    private val audioPermissionRequest =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (granted) scanPhoneMusic()
+        }
 
     private val incomingIntentState = mutableStateOf<Intent?>(null)
     private var incomingPlaybackSong: Deferred<SongItem>? = null
@@ -256,7 +266,28 @@ class MainActivity : ComponentActivity() {
                 app.restoreDeviceConnectIfEnabled()
                 prepareIncomingPlayback()
                 showContent()
+                readPhoneMusic()
             }
+        }
+    }
+
+    private fun readPhoneMusic() {
+        if (!BuildConfig.OUD_LAB) return
+        if (PhoneMusicLibrary.hasPermission(this)) {
+            scanPhoneMusic()
+        } else {
+            runCatching { audioPermissionRequest.launch(PhoneMusicLibrary.requiredPermission()) }
+                .onFailure { (application as App).recovery.run { capture(it) } }
+        }
+    }
+
+    private fun scanPhoneMusic() {
+        lifecycleScope.launch(Dispatchers.IO) {
+            val count =
+                runCatching { PhoneMusicLibrary.scan(this@MainActivity, get<MusicDatabase>()) }
+                    .onFailure { Log.w("PhoneMusic", "Phone music scan failed", it) }
+                    .getOrDefault(0)
+            Log.i("PhoneMusic", "phone music in the library: $count")
         }
     }
 
