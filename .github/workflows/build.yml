@@ -10,6 +10,8 @@ permissions:
 
 jobs:
   apk:
+    # The lab app has its own workflow; a commit marked [lab] must not build the main app too.
+    if: ${{ !startsWith(github.event.head_commit.message, '[lab]') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

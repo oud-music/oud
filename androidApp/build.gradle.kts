@@ -274,20 +274,29 @@ android {
         }
     }
 
+    // Oud lab: the same code built as a second, separately installable app for the work that is
+    // not ready for the main one. Its own package and its own version line, so it can never
+    // install over the main app and its builds cannot be mistaken for the main app's.
+    val oudLab = providers.gradleProperty("oudLab").orNull == "true"
+    val appLabel = if (oudLab) "عود تجريبي" else "@string/app_name"
+
     defaultConfig {
-        applicationId = "com.oud.music"
+        applicationId = if (oudLab) "com.oud.lab" else "com.oud.music"
         minSdk = 24
         targetSdk = 37
         // Oud: every build is identifiable. The sha makes the version name unique, and the clock
         // keeps the version code increasing so a new build always installs over the previous one.
         versionCode = (System.currentTimeMillis() / 60_000L).toInt()
-        versionName = "0.1." + (System.getenv("GITHUB_SHA")?.take(7)?.takeIf { it.isNotBlank() } ?: "local")
+        versionName =
+            (if (oudLab) "0.0.lab." else "0.1.") +
+                (System.getenv("GITHUB_SHA")?.take(7)?.takeIf { it.isNotBlank() } ?: "local")
 
         // Oud: the CI artifact can be narrowed to one ABI to keep the download small.
         providers.gradleProperty("oudAbi").orNull?.let { abi -> ndk { abiFilters += abi } }
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
 
+        buildConfigField("Boolean", "OUD_LAB", oudLab.toString())
         buildConfigField("Long", "DISCORD_APP_ID", "1447278780795064401L")
         buildConfigField("Boolean", "UPDATER_ENABLED", "true")
         buildConfigField("String", "BUNDLED_LANGUAGE_TAGS", "\"${bundledLanguageTags.joinToString(",")}\"")
@@ -345,7 +354,7 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             ndk.debugSymbolLevel = "FULL"
-            manifestPlaceholders["appLabel"] = "@string/app_name"
+            manifestPlaceholders["appLabel"] = appLabel
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
@@ -361,7 +370,7 @@ android {
             matchingFallbacks += "release"
         }
         debug {
-            manifestPlaceholders["appLabel"] = "@string/app_name"
+            manifestPlaceholders["appLabel"] = appLabel
             signingConfig = signingConfigs.getByName("debug")
         }
     }

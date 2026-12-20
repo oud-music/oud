@@ -1,0 +1,59 @@
+name: build lab
+
+on:
+  push:
+    branches: [main]
+    paths: ['lab/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          submodules: recursive
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Android SDK packages
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          "$SDKMANAGER" "platform-tools" "platforms;android-37.2" "build-tools;36.0.0" "ndk;30.0.16248370"
+      - name: Build lab release APK
+        run: |
+          set -o pipefail
+          ./gradlew :androidApp:assembleFossRelease -PoudLab=true -PoudAbi=arm64-v8a -x :androidApp:lintVitalFossRelease --no-daemon --max-workers=4 --stacktrace --console=plain "-Dorg.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" 2>&1 | tee /tmp/build.log
+      - name: Sign with the fixed Oud key
+        run: |
+          set -e
+          APK=$(find androidApp/build/outputs/apk/foss/release -name '*.apk' 2>/dev/null | head -1)
+          test -n "$APK"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" sign \
+            --ks keystores/oud-debug.jks --ks-pass pass:ouddebug2026 \
+            --ks-key-alias oud --key-pass pass:ouddebug2026 \
+            --v4-signing-enabled false "$APK"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs "$APK" | tee /tmp/apk-cert.txt
+      - name: Publish to the lab builds branch
+        if: always()
+        run: |
+          set -e
+          rm -rf /tmp/lab-out && mkdir -p /tmp/lab-out
+          if [ -f /tmp/build.log ]; then tail -n 400 /tmp/build.log > /tmp/lab-out/build-error.txt || true; fi
+          if [ -f /tmp/apk-cert.txt ]; then cp /tmp/apk-cert.txt /tmp/lab-out/ || true; fi
+          APK=$(find androidApp/build/outputs/apk/foss/release -name '*.apk' 2>/dev/null | head -1 || true)
+          echo "lab apk: $APK"
+          if [ -n "$APK" ]; then cp "$APK" /tmp/lab-out/oud-lab.apk; fi
+          cd /tmp/lab-out
+          git init -q -b builds-lab
+          git -c user.email=ci@oud.invalid -c user.name=oud-ci add -A
+          git -c user.email=ci@oud.invalid -c user.name=oud-ci commit -q -m "lab apk ${GITHUB_SHA}" || true
+          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" builds-lab
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
