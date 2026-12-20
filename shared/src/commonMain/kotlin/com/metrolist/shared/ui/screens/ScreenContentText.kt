@@ -355,13 +355,24 @@ fun phoneScanLine(): String {
     val kept = Settings.shared.phoneScanKept
     val rows = Settings.shared.phoneScanRows
     val files = Settings.shared.phoneScanFiles
+    val filesNote = Settings.shared.phoneScanFilesNote
     val stored = Settings.shared.phoneScanStored
-    if (rows == 0 && files == 0) {
+    val folder = Settings.shared.phoneFolderCount
+    val folderUri = Settings.shared.phoneFolderUri
+    if (rows == 0 && files == 0 && folderUri.isEmpty()) {
         return "مسح التليفون: مفيش أرقام — قفل التطبيق وافتحه تاني"
     }
     val volumes = Settings.shared.phoneScanVolumes.ifEmpty { "-" }
-    return "المسح: $kept أغنية من $rows ملف صوتي · ملفات صوت في التخزين: $files · " +
-        "في المكتبة قبل المسح: ${if (stored < 0) "-" else stored} · أقراص: $volumes"
+    val folderPart =
+        if (folderUri.isEmpty()) {
+            " · مجلد مختار: مفيش"
+        } else {
+            " · مجلد مختار: $folder ملف"
+        }
+    // A refused Files probe is not a zero: say it was refused.
+    val filesPart = if (filesNote.isEmpty()) "$files" else "مرفوض"
+    return "المسح: $kept أغنية من $rows ملف صوتي · ملفات صوت في التخزين: $filesPart · " +
+        "في المكتبة قبل المسح: ${if (stored < 0) "-" else stored} · أقراص: $volumes$folderPart"
 }
 
 @Composable

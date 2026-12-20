@@ -66,6 +66,7 @@ import com.metrolist.android.playback.prefetchIncomingAudio
 import com.metrolist.android.playback.resolveIncomingPlaybackSong
 import com.metrolist.android.playback.toAndroidContentHints
 import androidx.activity.result.contract.ActivityResultContracts
+import com.metrolist.android.local.PhoneFolderLibrary
 import com.metrolist.android.local.PhoneMusicLibrary
 import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.android.ui.IncomingDestination
@@ -293,12 +294,20 @@ class MainActivity : ComponentActivity() {
                 runCatching { PhoneMusicLibrary.scan(this@MainActivity, get<MusicDatabase>()) }
                     .onFailure { Log.w("PhoneMusic", "Phone music scan failed", it) }
                     .getOrDefault(PhoneMusicLibrary.ScanResult())
+            // A folder he picked himself is read the same way, so files the media scanner never
+            // indexed still reach the library.
+            val folderCount =
+                runCatching { PhoneFolderLibrary.scan(this@MainActivity, get<MusicDatabase>()) }
+                    .onFailure { Log.w("PhoneFolder", "Phone folder scan failed", it) }
+                    .getOrDefault(0)
+            runCatching { PhoneMusicLibrary.refreshAlbum(get<MusicDatabase>()) }
             Log.i(
                 "PhoneMusic",
                 "phone music volumes=${result.volumes} rows=${result.scanned} " +
                     "flaggedMusic=${result.flaggedMusic} audioMime=${result.audioMime} " +
                     "longEnough=${result.longEnough} kept=${result.kept} filesAudio=${result.filesAudio} " +
-                    "storedBefore=${result.storedBefore} permission=${result.permission}",
+                    "storedBefore=${result.storedBefore} permission=${result.permission} " +
+                    "filesNote=${result.filesNote} folder=$folderCount",
             )
             withContext(Dispatchers.Main) {
                 toast(

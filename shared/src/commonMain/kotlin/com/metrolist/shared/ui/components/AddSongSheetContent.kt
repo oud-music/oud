@@ -66,6 +66,7 @@ fun AddSongSheetContent(
     existingSongIds: Set<String>,
     onDismiss: () -> Unit,
     onAddSong: (SongItem, Boolean) -> Unit,
+    onPickPhoneFolder: (() -> Unit)? = null,
     songContent: @Composable (SongItem, () -> Unit) -> Unit = { song, onClick ->
         SongListItem(
             song = song,
@@ -195,7 +196,13 @@ fun AddSongSheetContent(
                 }
             }
         }
-        AddSongSources(database, isLocalPlaylist, if (isSearching) emptyList() else results, searchContent) { songs ->
+        AddSongSources(
+            database,
+            isLocalPlaylist,
+            if (isSearching) emptyList() else results,
+            searchContent,
+            onPickPhoneFolder = onPickPhoneFolder,
+        ) { songs ->
             LazyColumn(
                 modifier = Modifier.heightIn(max = 420.dp),
                 contentPadding = PaddingValues(bottom = 24.dp),

@@ -35,6 +35,7 @@ datastore = "1.3.0"
 composeReorderable = "3.1.0"
 swipe = "1.3.0"
 filekit = "0.17.1"
+documentfile = "1.1.0"
 dbusJava = "5.2.2"
 
 shimmer = "1.5.0"
@@ -68,6 +69,7 @@ swipe = { module = "me.saket.swipe:swipe", version.ref = "swipe" }
 shizuku-api = { module = "dev.rikka.shizuku:api", version.ref = "shizuku" }
 shizuku-provider = { module = "dev.rikka.shizuku:provider", version.ref = "shizuku" }
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "androidxCore" }
+androidx-documentfile = { module = "androidx.documentfile:documentfile", version.ref = "documentfile" }
 androidx-compose-animation = { module = "androidx.compose.animation:animation", version.ref = "androidxComposeAnimation" }
 androidx-compose-foundation = { module = "androidx.compose.foundation:foundation", version.ref = "androidxComposeFoundation" }
 androidx-compose-material-ripple = { module = "androidx.compose.material:material-ripple", version.ref = "androidxComposeMaterial" }

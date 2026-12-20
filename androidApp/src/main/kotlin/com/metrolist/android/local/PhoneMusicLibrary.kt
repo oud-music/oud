@@ -44,7 +44,7 @@ object PhoneMusicLibrary {
     private const val TAG = "PhoneMusic"
 
     /** Shorter than this is a clip, a voice note or an alert, not a song. */
-    private const val MIN_DURATION_MS = 30_000L
+    internal const val MIN_DURATION_MS = 30_000L
 
     private val JUNK_FOLDERS =
         listOf("/ringtones/", "/notifications/", "/alarms/", "/ui/", "/system_alerts/")
@@ -125,6 +125,7 @@ object PhoneMusicLibrary {
             var longEnough = 0
             var kept = 0
             var filesAudio = 0
+            var filesNote = ""
             val volumes = audioVolumes(context)
 
             // How many phone rows were in the library before this scan: if it stays at one while the
@@ -216,13 +217,20 @@ object PhoneMusicLibrary {
                     // Every file the storage calls audio, whether or not MediaStore listed it in the
                     // audio table. If this is far above the audio rows, the files exist and are only
                     // missing from the table the scan reads.
-                    val filesUri = MediaStore.Files.getContentUri(volume)
-                    val filesSelection =
-                        "(media_type = ${MediaStore.Files.FileColumns.MEDIA_TYPE_AUDIO} OR " +
-                            "lower(mime_type) LIKE 'audio/%')"
-                    context.contentResolver
-                        .query(filesUri, arrayOf(MediaStore.Files.FileColumns._ID), filesSelection, null, null)
-                        ?.use { cursor -> filesAudio += cursor.count }
+                    runCatching {
+                        val filesUri = MediaStore.Files.getContentUri(volume)
+                        val filesSelection =
+                            "(media_type = ${MediaStore.Files.FileColumns.MEDIA_TYPE_AUDIO} OR " +
+                                "lower(mime_type) LIKE 'audio/%')"
+                        context.contentResolver
+                            .query(filesUri, arrayOf(MediaStore.Files.FileColumns._ID), filesSelection, null, null)
+                            ?.use { cursor -> filesAudio += cursor.count }
+                    }.onFailure {
+                        // The platform can refuse the Files table to an app that only holds the audio
+                        // permission, and then this count is meaningless rather than zero.
+                        filesNote = it.javaClass.simpleName + ": " + (it.message ?: "")
+                        Timber.tag(TAG).w(it, "Files table probe refused on %s", volume)
+                    }
                 }.onFailure { Timber.tag(TAG).w(it, "Reading volume %s failed", volume) }
             }
 
@@ -255,6 +263,7 @@ object PhoneMusicLibrary {
                     filesAudio = filesAudio,
                     volumes = volumes.joinToString(","),
                     storedBefore = storedBefore,
+                    filesNote = filesNote,
                 )
             Timber.tag(TAG).d(
                 "phone music volumes=%s rows=%d flaggedMusic=%d audioMime=%d longEnough=%d kept=%d " +
@@ -275,6 +284,8 @@ object PhoneMusicLibrary {
                 Settings.shared.phoneScanFiles = result.filesAudio
                 Settings.shared.phoneScanStored = result.storedBefore
                 Settings.shared.phoneScanVolumes = result.volumes
+                Settings.shared.phoneScanFilesNote = result.filesNote
+                Settings.shared.phoneScanGeneration = Settings.shared.phoneScanGeneration + 1
             }
             lastResult = result
             result
@@ -294,23 +305,56 @@ object PhoneMusicLibrary {
         val filesAudio: Int = 0,
         val volumes: String = "",
         val storedBefore: Int = -1,
+        val filesNote: String = "",
         val permission: Boolean = true,
     )
 
+    /**
+     * Rewrites the one phone album from whatever rows exist now, so it counts the songs from both
+     * the MediaStore scan and a picked folder.
+     */
+    suspend fun refreshAlbum(database: MusicDatabase) {
+        runCatching {
+            val rows = database.dao().songsByCreateDateAsc().first().filter { it.song.id.startsWith(ID_PREFIX) }
+            if (rows.isEmpty()) return@runCatching
+            val addedAt = Clock.System.now().toLocalDateTime(TimeZone.UTC)
+            database.dao().upsert(
+                AlbumEntity(
+                    id = PHONE_ALBUM_ID,
+                    title = UNKNOWN_ALBUM,
+                    songCount = rows.size,
+                    duration = rows.sumOf { it.song.duration },
+                    isLocal = true,
+                    inLibrary = addedAt,
+                    bookmarkedAt = addedAt,
+                ),
+            )
+        }.onFailure { Timber.tag(TAG).w(it, "Refreshing the phone album failed") }
+    }
+
     /** The playback resource for a phone file, or null when the id is not one of ours. */
+    /** A song read from a folder he picked keeps the whole document uri after "doc/". */
+    const val FOLDER_MARK = "doc/"
+
     fun playbackResource(songId: String): PlaybackResource? {
         if (!isPhoneSong(songId)) return null
-        val (volume, mediaId) = splitId(songId) ?: return null
-        val collection =
-            if (volume == MediaStore.VOLUME_EXTERNAL_PRIMARY) {
-                MediaStore.Audio.Media.EXTERNAL_CONTENT_URI
+        val rest = songId.removePrefix(ID_PREFIX)
+        val url =
+            if (rest.startsWith(FOLDER_MARK)) {
+                rest.removePrefix(FOLDER_MARK)
             } else {
-                MediaStore.Audio.Media.getContentUri(volume)
+                val (volume, mediaId) = splitId(songId) ?: return null
+                val collection =
+                    if (volume == MediaStore.VOLUME_EXTERNAL_PRIMARY) {
+                        MediaStore.Audio.Media.EXTERNAL_CONTENT_URI
+                    } else {
+                        MediaStore.Audio.Media.getContentUri(volume)
+                    }
+                ContentUris.withAppendedId(collection, mediaId).toString()
             }
-        val uri = ContentUris.withAppendedId(collection, mediaId)
         return PlaybackResource(
             videoId = songId,
-            url = uri.toString(),
+            url = url,
             headers = emptyMap(),
             loudnessDb = null,
             expiresAt = null,

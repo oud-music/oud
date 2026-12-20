@@ -82,6 +82,8 @@ import com.metrolist.android.ui.download.rememberDownloadPermissionGate
 import com.metrolist.android.ui.menu.CollectionExportDialog
 import com.metrolist.android.ui.menu.PlaylistMenu
 import com.metrolist.android.ui.menu.SongMenu
+import com.metrolist.android.local.PhoneFolderLibrary
+import com.metrolist.android.local.PhoneMusicLibrary
 import com.metrolist.android.utils.launchSafely
 import com.metrolist.android.utils.readPlaylistCover
 import com.metrolist.android.viewmodels.PlaylistViewModel
@@ -1339,6 +1341,27 @@ private fun AddSongSheet(
     onAddSong: (SongItem, Boolean) -> Unit,
 ) {
     val database = koinInject<MusicDatabase>()
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    // Oud lab: his own folder, read directly, for the files the media scanner never indexed.
+    val pickPhoneFolder =
+        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
+            PhoneFolderLibrary.remember(context, uri)
+            if (uri == null) return@rememberLauncherForActivityResult
+            scope.launch {
+                val folder = runCatching { PhoneFolderLibrary.scan(context, database) }.getOrDefault(0)
+                val mediaStore = runCatching { PhoneMusicLibrary.scan(context, database) }.getOrDefault(PhoneMusicLibrary.ScanResult())
+                PhoneMusicLibrary.refreshAlbum(database)
+                withContext(Dispatchers.Main) {
+                    Toast
+                        .makeText(
+                            context,
+                            "المجلد: $folder ملف · المسح: ${mediaStore.kept}",
+                            Toast.LENGTH_LONG,
+                        ).show()
+                }
+            }
+        }
     AdaptiveModalBottomSheet(onDismissRequest = onDismiss) {
         AddSongSheetContent(
             database = database,
@@ -1346,6 +1369,7 @@ private fun AddSongSheet(
             existingSongIds = existingSongIds,
             onDismiss = onDismiss,
             onAddSong = onAddSong,
+            onPickPhoneFolder = { pickPhoneFolder.launch(null) },
         )
     }
 }

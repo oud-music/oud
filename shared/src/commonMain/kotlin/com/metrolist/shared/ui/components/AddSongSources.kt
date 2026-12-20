@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -61,8 +62,11 @@ fun AddSongSources(
     searchResults: List<SongItem>,
     searchContent: @Composable () -> Unit,
     songList: @Composable (List<SongItem>) -> Unit,
+    onPickPhoneFolder: (() -> Unit)? = null,
 ) {
     var source by remember { mutableStateOf(AddSongSource.SEARCH) }
+    // Reloads the list whenever a scan finishes, so a folder he just picked shows up at once.
+    val scanGeneration = Settings.shared.phoneScanGeneration
     ChipShelf(
         // Oud lab: the phone's own songs are a source in their own right, and the tab only exists
         // where the phone library is on.
@@ -81,6 +85,11 @@ fun AddSongSources(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
         )
+        if (onPickPhoneFolder != null) {
+            TextButton(onClick = onPickPhoneFolder) {
+                Text("اختار مجلد الأغاني")
+            }
+        }
     }
     key(source) {
         if (source == AddSongSource.SEARCH) {
@@ -90,7 +99,7 @@ fun AddSongSources(
             val selectedSource = source
             val likedSongs by SongLikeState.likedSongsFlow.collectAsState()
             val likedRecency by SongLikeState.likedSongRecency.collectAsState()
-            val songs by produceState<Result<List<SongItem>>?>(null, database, isLocalPlaylist) {
+            val songs by produceState<Result<List<SongItem>>?>(null, database, isLocalPlaylist, scanGeneration) {
                 value =
                     try {
                         if (selectedSource == AddSongSource.PHONE) {

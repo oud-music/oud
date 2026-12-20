@@ -460,6 +460,17 @@ class Settings(
     var phoneScanStored by preference(0)
     var phoneScanVolumes by preference("")
 
+    // Oud lab: the folder he picked for his own audio files, read with DocumentFile so the songs
+    // show up whether or not the media scanner indexed them.
+    var phoneFolderUri by preference("")
+    var phoneFolderCount by preference(0)
+
+    // Oud lab: the Files-table probe can be refused by the platform; say so instead of showing 0.
+    var phoneScanFilesNote by preference("")
+
+    // Oud lab: bumped after every scan so the song lists reload on their own.
+    var phoneScanGeneration by preference(0)
+
     // Oud: the player backdrop is a gradient taken from the cover's dominant colours, the way the
     // reference does it. SOLID painted a flat dark surface behind the player.
     var playerBackgroundStyle by preference(PlayerBackgroundStyle.GRADIENT)
