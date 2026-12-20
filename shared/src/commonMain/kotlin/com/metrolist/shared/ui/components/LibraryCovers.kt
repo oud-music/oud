@@ -22,6 +22,8 @@ fun libraryCover(identifier: String?): DrawableResource? =
         AUTO_PLAYLIST_ICON_CACHED -> Res.drawable.library_cover_cached
         AUTO_PLAYLIST_ICON_UPLOADED -> Res.drawable.library_cover_uploaded
         AUTO_PLAYLIST_ICON_PHONE -> Res.drawable.library_cover_phone
+        // Oud lab: the phone card is addressed by its type, not by a builtin playlist.
+        "phone" -> Res.drawable.library_cover_phone
         "auto_playlist_icon_podcasts" -> Res.drawable.library_cover_podcasts
         "auto_playlist_icon_episodes" -> Res.drawable.library_cover_episodes_for_later
         else -> null

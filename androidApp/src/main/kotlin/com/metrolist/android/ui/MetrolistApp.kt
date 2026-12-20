@@ -2694,6 +2694,17 @@ fun getEntryProvider(
                     HistoryScreen(onNavigateBack = { navigator.goBack() })
                 }
 
+                // Oud lab: the phone card is its own collection, not a builtin playlist.
+                playlist.id == "auto:phone" -> {
+                    AutoPlaylistScreen(
+                        type = "phone",
+                        onBackClick = { navigator.goBack() },
+                        onArtistClick = { navigator.navigate(Screen.Artist(it)) },
+                        onAlbumClick = { navigator.navigate(Screen.Album(it)) },
+                        onOpenDownloadQueue = { navigator.navigate(Screen.Downloads) },
+                    )
+                }
+
                 collectionType != null -> {
                     AutoPlaylistScreen(
                         type = collectionType,

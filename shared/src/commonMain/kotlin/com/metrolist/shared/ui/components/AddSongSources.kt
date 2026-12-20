@@ -27,8 +27,6 @@ import com.metrolist.shared.generated.resources.history_empty
 import com.metrolist.shared.generated.resources.liked_songs
 import com.metrolist.shared.generated.resources.liked_songs_empty
 import com.metrolist.shared.generated.resources.recently_played
-import com.metrolist.shared.generated.resources.phone_local_songs
-import com.metrolist.shared.generated.resources.phone_local_songs_empty
 import com.metrolist.shared.generated.resources.search
 import com.metrolist.shared.model.PlaylistSongSort
 import com.metrolist.shared.model.SongItem
@@ -44,12 +42,15 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 private enum class AddSongSource(
-    val label: StringResource,
+    val label: StringResource? = null,
+    val literal: String? = null,
 ) {
     SEARCH(Res.string.search),
     RECENT(Res.string.recently_played),
     LIKED(Res.string.liked_songs),
-    PHONE(Res.string.phone_local_songs),
+
+    // Oud lab: written out, so the tab needs no new string resource.
+    PHONE(literal = "على الجهاز"),
 }
 
 @Composable
@@ -67,7 +68,7 @@ fun AddSongSources(
         options = AddSongSource.entries.filter { it != AddSongSource.PHONE || Settings.shared.phoneLibraryEnabled },
         selectedOption = source,
         onSelectionChange = { if (it != null) source = it },
-        label = { stringResource(it.label) },
+        label = { it.label?.let { resource -> stringResource(resource) } ?: it.literal.orEmpty() },
         selectionRequired = true,
         contentPadding = PaddingValues(0.dp),
     )
@@ -143,15 +144,13 @@ fun AddSongSources(
                 }
 
                 items.isEmpty() -> {
-                    Text(
-                        stringResource(
-                            when (selectedSource) {
-                                AddSongSource.LIKED -> Res.string.liked_songs_empty
-                                AddSongSource.PHONE -> Res.string.phone_local_songs_empty
-                                else -> Res.string.history_empty
-                            },
-                        ),
-                    )
+                    val emptyMessage =
+                        when (selectedSource) {
+                            AddSongSource.LIKED -> stringResource(Res.string.liked_songs_empty)
+                            AddSongSource.PHONE -> "مفيش أغاني على التليفون"
+                            else -> stringResource(Res.string.history_empty)
+                        }
+                    Text(emptyMessage)
                 }
 
                 else -> {
