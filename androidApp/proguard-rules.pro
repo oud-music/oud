@@ -35,3 +35,7 @@
 -keep class com.metrolist.shared.crash.** { *; }
 -keep class com.metrolist.shared.youtube.playback.PlaybackEventLog { *; }
 -keep class com.metrolist.shared.youtube.playback.PlaybackEventLog$* { *; }
+
+# Oud lab: the phone library is one object with static members, so R8 merges it away and a built
+# APK can no longer be checked for it by name.
+-keep class com.metrolist.android.local.PhoneMusicLibrary { *; }

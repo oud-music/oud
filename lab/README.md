@@ -10,3 +10,5 @@ with the same key as the main app. It installs alongside the main app and never 
 - the phone library now also files every phone song under one album named على الجهاز, so the source is visible in the library.
 
 - fixed: the permission request failure is reported through recovery.capture, not recovery.run.
+
+- kept PhoneMusicLibrary whole so the built APK can be checked for it by name.
