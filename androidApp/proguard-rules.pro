@@ -24,3 +24,14 @@
 -keepclassmembers class rikka.shizuku.Shizuku {
     private static rikka.shizuku.ShizukuRemoteProcess newProcess(java.lang.String[], java.lang.String[], java.lang.String);
 }
+
+# Oud: the diagnostics are the only eyes on a release build. A startup number or
+# a crash reaches us only if these survive shrinking whole, and only if a built
+# APK can still be checked for them by name.
+-keep class com.metrolist.android.StartupTrace { *; }
+-keep class com.metrolist.android.utils.CrashHandler { *; }
+-keep class com.metrolist.android.utils.CrashLogUploader { *; }
+-keep class com.metrolist.android.ui.screens.CrashActivity { *; }
+-keep class com.metrolist.shared.crash.** { *; }
+-keep class com.metrolist.shared.youtube.playback.PlaybackEventLog { *; }
+-keep class com.metrolist.shared.youtube.playback.PlaybackEventLog$* { *; }
