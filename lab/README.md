@@ -22,3 +22,5 @@ with the same key as the main app. It installs alongside the main app and never 
 - the phone card cover is library_cover_phone.webp (hand-drawn, graphite).
 
 - the add-song sheet has an على الجهاز tab, and the card uses the violet tile until his own art arrives.
+
+- the phone card cover is his own art (orange-red SD card), cropped to full bleed.
