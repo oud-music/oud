@@ -19,6 +19,7 @@ import com.metrolist.shared.db.entities.SongArtistMap
 import com.metrolist.shared.db.entities.SongEntity
 import com.metrolist.shared.settings.Settings
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
