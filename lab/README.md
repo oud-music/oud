@@ -8,3 +8,5 @@ The lab app is the same source tree built with `-PoudLab=true`: its own applicat
 with the same key as the main app. It installs alongside the main app and never over it.
 
 - the phone library now also files every phone song under one album named على الجهاز, so the source is visible in the library.
+
+- fixed: the permission request failure is reported through recovery.capture, not recovery.run.

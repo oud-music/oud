@@ -277,7 +277,7 @@ class MainActivity : ComponentActivity() {
             scanPhoneMusic()
         } else {
             runCatching { audioPermissionRequest.launch(PhoneMusicLibrary.requiredPermission()) }
-                .onFailure { (application as App).recovery.run { capture(it) } }
+                .onFailure { (application as App).recovery.capture(it) }
         }
     }
 
