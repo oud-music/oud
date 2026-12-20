@@ -27,6 +27,8 @@ import com.metrolist.shared.generated.resources.history_empty
 import com.metrolist.shared.generated.resources.liked_songs
 import com.metrolist.shared.generated.resources.liked_songs_empty
 import com.metrolist.shared.generated.resources.recently_played
+import com.metrolist.shared.generated.resources.phone_local_songs
+import com.metrolist.shared.generated.resources.phone_local_songs_empty
 import com.metrolist.shared.generated.resources.search
 import com.metrolist.shared.model.PlaylistSongSort
 import com.metrolist.shared.model.SongItem
@@ -34,6 +36,7 @@ import com.metrolist.shared.model.SortDirection
 import com.metrolist.shared.model.isPodcast
 import com.metrolist.shared.model.sortedForLikedPlaylist
 import com.metrolist.shared.settings.BlockedContent
+import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.SongLikeState
 import kotlinx.coroutines.CancellationException
 import org.jetbrains.compose.resources.StringResource
@@ -45,6 +48,7 @@ private enum class AddSongSource(
     SEARCH(Res.string.search),
     RECENT(Res.string.recently_played),
     LIKED(Res.string.liked_songs),
+    PHONE(Res.string.phone_local_songs),
 }
 
 @Composable
@@ -57,7 +61,9 @@ fun AddSongSources(
 ) {
     var source by remember { mutableStateOf(AddSongSource.SEARCH) }
     ChipShelf(
-        options = AddSongSource.entries,
+        // Oud lab: the phone's own songs are a source in their own right, and the tab only exists
+        // where the phone library is on.
+        options = AddSongSource.entries.filter { it != AddSongSource.PHONE || Settings.shared.phoneLibraryEnabled },
         selectedOption = source,
         onSelectionChange = { if (it != null) source = it },
         label = { stringResource(it.label) },
@@ -75,7 +81,18 @@ fun AddSongSources(
             val songs by produceState<Result<List<SongItem>>?>(null, database, isLocalPlaylist) {
                 value =
                     try {
-                        if (selectedSource == AddSongSource.LIKED) {
+                        if (selectedSource == AddSongSource.PHONE) {
+                            Result.success(
+                                BlockedContent.filterSongs(
+                                    database
+                                        .dao()
+                                        .songsByCreateDateAsc()
+                                        .first()
+                                        .filter { it.song.id.startsWith("local_ms:") }
+                                        .map { it.toSongItem() },
+                                ),
+                            )
+                        } else if (selectedSource == AddSongSource.LIKED) {
                             Result.success(emptyList())
                         } else {
                             val found = mutableListOf<SongItem>()
@@ -127,7 +144,11 @@ fun AddSongSources(
                 items.isEmpty() -> {
                     Text(
                         stringResource(
-                            if (selectedSource == AddSongSource.LIKED) Res.string.liked_songs_empty else Res.string.history_empty,
+                            when (selectedSource) {
+                                AddSongSource.LIKED -> Res.string.liked_songs_empty
+                                AddSongSource.PHONE -> Res.string.phone_local_songs_empty
+                                else -> Res.string.history_empty
+                            },
                         ),
                     )
                 }
