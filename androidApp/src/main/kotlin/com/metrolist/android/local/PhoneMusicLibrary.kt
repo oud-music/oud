@@ -135,6 +135,14 @@ object PhoneMusicLibrary {
                     database.dao().songsByCreateDateAsc().first().count { it.song.id.startsWith(ID_PREFIX) }
                 }.getOrDefault(-1)
 
+            // Covers already on a row survive the scan: a picture he picked himself, or one already
+            // fetched, must not be wiped by the next launch.
+            val previous =
+                runCatching { database.dao().songsByCreateDateAsc().first() }.getOrDefault(emptyList())
+            val previousSongCovers = previous.associate { it.song.id to it.song.thumbnailUrl }
+            val previousArtistCovers =
+                previous.flatMap { it.artists }.associate { it.name to it.thumbnailUrl }
+
             for (volume in volumes) {
                 runCatching {
                     val uri = MediaStore.Audio.Media.getContentUri(volume)
@@ -201,6 +209,7 @@ object PhoneMusicLibrary {
                                         id = songId,
                                         title = title,
                                         duration = durationSeconds,
+                                        thumbnailUrl = previousSongCovers[songId],
                                         albumId = PHONE_ALBUM_ID,
                                         albumName = UNKNOWN_ALBUM,
                                         isLocal = true,
@@ -208,7 +217,14 @@ object PhoneMusicLibrary {
                                         dateModified = addedAt,
                                     ),
                                 )
-                                dao.upsert(ArtistEntity(id = artistId, name = artist, isLocal = true))
+                                dao.upsert(
+                                    ArtistEntity(
+                                        id = artistId,
+                                        name = artist,
+                                        isLocal = true,
+                                        thumbnailUrl = previousArtistCovers[artist],
+                                    ),
+                                )
                                 dao.upsert(SongArtistMap(songId = songId, artistId = artistId, position = 0))
                                 dao.upsert(SongAlbumMap(songId = songId, albumId = PHONE_ALBUM_ID, index = found.size))
                                 found += Triple(songId, title, durationSeconds)

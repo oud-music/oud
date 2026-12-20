@@ -179,6 +179,8 @@ import com.metrolist.shared.ui.components.isLikedAsState
 import com.metrolist.shared.ui.components.libraryCover
 import com.metrolist.shared.ui.components.rememberDownloadPlaylistFilter
 import com.metrolist.shared.ui.components.topPlaylistOrderControlsText
+import com.metrolist.android.local.PhoneArtistCover
+import com.metrolist.shared.ui.components.PlayerMenuAction
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.localizedErrorMessage
 import com.metrolist.shared.ui.navigation.navigationPopupSource
@@ -225,6 +227,25 @@ fun AutoPlaylistScreen(
     val requireDownloadNotifications = rememberDownloadPermissionGate()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    // Oud lab: a cover he picks himself belongs to the artist, so every track of hers changes.
+    var coverArtist by remember { mutableStateOf<String?>(null) }
+    val coverPicker =
+        rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { picked ->
+            val artistName = coverArtist
+            coverArtist = null
+            if (picked == null || artistName.isNullOrBlank()) return@rememberLauncherForActivityResult
+            scope.launch {
+                val changed = PhoneArtistCover.apply(context, database, artistName, picked)
+                withContext(Dispatchers.Main) {
+                    Toast
+                        .makeText(
+                            context,
+                            if (changed > 0) "صورة الفنان: $changed أغنية" else "مش لاقي أغاني للفنان ده",
+                            Toast.LENGTH_LONG,
+                        ).show()
+                }
+            }
+        }
     val miniPlayerInset = LocalMiniPlayerBottomInset.current
     val currentSong by playerConnection?.currentSong?.collectAsState(initial = null)
         ?: remember { mutableStateOf(null) }
@@ -1249,6 +1270,25 @@ fun AutoPlaylistScreen(
                     "cached" -> stringResource(Res.string.remove_from_device)
                     else -> null
                 },
+            additionalActions =
+                song.artists
+                    .firstOrNull()
+                    ?.name
+                    ?.takeIf { it.isNotBlank() }
+                    ?.let { artistName ->
+                        listOf(
+                            PlayerMenuAction(
+                                icon = MetrolistIcons.Outlined.Image,
+                                title = "تغيير صورة الفنان",
+                                description = artistName,
+                                onClick = {
+                                    coverArtist = artistName
+                                    selectedMenuSong = null
+                                    coverPicker.launch("image/*")
+                                },
+                            ),
+                        )
+                    } ?: emptyList(),
         )
     }
 

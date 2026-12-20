@@ -52,8 +52,17 @@ object PhoneArtworkEnricher {
         var covers = 0
         var looked = 0
         for (row in rows) {
-            if (!row.song.thumbnailUrl.isNullOrBlank()) continue
             val song = row.song
+            // A cover he picked himself belongs to the artist, and it beats everything else.
+            val artistCover = row.artists.firstNotNullOfOrNull { it.thumbnailUrl?.takeIf(String::isNotBlank) }
+            if (artistCover != null) {
+                if (song.thumbnailUrl != artistCover) {
+                    dao.upsert(song.copy(thumbnailUrl = artistCover))
+                    covers++
+                }
+                continue
+            }
+            if (!song.thumbnailUrl.isNullOrBlank()) continue
             val file = embeddedArtwork(context, song.id, coverDir)
             if (file != null) {
                 dao.upsert(song.copy(thumbnailUrl = Uri.fromFile(file).toString()))
@@ -75,17 +84,12 @@ object PhoneArtworkEnricher {
                 if (lyrics >= LYRICS_PER_RUN) break
                 val cached = runCatching { dao.cachedLyrics(row.song.id) }.getOrNull()
                 if (cached != null) continue
-                val artist =
-                    row.artists.firstOrNull()?.name?.takeIf { it.isNotBlank() }
-                        ?: PhoneMusicLibrary.UNKNOWN_ARTIST
                 runCatching {
-                    lyricsRepository.getLyrics(
-                        videoId = row.song.id,
-                        title = row.song.title,
-                        artist = artist,
-                        duration = row.song.duration.takeIf { it > 0 }?.toLong()?.times(1000L),
-                        // The id is ours, not YouTube's: look the song up by its name and artist.
-                        ignoreVideoIdentity = true,
+                    PhoneLyricsMatcher.match(
+                        database = database,
+                        repository = lyricsRepository,
+                        song = row.song,
+                        artistName = row.artists.firstOrNull()?.name,
                     )
                 }
                 lyrics++

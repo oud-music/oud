@@ -83,11 +83,22 @@ object PhoneFolderLibrary {
                 val title = name.substringBeforeLast('.').trim().ifEmpty { name.ifEmpty { "ملف صوتي" } }
                 val songId = "${PhoneMusicLibrary.ID_PREFIX}${PhoneMusicLibrary.FOLDER_MARK}$uri"
                 val artistId = "local_artist:${artist.lowercase().hashCode()}"
+                // A cover he picked for this artist must not be wiped by opening one of her files.
+                val knownArtistCover =
+                    runCatching {
+                        dao
+                            .songsByCreateDateAsc()
+                            .first()
+                            .flatMap { it.artists }
+                            .firstOrNull { it.name.equals(artist, ignoreCase = true) }
+                            ?.thumbnailUrl
+                    }.getOrNull()
                 dao.upsert(
                     SongEntity(
                         id = songId,
                         title = title,
                         duration = (durationMs / 1000L).toInt(),
+                        thumbnailUrl = knownArtistCover,
                         albumId = PhoneMusicLibrary.PHONE_ALBUM_ID,
                         albumName = PhoneMusicLibrary.UNKNOWN_ALBUM,
                         isLocal = true,
@@ -96,7 +107,12 @@ object PhoneFolderLibrary {
                     ),
                 )
                 dao.upsert(
-                    com.metrolist.shared.db.entities.ArtistEntity(id = artistId, name = artist, isLocal = true),
+                    com.metrolist.shared.db.entities.ArtistEntity(
+                        id = artistId,
+                        name = artist,
+                        isLocal = true,
+                        thumbnailUrl = knownArtistCover,
+                    ),
                 )
                 dao.upsert(SongArtistMap(songId = songId, artistId = artistId, position = 0))
                 dao.upsert(SongAlbumMap(songId = songId, albumId = PhoneMusicLibrary.PHONE_ALBUM_ID, index = 0))
@@ -129,6 +145,11 @@ object PhoneFolderLibrary {
                     }
             val dao = database.dao()
             val addedAt = Clock.System.now().toLocalDateTime(TimeZone.UTC)
+            // Covers already on a row survive the scan, including one he picked himself.
+            val previous =
+                runCatching { dao.songsByCreateDateAsc().first() }.getOrDefault(emptyList())
+            val previousSongCovers = previous.associate { it.song.id to it.song.thumbnailUrl }
+            val previousArtistCovers = previous.flatMap { it.artists }.associate { it.name to it.thumbnailUrl }
             val retriever = MediaMetadataRetriever()
             var seen = 0
             var kept = 0
@@ -158,6 +179,7 @@ object PhoneFolderLibrary {
                         id = songId,
                         title = title,
                         duration = (durationMs / 1000L).toInt(),
+                        thumbnailUrl = previousSongCovers[songId],
                         albumId = PhoneMusicLibrary.PHONE_ALBUM_ID,
                         albumName = PhoneMusicLibrary.UNKNOWN_ALBUM,
                         isLocal = true,
@@ -170,6 +192,7 @@ object PhoneFolderLibrary {
                         id = artistId,
                         name = artist,
                         isLocal = true,
+                        thumbnailUrl = previousArtistCovers[artist],
                     ),
                 )
                 dao.upsert(SongArtistMap(songId = songId, artistId = artistId, position = 0))
