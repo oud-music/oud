@@ -66,6 +66,7 @@ import com.metrolist.android.playback.prefetchIncomingAudio
 import com.metrolist.android.playback.resolveIncomingPlaybackSong
 import com.metrolist.android.playback.toAndroidContentHints
 import androidx.activity.result.contract.ActivityResultContracts
+import com.metrolist.android.local.OfflineMediaAssets
 import com.metrolist.android.local.PhoneArtworkEnricher
 import com.metrolist.android.local.PhoneFolderLibrary
 import com.metrolist.android.local.PhoneMusicLibrary
@@ -313,6 +314,16 @@ class MainActivity : ComponentActivity() {
                         lyricsRepository = runCatching { get<com.metrolist.shared.repository.LyricsRepository>() }.getOrNull(),
                     )
                 }.onFailure { Log.w("PhoneArtwork", "Phone artwork and lyrics failed", it) }
+            }
+            // Covers and lyrics for the songs downloaded inside the app, so they work offline.
+            lifecycleScope.launch(Dispatchers.IO) {
+                runCatching {
+                    OfflineMediaAssets.enrichDownloaded(
+                        context = this@MainActivity,
+                        database = get<MusicDatabase>(),
+                        lyricsRepository = runCatching { get<com.metrolist.shared.repository.LyricsRepository>() }.getOrNull(),
+                    )
+                }.onFailure { Log.w("OfflineAssets", "Offline covers and lyrics failed", it) }
             }
             Log.i(
                 "PhoneMusic",

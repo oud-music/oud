@@ -54,3 +54,5 @@ with the same key as the main app. It installs alongside the main app and never 
 - the final mark assets are in: adaptive foreground and monochrome, notification glyph at three densities, the splash art on #252827, and one in-app mark file.
 
 - the notification mark is the two-wave version, sharper at 24dp.
+
+- new logo everywhere; offline songs keep their cover and lyrics; a per-song cover from the gallery; the previous button is no longer grey.

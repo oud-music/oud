@@ -6,7 +6,7 @@
     <color name="ic_launcher_background">#FF0B0F0C</color>
     <color name="ic_launcher_glyph">#FFFFFFFF</color>
     <!-- Oud: the tile colour of his artwork, so the adaptive foreground blends into it. -->
-    <color name="ic_launcher_tile">#FF252827</color>
+    <color name="ic_launcher_tile">#FF12151C</color>
     <!-- Oud: the splash colour, straight from the icon background. -->
     <color name="splash_background">#FF252827</color>
 

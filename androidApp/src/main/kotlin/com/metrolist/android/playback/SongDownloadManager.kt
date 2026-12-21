@@ -18,6 +18,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.metrolist.android.MainActivity
+import com.metrolist.android.local.OfflineMediaAssets
 import com.metrolist.android.R
 import com.metrolist.innertubex.extraction.ContentHints
 import com.metrolist.innertubex.extraction.StreamResolveException
@@ -336,6 +337,28 @@ class SongDownloadManager(
                         }
                     }
                     showAggregateNotification(force = true)
+                }
+                if (!task.control.isCancelled) {
+                    // The cover and the lyrics are part of the download now, so the song stays whole
+                    // with no connection.
+                    workerScope.launch {
+                        runCatching {
+                            val row = database.dao().getSongsByIds(listOf(song.id)).firstOrNull()
+                            if (row != null) OfflineMediaAssets.saveArtwork(context, database, row.song)
+                        }.onFailure { Timber.tag("OfflineAssets").w(it, "Cover after download failed") }
+                        runCatching {
+                            org.koin.core.context.GlobalContext
+                                .get()
+                                .get<com.metrolist.shared.repository.LyricsRepository>()
+                                .getLyrics(
+                                    videoId = song.id,
+                                    title = song.title,
+                                    artist = song.artists.mapNotNull { it.name }.joinToString(", "),
+                                    duration = song.duration,
+                                    album = song.album?.name,
+                                )
+                        }.onFailure { Timber.tag("OfflineAssets").d(it, "Lyrics after download failed") }
+                    }
                 }
             } catch (e: Exception) {
                 // A cancelled resolver flight must not cancel the queue worker while its own job is still active.

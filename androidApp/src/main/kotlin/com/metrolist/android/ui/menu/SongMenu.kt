@@ -5,6 +5,8 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.SheetValue
@@ -42,6 +44,7 @@ import com.metrolist.shared.state.SongMetadataState
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.components.PlayerMenuAction
 import com.metrolist.shared.ui.components.isDislikedAsState
+import com.metrolist.android.local.OfflineMediaAssets
 import com.metrolist.shared.ui.components.rememberModalSheetState
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.menu.EditSongDialog
@@ -106,6 +109,25 @@ fun SongMenu(
     var showEditDialog by remember { mutableStateOf(false) }
     var showDetails by remember(song.id) { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
+    // Oud: a cover he picks for one song, kept on the phone and used everywhere the song shows.
+    var coverTarget by remember { mutableStateOf<String?>(null) }
+    val coverPicker =
+        rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { picked ->
+            val songId = coverTarget
+            coverTarget = null
+            if (picked == null || songId == null) return@rememberLauncherForActivityResult
+            scope.launch {
+                val saved = OfflineMediaAssets.savePickedCover(context, database, songId, picked)
+                withContext(Dispatchers.Main) {
+                    Toast
+                        .makeText(
+                            context,
+                            if (saved) "اتغيرت صورة الأغنية" else "مش عارف أقرا الصورة",
+                            Toast.LENGTH_LONG,
+                        ).show()
+                }
+            }
+        }
     val menuSheetState = rememberModalSheetState(confirmValueChange = { it != SheetValue.Hidden || !downloadAction.isConfirming() })
     val isTv = LocalIsTv.current
     val isMouseInput = LocalContextMenuAnchor.current.isMouseInput
@@ -212,6 +234,19 @@ fun SongMenu(
                             it()
                             onDismiss()
                         }
+                    },
+                    if (song.isLocal || downloadAction.isDownloaded) {
+                        PlayerMenuAction(
+                            MetrolistIcons.Outlined.Image,
+                            "تغيير صورة الأغنية",
+                            "الصورة دي تفضل مع الأغنية على الجهاز",
+                        ) {
+                            coverTarget = song.id
+                            onDismiss()
+                            coverPicker.launch("image/*")
+                        }
+                    } else {
+                        null
                     },
                 ) + additionalActions,
         )
