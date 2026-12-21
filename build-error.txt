@@ -1,0 +1,400 @@
+[50/145] Building C object libopus/CMakeFiles/opus.dir/silk/NLSF_encode.c.o
+[51/145] Building C object libopus/CMakeFiles/opus.dir/silk/NLSF_del_dec_quant.c.o
+[52/145] Building C object libopus/CMakeFiles/opus.dir/silk/process_NLSFs.c.o
+[53/145] Building C object libopus/CMakeFiles/opus.dir/silk/stereo_MS_to_LR.c.o
+[54/145] Building C object libopus/CMakeFiles/opus.dir/silk/check_control_input.c.o
+[55/145] Building C object libopus/CMakeFiles/opus.dir/silk/init_encoder.c.o
+[56/145] Building C object libopus/CMakeFiles/opus.dir/silk/control_SNR.c.o
+[57/145] Building C object libopus/CMakeFiles/opus.dir/silk/stereo_LR_to_MS.c.o
+[58/145] Building C object libopus/CMakeFiles/opus.dir/silk/biquad_alt.c.o
+[59/145] Building C object libopus/CMakeFiles/opus.dir/silk/bwexpander.c.o
+[60/145] Building C object libopus/CMakeFiles/opus.dir/silk/ana_filt_bank_1.c.o
+[61/145] Building C object libopus/CMakeFiles/opus.dir/silk/bwexpander_32.c.o
+[62/145] Building C object libopus/CMakeFiles/opus.dir/silk/debug.c.o
+[63/145] Building C object libopus/CMakeFiles/opus.dir/silk/control_codec.c.o
+[64/145] Building C object libopus/CMakeFiles/opus.dir/silk/inner_prod_aligned.c.o
+[65/145] Building C object libopus/CMakeFiles/opus.dir/silk/lin2log.c.o
+[66/145] Building C object libopus/CMakeFiles/opus.dir/silk/decode_pitch.c.o
+[67/145] Building C object libopus/CMakeFiles/opus.dir/silk/log2lin.c.o
+[68/145] Building C object libopus/CMakeFiles/opus.dir/silk/table_LSF_cos.c.o
+[69/145] Building C object libopus/CMakeFiles/opus.dir/silk/A2NLSF.c.o
+[70/145] Building C object libopus/CMakeFiles/opus.dir/silk/LPC_analysis_filter.c.o
+[71/145] Building C object libopus/CMakeFiles/opus.dir/silk/pitch_est_tables.c.o
+[72/145] Building C object libopus/CMakeFiles/opus.dir/silk/LPC_inv_pred_gain.c.o
+[73/145] Building C object libopus/CMakeFiles/opus.dir/silk/NLSF_VQ_weights_laroia.c.o
+[74/145] Building C object libopus/CMakeFiles/opus.dir/silk/NLSF_stabilize.c.o
+[75/145] Building C object libopus/CMakeFiles/opus.dir/silk/resampler_private_AR2.c.o
+[76/145] Building C object libopus/CMakeFiles/opus.dir/silk/NLSF2A.c.o
+[77/145] Building C object libopus/CMakeFiles/opus.dir/silk/resampler.c.o
+[78/145] Building C object libopus/CMakeFiles/opus.dir/silk/resampler_down2.c.o
+[79/145] Building C object libopus/CMakeFiles/opus.dir/silk/resampler_down2_3.c.o
+[80/145] Building C object libopus/CMakeFiles/opus.dir/silk/sigm_Q15.c.o
+[81/145] Building C object libopus/CMakeFiles/opus.dir/silk/resampler_rom.c.o
+[82/145] Building C object libopus/CMakeFiles/opus.dir/silk/resampler_private_IIR_FIR.c.o
+[83/145] Building C object libopus/CMakeFiles/opus.dir/silk/resampler_private_up2_HQ.c.o
+[84/145] Building C object libopus/CMakeFiles/opus.dir/silk/sum_sqr_shift.c.o
+[85/145] Building C object libopus/CMakeFiles/opus.dir/silk/stereo_encode_pred.c.o
+[86/145] Building C object libopus/CMakeFiles/opus.dir/silk/stereo_decode_pred.c.o
+[87/145] Building C object libopus/CMakeFiles/opus.dir/silk/resampler_private_down_FIR.c.o
+[88/145] Building C object libopus/CMakeFiles/opus.dir/silk/stereo_find_predictor.c.o
+[89/145] Building C object libopus/CMakeFiles/opus.dir/silk/sort.c.o
+[90/145] Building C object libopus/CMakeFiles/opus.dir/silk/stereo_quant_pred.c.o
+[91/145] Building C object libopus/CMakeFiles/opus.dir/silk/LPC_fit.c.o
+[92/145] Building C object libopus/CMakeFiles/opus.dir/celt/entcode.c.o
+[93/145] Building C object libopus/CMakeFiles/opus.dir/celt/cwrs.c.o
+[94/145] Building C object libopus/CMakeFiles/opus.dir/celt/entdec.c.o
+[95/145] Building C object libopus/CMakeFiles/opus.dir/celt/celt.c.o
+[96/145] Building C object libopus/CMakeFiles/opus.dir/celt/entenc.c.o
+[97/145] Building C object libopus/CMakeFiles/opus.dir/celt/bands.c.o
+[98/145] Building C object libopus/CMakeFiles/opus.dir/celt/laplace.c.o
+[99/145] Building C object libopus/CMakeFiles/opus.dir/celt/mdct_pfa.c.o
+[100/145] Building C object libopus/CMakeFiles/opus.dir/celt/mathops.c.o
+[101/145] Building C object libopus/CMakeFiles/opus.dir/celt/celt_decoder.c.o
+[102/145] Building C object libopus/CMakeFiles/opus.dir/celt/kiss_fft.c.o
+[103/145] Building C object libopus/CMakeFiles/opus.dir/celt/modes.c.o
+[104/145] Building C object libopus/CMakeFiles/opus.dir/celt/mdct.c.o
+[105/145] Building C object libopus/CMakeFiles/opus.dir/celt/pitch.c.o
+[106/145] Building C object libopus/CMakeFiles/opus.dir/celt/celt_tx_tables.c.o
+[107/145] Building C object libopus/CMakeFiles/opus.dir/celt/rate.c.o
+[108/145] Building C object libopus/CMakeFiles/opus.dir/silk/fixed/LTP_analysis_filter_FIX.c.o
+[109/145] Building C object libopus/CMakeFiles/opus.dir/celt/celt_lpc.c.o
+[110/145] Building C object libopus/CMakeFiles/opus.dir/silk/fixed/LTP_scale_ctrl_FIX.c.o
+[111/145] Building C object libopus/CMakeFiles/opus.dir/celt/quant_bands.c.o
+[112/145] Building C object libopus/CMakeFiles/opus.dir/silk/fixed/find_LTP_FIX.c.o
+[113/145] Building C object libopus/CMakeFiles/opus.dir/silk/fixed/find_LPC_FIX.c.o
+[114/145] Building C object libopus/CMakeFiles/opus.dir/silk/fixed/encode_frame_FIX.c.o
+[115/145] Building C object libopus/CMakeFiles/opus.dir/silk/fixed/corrMatrix_FIX.c.o
+[116/145] Building C object libopus/CMakeFiles/opus.dir/silk/fixed/find_pitch_lags_FIX.c.o
+[117/145] Building C object libopus/CMakeFiles/opus.dir/silk/fixed/find_pred_coefs_FIX.c.o
+[118/145] Building C object libopus/CMakeFiles/opus.dir/celt/celt_encoder.c.o
+[119/145] Building C object libopus/CMakeFiles/opus.dir/silk/fixed/process_gains_FIX.c.o
+[120/145] Building C object libopus/CMakeFiles/opus.dir/celt/vq.c.o
+[121/145] Building C object libopus/CMakeFiles/opus.dir/silk/fixed/regularize_correlations_FIX.c.o
+[122/145] Building C object libopus/CMakeFiles/opus.dir/silk/fixed/residual_energy_FIX.c.o
+[123/145] Building C object libopus/CMakeFiles/opus.dir/silk/fixed/residual_energy16_FIX.c.o
+[124/145] Building C object libopus/CMakeFiles/opus.dir/silk/fixed/apply_sine_window_FIX.c.o
+[125/145] Building C object libopus/CMakeFiles/opus.dir/silk/fixed/autocorr_FIX.c.o
+[126/145] Building C object libopus/CMakeFiles/opus.dir/silk/fixed/k2a_FIX.c.o
+[127/145] Building C object libopus/CMakeFiles/opus.dir/silk/fixed/k2a_Q16_FIX.c.o
+[128/145] Building C object libopus/CMakeFiles/opus.dir/silk/fixed/warped_autocorrelation_FIX.c.o
+[129/145] Building C object libopus/CMakeFiles/opus.dir/silk/fixed/noise_shape_analysis_FIX.c.o
+[130/145] Building C object libopus/CMakeFiles/opus.dir/silk/fixed/schur64_FIX.c.o
+[131/145] Building C object libopus/CMakeFiles/opus.dir/silk/fixed/vector_ops_FIX.c.o
+[132/145] Building C object libopus/CMakeFiles/opus.dir/silk/fixed/schur_FIX.c.o
+[133/145] Building C object libopus/CMakeFiles/opus.dir/celt/arm/celt_mdct_tx.c.o
+[134/145] Building C object libopus/CMakeFiles/opus.dir/silk/fixed/burg_modified_FIX.c.o
+[135/145] Building C object libopus/CMakeFiles/opus.dir/celt/arm/pitch_neon_intr.c.o
+[136/145] Building C object libopus/CMakeFiles/opus.dir/silk/fixed/pitch_analysis_core_FIX.c.o
+[137/145] Building C object libopus/CMakeFiles/opus.dir/celt/arm/celt_neon_intr.c.o
+[138/145] Building C object libopus/CMakeFiles/opus.dir/silk/arm/biquad_alt_neon_intr.c.o
+[139/145] Building C object libopus/CMakeFiles/opus.dir/silk/arm/NSQ_neon.c.o
+[140/145] Building C object libopus/CMakeFiles/opus.dir/silk/arm/LPC_inv_pred_gain_neon_intr.c.o
+[141/145] Building CXX object CMakeFiles/opusV2JNI.dir/opus_jni.cc.o
+[142/145] Building C object libopus/CMakeFiles/opus.dir/silk/fixed/arm/warped_autocorrelation_FIX_neon_intr.c.o
+[143/145] Building C object libopus/CMakeFiles/opus.dir/silk/arm/NSQ_del_dec_neon_intr.c.o
+[144/145] Linking C static library libopus/libopus.a
+[145/145] Linking CXX shared library libopusV2JNI.so
+
+> Task :opusDecoder:preBuild UP-TO-DATE
+> Task :opusDecoder:preReleaseBuild UP-TO-DATE
+> Task :opusDecoder:mergeReleaseJniLibFolders
+> Task :shared:androidPreBuild UP-TO-DATE
+> Task :shared:preAndroidMainBuild UP-TO-DATE
+> Task :opusDecoder:mergeReleaseNativeLibs
+> Task :shared:mergeAndroidMainJniLibFolders
+> Task :opusDecoder:copyReleaseJniLibsProjectOnly
+> Task :shared:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :shared:copyAndroidMainJniLibsProjectOnly
+> Task :opusDecoder:prepareReleaseArtProfile
+> Task :androidApp:mergeFossReleaseNativeLibs
+> Task :shared:prepareAndroidMainArtProfile
+> Task :androidApp:stripFossReleaseDebugSymbols
+> Task :androidApp:mergeFossReleaseArtProfile
+> Task :androidApp:extractFossReleaseNativeDebugMetadata
+> Task :androidApp:mergeFossReleaseNativeDebugMetadata NO-SOURCE
+> Task :shared:kmpPartiallyResolvedDependenciesChecker
+> Task :shared:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :shared:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :shared:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :shared:generateResourceAccessorsForAndroidMain NO-SOURCE
+> Task :androidApp:expandFossReleaseL8ArtProfileWildcards
+> Task :shared:convertXmlValueResourcesForCommonMain
+> Task :shared:copyNonXmlValueResourcesForCommonMain
+> Task :shared:prepareComposeResourcesTaskForCommonMain
+> Task :shared:generateResourceAccessorsForCommonMain
+> Task :shared:convertXmlValueResourcesForJvmSharedMain NO-SOURCE
+> Task :shared:copyNonXmlValueResourcesForJvmSharedMain NO-SOURCE
+> Task :shared:prepareComposeResourcesTaskForJvmSharedMain NO-SOURCE
+> Task :shared:generateResourceAccessorsForJvmSharedMain NO-SOURCE
+> Task :shared:generateActualResourceCollectorsForAndroidMain
+> Task :shared:generateAndroidMainEmptyResourceFiles
+> Task :shared:copyAndroidMainComposeResourcesToAndroidAssets
+> Task :shared:packageAndroidMainResources
+> Task :shared:generateBuildConfig
+> Task :shared:generateComposeResClass
+> Task :shared:generateExpectResourceCollectorsForCommonMain
+> Task :opusDecoder:generateReleaseResources
+> Task :opusDecoder:packageReleaseResources
+> Task :opusDecoder:processReleaseNavigationResources
+> Task :opusDecoder:javaPreCompileRelease
+> Task :shared:parseAndroidMainLocalResources
+> Task :opusDecoder:parseReleaseLocalResources
+> Task :androidApp:checkFossReleaseDuplicateClasses
+> Task :androidApp:generateFossReleaseBuildConfig
+> Task :opusDecoder:generateReleaseRFile
+> Task :shared:generateAndroidMainRFile
+
+> Task :androidApp:generateAndroidStrings
+Generated Android catalog: 184 keys in 61 resource directories
+
+> Task :opusDecoder:compileReleaseKotlin NO-SOURCE
+> Task :opusDecoder:compileReleaseJavaWithJavac
+> Task :opusDecoder:mergeReleaseGeneratedProguardFiles
+> Task :opusDecoder:exportReleaseConsumerProguardFiles
+> Task :androidApp:generateFossReleaseResources
+> Task :opusDecoder:bundleLibRuntimeToJarRelease
+> Task :androidApp:packageFossReleaseResources
+> Task :androidApp:processFossReleaseNavigationResources
+> Task :opusDecoder:bundleLibCompileToJarRelease
+> Task :androidApp:javaPreCompileFossRelease FROM-CACHE
+> Task :opusDecoder:writeReleaseAarMetadata
+> Task :shared:writeAndroidMainAarMetadata
+> Task :androidApp:parseFossReleaseLocalResources
+> Task :androidApp:mapFossReleaseSourceSetPaths
+> Task :androidApp:checkFossReleaseAarMetadata
+> Task :androidApp:generateFossReleaseRFile
+> Task :androidApp:compileFossReleaseNavigationResources
+> Task :androidApp:createFossReleaseCompatibleScreenManifests
+> Task :androidApp:extractDeepLinksFossRelease
+> Task :opusDecoder:extractDeepLinksRelease
+> Task :shared:processAndroidMainManifest
+> Task :opusDecoder:processReleaseManifest
+> Task :opusDecoder:mapReleaseSourceSetPaths
+> Task :androidApp:processFossReleaseMainManifest
+> Task :androidApp:processFossReleaseManifest
+> Task :opusDecoder:compileReleaseLibraryResources
+> Task :androidApp:processFossReleaseManifestForPackage
+> Task :shared:mapAndroidMainSourceSetPaths
+> Task :shared:compileAndroidMainLibraryResources
+> Task :androidApp:extractProguardFiles
+> Task :opusDecoder:compressReleaseJavaRes
+> Task :androidApp:mergeFossReleaseStartupProfile
+> Task :androidApp:generateFossReleaseAssets UP-TO-DATE
+> Task :opusDecoder:generateReleaseAssets UP-TO-DATE
+> Task :opusDecoder:mergeReleaseAssets
+> Task :shared:generateAndroidMainAssets UP-TO-DATE
+> Task :androidApp:mergeFossReleaseResources
+> Task :shared:mergeAndroidMainAssets
+> Task :androidApp:mergeFossReleaseAssets
+> Task :androidApp:extractFossReleaseVersionControlInfo
+> Task :androidApp:collectFossReleaseDependencies
+> Task :androidApp:sdkFossReleaseDependencyData
+> Task :androidApp:writeFossReleaseAppMetadata
+> Task :androidApp:writeFossReleaseSigningConfigVersions
+> Task :androidApp:processFossReleaseResources
+> Task :androidApp:compressFossReleaseAssets
+> Task :shared:kspAndroidMain
+> Task :shared:compileAndroidMain
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'invoke'.
+    Location: /home/runner/work/oud/oud/shared/src/commonMain/kotlin/com/metrolist/shared/deviceconnect/DeviceConnectRemote.kt:578
+Problem found: Kotlin compiler: UNUSED_EXPRESSION (id: UNUSED_EXPRESSION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Expression is unused.
+    Location: /home/runner/work/oud/oud/shared/src/commonMain/kotlin/com/metrolist/shared/playlist/PlaylistSave.kt:174
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps: Int = ..., onValueChangeFinished: (() -> Unit)? = ..., colors: SliderColors = ..., interactionSource: MutableInteractionSource = ...): Unit' is deprecated. Use the Slider overload that accepts SliderState, onValueChange, and onValueChangeFinished instead.
+    Location: /home/runner/work/oud/oud/shared/src/commonMain/kotlin/com/metrolist/shared/ui/components/CastDeviceDialog.kt:129
+Problem found: Kotlin compiler: ERROR_SUPPRESSION (id: ERROR_SUPPRESSION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Suppression of error 'INVISIBLE_REFERENCE' might compile and work, but the compiler behavior is UNSPECIFIED and WILL NOT BE PRESERVED. Please report your use case to the Kotlin issue tracker instead: https://kotl.in/issue
+    Location: /home/runner/work/oud/oud/shared/src/commonMain/kotlin/com/metrolist/shared/ui/components/DesktopHorizontalScrollControls.kt:88
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'val current: Locale' is deprecated. This method of accessing locale isn't backed by snapshot state, meaning
+                    that updates to the locale won't notify any readers of this API. To correctly
+                    read and observe the current locale for situations where it may change, you
+                    should read from the composition local LocalLocale.
+                    If you are in a composable function, call LocalLocale.current instead.
+                    If you are not in a composable function, pass through the locale down to this usage
+                    from an observable source, and ensure that the usage is invalidated correctly if
+                    the locale changes.
+    Location: /home/runner/work/oud/oud/shared/src/commonMain/kotlin/com/metrolist/shared/ui/theme/OudTokens.kt:122
+Problem found: Kotlin compiler: UNNECESSARY_SAFE_CALL (id: UNNECESSARY_SAFE_CALL, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unnecessary safe call on a receiver of non-null type 'MusicDatabase'.
+    Location: /home/runner/work/oud/oud/shared/src/commonMain/kotlin/com/metrolist/shared/viewmodels/LibraryViewModel.kt:883
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'.
+    Location: /home/runner/work/oud/oud/shared/src/jvmSharedMain/kotlin/com/metrolist/shared/cast/DlnaSession.kt:678
+Problem found: Kotlin compiler: TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS (id: TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Java type mismatch: inferred type is 'String?', but 'String' was expected.
+    Location: /home/runner/work/oud/oud/shared/src/jvmSharedMain/kotlin/com/metrolist/shared/cast/JvmFcastSession.kt:11
+Problem found: Kotlin compiler: TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS (id: TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Java type mismatch: inferred type is 'String?', but 'String' was expected.
+    Location: /home/runner/work/oud/oud/shared/src/jvmSharedMain/kotlin/com/metrolist/shared/cast/JvmGoogleCastSession.kt:10
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'.
+    Location: /home/runner/work/oud/oud/shared/src/jvmSharedMain/kotlin/com/metrolist/shared/remoteapi/RemoteApiServer.jvm.kt:120
+
+> Task :shared:mergeAndroidMainGeneratedProguardFiles
+> Task :shared:exportAndroidMainConsumerProguardFiles
+> Task :shared:compressAndroidMainJavaRes
+> Task :shared:bundleAndroidMainClassesToRuntimeJar
+> Task :shared:bundleAndroidMainClassesToCompileJar
+> Task :androidApp:compileFossReleaseKotlin
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/App.kt:237
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/App.kt:248
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED_COERCION (id: RETURN_VALUE_NOT_USED_COERCION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/App.kt:251
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/MainActivity.kt:307
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/backup/AutoBackupDestination.kt:49
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/backup/AutoBackupDestination.kt:66
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED_COERCION (id: RETURN_VALUE_NOT_USED_COERCION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/backup/AutoBackupDestination.kt:77
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/backup/AutoBackupDestination.kt:95
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/backup/AutoBackupDestination.kt:101
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED_COERCION (id: RETURN_VALUE_NOT_USED_COERCION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/backup/AutomaticBackupTriggers.kt:20
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/backup/TelegramBackup.kt:55
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/backup/TelegramBackup.kt:107
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED_COERCION (id: RETURN_VALUE_NOT_USED_COERCION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/backup/TelegramBackup.kt:115
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/backup/TelegramRestore.kt:28
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'getOrThrow'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/backup/TelegramRestore.kt:32
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/backup/TelegramRestore.kt:36
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED_COERCION (id: RETURN_VALUE_NOT_USED_COERCION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/backup/TelegramRestore.kt:40
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'class Token : Any, Parcelable' is deprecated. Deprecated in Java.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/car/CarScreens.kt:106
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'fun setTint(p0: CarColor): CarIcon.Builder' is deprecated. Deprecated in Java.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/car/CarScreens.kt:372
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'getOrNull'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/local/OfflineMediaAssets.kt:60
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/local/OfflineMediaAssets.kt:120
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/local/PhoneArtworkEnricher.kt:87
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/local/PhoneArtworkEnricher.kt:119
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/local/PhoneFolderLibrary.kt:129
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/local/PhoneMusicLibrary.kt:297
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'fun OutlinedTextField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., readOnly: Boolean = ..., textStyle: TextStyle = ..., label: ComposableFunction0<Unit>? = ..., placeholder: ComposableFunction0<Unit>? = ..., leadingIcon: ComposableFunction0<Unit>? = ..., trailingIcon: ComposableFunction0<Unit>? = ..., prefix: ComposableFunction0<Unit>? = ..., suffix: ComposableFunction0<Unit>? = ..., supportingText: ComposableFunction0<Unit>? = ..., isError: Boolean = ..., visualTransformation: VisualTransformation = ..., keyboardOptions: KeyboardOptions = ..., keyboardActions: KeyboardActions = ..., singleLine: Boolean = ..., maxLines: Int = ..., minLines: Int = ..., interactionSource: MutableInteractionSource? = ..., shape: Shape = ..., colors: TextFieldColors = ...): Unit' is deprecated. Use the OutlinedTextField(state: TextFieldState, ...) overload instead. To migrate: create a TextFieldState via rememberTextFieldState(initialText) in composition or TextFieldState(initialText) in a state holder; read text from state.text and update it programmatically via state.edit { ... } or state.setTextAndPlaceCursorAtEnd(text); observe text changes for side effects via snapshotFlow { state.text }.collect { ... }; and replace onValueChange input filtering with InputTransformation, visualTransformation with OutputTransformation (or OutlinedSecureTextField for passwords), singleLine/maxLines/minLines with TextFieldLineLimits, and keyboardActions with KeyboardActionHandler. See https://developer.android.com/develop/ui/compose/text/migrate-state-based for full migration guidance.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/ui/screens/settings/TelegramBackupSettings.kt:111
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/ui/screens/settings/TelegramBackupSettings.kt:123
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/ui/screens/settings/TelegramBackupSettings.kt:141
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'recoverCatching'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/ui/screens/settings/TelegramBackupSettings.kt:195
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/utils/CrashHandler.kt:65
+Problem found: Kotlin compiler: UNNECESSARY_SAFE_CALL (id: UNNECESSARY_SAFE_CALL, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unnecessary safe call on a receiver of non-null type 'PlaylistEntity'.
+    Location: /home/runner/work/oud/oud/androidApp/src/main/kotlin/com/metrolist/android/viewmodels/PlaylistViewModel.kt:329
+
+> Task :androidApp:compileFossReleaseJavaWithJavac
+> Task :androidApp:compressFossReleaseJavaRes
+> Task :androidApp:mergeFossReleaseJavaResource
+> Task :androidApp:transformFossReleaseClassesWithAsm
+> Task :androidApp:mergeFossReleaseGeneratedProguardFiles
+> Task :androidApp:expandFossReleaseArtProfileWildcards
+> Task :androidApp:produceFossReleaseComposeMapping
+> Task :androidApp:reportFossReleaseComposeMappingErrors
+> Task :androidApp:minifyFossReleaseWithR8
+> Task :androidApp:convertShrunkResourcesToBinaryFossRelease
+> Task :androidApp:optimizeFossReleaseResources
+> Task :androidApp:l8DexDesugarLibFossRelease
+> Task :androidApp:mergeFossReleaseComposeMapping
+> Task :androidApp:compileFossReleaseArtProfile
+> Task :androidApp:packageFossRelease
+> Task :androidApp:createFossReleaseApkListingFileRedirect
+> Task :androidApp:assembleFossRelease
+> Task :androidApp:verifyFossReleaseComposeResources
+
+[Incubating] Problems report is available at: file:///home/runner/work/oud/oud/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 12m 56s
+111 actionable tasks: 110 executed, 1 from cache
